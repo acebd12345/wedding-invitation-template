@@ -1,0 +1,1134 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background-color: #730F0F;
+    color: #E7D7C0;
+    font-family: "LXGW WenKai TC", "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button, input {
+    font-family: inherit;
+  }
+
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ==================== Typography ==================== */
+  .font-script {
+    font-family: "Allison", "Snell Roundhand", "Apple Chancery", cursive;
+    font-weight: 400;
+  }
+
+  .font-serif-tc {
+    font-family: "WeddingHandTC", "LXGW WenKai TC", "Songti TC", serif;
+  }
+
+  .font-sans-tc {
+    font-family: "LXGW WenKai TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+
+  .svg-font {
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+
+  /* ==================== Locked Seamlessly Tiled Textures ==================== */
+  .wedding-burgundy {
+    background-color: #730F0F;
+    background-image: var(--tex-burgundy, url("./assets/web/burgundy-4.jpg"));
+    background-repeat: repeat;
+    background-size: 320px 320px;
+  }
+
+  .wedding-cream {
+    background-color: #E5D4BB;
+    background-image: var(--tex-cream, url("./assets/web/cream-3.jpg"));
+    background-repeat: repeat;
+    background-size: 320px 320px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  #sec-hero, #sec-invite, #sec-schedule, #sec-highlights, #sec-seating, #sec-traffic {
+    scroll-margin-top: 52px;
+  }
+
+  /* ==================== Scrollbars ==================== */
+  .nice-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .nice-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .nice-scroll::-webkit-scrollbar-thumb {
+    background: rgba(115, 15, 15, 0.25);
+    border-radius: 9999px;
+  }
+
+  /* ==================== Sticky Whisper-Quiet Navbar ==================== */
+  #app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid rgba(231, 215, 192, 0.16);
+    background: rgba(115, 15, 15, 0.90);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .w-nav-inner {
+    max-width: 896px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .w-nav-brand {
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: #E7D7C0;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .w-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+  }
+
+  .nav-anchor-link {
+    padding: 4px 0;
+    font-size: 14.5px;
+    letter-spacing: 0.16em;
+    color: rgba(231, 215, 192, 0.86);
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .nav-anchor-link:hover {
+    color: #F4EBDD;
+    border-bottom-color: rgba(200, 157, 76, 0.75);
+  }
+
+  .nav-anchor-link.is-primary {
+    color: #F4EBDD;
+    font-weight: 500;
+    border-bottom-color: rgba(200, 157, 76, 0.8);
+  }
+
+  /* ==================== 1. Hero Section (1:1 Canva Poster) ==================== */
+  #sec-hero {
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+    padding: 28px 12px 36px;
+  }
+
+  .w-hero-inner {
+    max-width: 768px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .w-hero-eyebrow {
+    margin: 0 0 4px;
+    text-transform: uppercase;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: rgba(231, 215, 192, 0.9);
+  }
+
+  .w-hero-title {
+    margin: 0 0 18px;
+    font-size: 56px;
+    line-height: 1.05;
+    color: #F4EBDD;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  .w-hero-stage {
+    position: relative;
+    max-width: 672px;
+    margin: 8px auto;
+  }
+
+  .w-hero-polaroid-row {
+    display: grid;
+    grid-template-columns: 1fr 56% 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .w-hero-flank {
+    text-transform: uppercase;
+    color: rgba(231, 215, 192, 0.9);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .w-hero-flank.is-left { text-align: right; }
+  .w-hero-flank.is-right { text-align: left; }
+
+  .w-hero-polaroid-pad {
+    position: relative;
+    background: #FBF7F0;
+    border-radius: 1px;
+    padding: 7px 7px 14px;
+    width: 100%;
+    transform: rotate(-1deg);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+  }
+
+  .w-hero-photo-box {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #EAE0D0;
+  }
+
+  .w-hero-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .w-hero-floral {
+    position: absolute;
+    pointer-events: none;
+    width: 82px;
+    bottom: -20px;
+    right: -18px;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.28));
+  }
+
+  .w-hero-pageboy {
+    text-transform: uppercase;
+    color: rgba(231, 215, 192, 0.9);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    margin-top: 14px;
+  }
+
+  .w-hero-tagline {
+    display: inline-block;
+    text-transform: uppercase;
+    color: rgba(231, 215, 192, 0.95);
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    margin: 18px 0 0;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(231, 215, 192, 0.6);
+  }
+
+  .w-hero-cta-wrap {
+    margin-top: 16px;
+  }
+
+  .w-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(200, 157, 76, 0.7);
+    font-size: 14.5px;
+    letter-spacing: 0.2em;
+    color: #F4EBDD;
+    transition: border-color 0.2s;
+  }
+
+  .w-hero-cta:hover {
+    border-bottom-color: #F4EBDD;
+  }
+
+  /* ==================== 2. Scrapbook Collage & Utility Bar ==================== */
+  #sec-invite {
+    color: #730F0F;
+    overflow: hidden;
+    padding: 26px 8px 36px;
+  }
+
+  .w-scrapbook-stage {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 0.84;
+  }
+
+  .w-venue-outer {
+    position: absolute;
+    left: 36%;
+    top: 4%;
+    width: 54%;
+    height: 83%;
+    z-index: 10;
+    padding: 5px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.38);
+  }
+
+  .w-venue-card-inner {
+    border: 1px solid rgba(231, 215, 192, 0.6);
+    width: 100%;
+    height: 100%;
+    padding: 14px 8px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    color: #E7D7C0;
+  }
+
+  .w-venue-date {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    color: #F4EBDD;
+  }
+
+  .w-divider-img {
+    width: 70px;
+    margin: 5px auto;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .w-venue-hotel {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #F4EBDD;
+  }
+
+  .w-venue-hall {
+    margin: 2px 0 0;
+    font-size: 14.5px;
+    font-weight: 300;
+    color: #E7D7C0;
+  }
+
+  .w-venue-addr {
+    font-size: 11.5px;
+    font-weight: 300;
+    white-space: nowrap;
+    color: rgba(231, 215, 192, 0.95);
+    transition: color 0.2s;
+  }
+
+  .w-venue-addr:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .w-venue-tel {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: rgba(231, 215, 192, 0.9);
+  }
+
+  .w-polaroid-tl {
+    position: absolute;
+    left: 5%;
+    top: 6%;
+    width: 31%;
+    padding: 1.2% 1.2% 2.6%;
+    background: #FBF7F0;
+    transform: rotate(-4deg);
+    z-index: 20;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.26);
+  }
+
+  .w-polaroid-tape {
+    position: absolute;
+    top: -7%;
+    left: 50%;
+    transform: translateX(-50%) rotate(1deg);
+    width: 36%;
+    height: 11%;
+    background: rgba(216, 197, 165, 0.92);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  }
+
+  .w-polaroid-tl img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #EAE0D0;
+  }
+
+  .w-scrap-floral-bridge {
+    position: absolute;
+    left: 31%;
+    top: 9%;
+    width: 15%;
+    z-index: 25;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24));
+  }
+
+  .w-jm-card {
+    position: absolute;
+    left: 3%;
+    top: 31%;
+    width: 23%;
+    padding: 0.9%;
+    transform: rotate(-12deg);
+    z-index: 30;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  .w-jm-text {
+    border: 1px solid rgba(231, 215, 192, 0.6);
+    text-align: center;
+    color: #E7D7C0;
+    letter-spacing: 0.08em;
+    font-size: 26px;
+    padding: 4px 0;
+  }
+
+  .w-lace-envelope {
+    position: absolute;
+    left: 9%;
+    top: 42%;
+    width: 32%;
+    transform: rotate(-16deg);
+    z-index: 22;
+    pointer-events: none;
+    filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.24));
+  }
+
+  .w-blossom-accent {
+    position: absolute;
+    left: 7%;
+    top: 56%;
+    width: 9%;
+    z-index: 28;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.2));
+  }
+
+  .w-stamp-floral {
+    position: absolute;
+    right: 5%;
+    top: 14%;
+    width: 9%;
+    transform: rotate(-16deg);
+    z-index: 25;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+  }
+
+  .w-polaroid-br {
+    position: absolute;
+    right: 2%;
+    bottom: 5%;
+    width: 19%;
+    padding: 1% 1% 2.4%;
+    background: #FBF7F0;
+    transform: rotate(14deg);
+    z-index: 26;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
+  }
+
+  .w-polaroid-br img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    background: #EAE0D0;
+  }
+
+  .w-stamp-butterfly {
+    position: absolute;
+    left: 55%;
+    bottom: 4%;
+    width: 10.5%;
+    transform: rotate(14deg);
+    z-index: 28;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+  }
+
+  /* Hairline 2-column utility bar below collage */
+  .w-utility-bar {
+    max-width: 320px;
+    margin: 14px auto 0;
+    border-top: 1px solid rgba(115, 15, 15, 0.25);
+    border-bottom: 1px solid rgba(115, 15, 15, 0.25);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    color: #730F0F;
+  }
+
+  .w-utility-btn {
+    padding: 10px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14.5px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+  }
+
+  .w-utility-btn + .w-utility-btn {
+    border-left: 1px solid rgba(115, 15, 15, 0.2);
+  }
+
+  .w-utility-btn:hover {
+    background-color: rgba(115, 15, 15, 0.08);
+  }
+
+  /* ==================== 2B. About the Wedding (3 Columns ALWAYS) ==================== */
+  #sec-schedule {
+    max-width: 896px;
+    margin: 26px auto 0;
+    padding-top: 8px;
+  }
+
+  .w-schedule-title {
+    margin: 0 0 22px;
+    text-align: center;
+    font-size: 46px;
+    line-height: 1.12;
+    color: #730F0F;
+  }
+
+  .w-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--schedule-cols, 3), 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+
+  .w-schedule-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .w-schedule-flower {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 8px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+  }
+
+  .w-schedule-zh {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    color: #730F0F;
+  }
+
+  .w-schedule-en {
+    margin: 2px 0 0;
+    font-size: 21px;
+    line-height: 1.1;
+    color: rgba(115, 15, 15, 0.88);
+  }
+
+  .w-schedule-time {
+    margin: 4px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: rgba(115, 15, 15, 0.9);
+  }
+
+  /* ==================== 3. Frequently Asked Qs (Borderless Spread) ==================== */
+  #sec-highlights {
+    color: #E7D7C0;
+    padding: 48px 24px;
+  }
+
+  .w-faq-grid {
+    max-width: 896px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .w-faq-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .w-faq-title {
+    margin: 0;
+    font-size: 48px;
+    line-height: 1.06;
+    color: #F4EBDD;
+  }
+
+  .w-faq-floral {
+    width: 96px;
+    margin: 0;
+    flex-shrink: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.28));
+  }
+
+  .w-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-align: left;
+  }
+
+  .w-faq-item-title {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 400;
+    color: #F4EBDD;
+  }
+
+  .w-faq-desc {
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: 0.03em;
+    color: rgba(231, 215, 192, 0.92);
+  }
+
+  .w-faq-link-btn {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(200, 157, 76, 0.6);
+    font-size: 14.5px;
+    letter-spacing: 0.14em;
+    color: rgba(231, 215, 192, 0.92);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .w-faq-link-btn:hover {
+    color: #F4EBDD;
+    border-bottom-color: #F4EBDD;
+  }
+
+  /* ==================== 4. Unified Single-Block Seating Chart ==================== */
+  #sec-seating {
+    color: #730F0F;
+    padding: 40px 16px 28px;
+  }
+
+  .w-seating-wrap {
+    max-width: 896px;
+    margin: 0 auto;
+  }
+
+  .w-seating-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .w-seating-title {
+    margin: 0;
+    font-size: 48px;
+    line-height: 1.1;
+    color: #730F0F;
+  }
+
+  .w-seating-subtitle {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+    letter-spacing: 0.16em;
+    color: rgba(115, 15, 15, 0.82);
+  }
+
+  .w-seating-sheet {
+    font-family: "LXGW WenKai TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #FCF8F1;
+    border-radius: 2px;
+    border: 1px solid rgba(115, 15, 15, 0.25);
+    box-shadow: 0 8px 24px rgba(58, 11, 11, 0.1);
+    overflow: hidden;
+  }
+
+  .w-search-band {
+    padding: 12px;
+    background: #FBF7F0;
+    border-bottom: 1px solid rgba(115, 15, 15, 0.15);
+  }
+
+  .w-search-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .w-search-input-wrap {
+    position: relative;
+    flex: 1;
+  }
+
+  .w-search-input {
+    width: 100%;
+    padding: 10px 34px 10px 14px;
+    border-radius: 2px;
+    border: 1px solid rgba(115, 15, 15, 0.25);
+    background: #FFFFFF;
+    font-size: 14px;
+    color: #3A0B0B;
+  }
+
+  .w-search-input::placeholder {
+    color: rgba(115, 15, 15, 0.45);
+  }
+
+  .w-search-input:focus {
+    outline: none;
+    border-color: #730F0F;
+    box-shadow: 0 0 0 1px #730F0F;
+  }
+
+  .w-search-clear-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: rgba(115, 15, 15, 0.1);
+    color: #730F0F;
+  }
+
+  .w-search-btn {
+    padding: 10px 20px;
+    border-radius: 2px;
+    background: #730F0F;
+    color: #F4EBDD;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+  }
+
+  .w-search-btn:hover {
+    opacity: 0.94;
+  }
+
+  /* Inline Seat Result & Facility Info Bands */
+  .w-band-not-found {
+    padding: 14px 16px;
+    background: rgba(244, 235, 221, 0.8);
+    border-bottom: 1px solid rgba(115, 15, 15, 0.15);
+    text-align: center;
+    font-size: 12px;
+    color: #730F0F;
+  }
+
+  .w-band-not-found strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .w-band-result {
+    padding: 14px 16px;
+    background: rgba(244, 235, 221, 0.78);
+    border-bottom: 1px solid rgba(115, 15, 15, 0.15);
+    border-left: 4px solid #730F0F;
+    color: #730F0F;
+  }
+
+  .w-band-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .w-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .w-badge-table {
+    padding: 2px 10px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: #730F0F;
+    color: #F4EBDD;
+  }
+
+  .w-badge-group {
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #E7D7C0;
+    color: #730F0F;
+  }
+
+  .w-badge-note {
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 12px;
+    border: 1px solid #C89D4C;
+    color: #730F0F;
+  }
+
+  .w-band-title {
+    margin: 8px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #730F0F;
+  }
+
+  .w-band-hint {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: rgba(115, 15, 15, 0.88);
+  }
+
+  .w-band-close {
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(115, 15, 15, 0.25);
+    font-size: 12px;
+    color: #730F0F;
+    flex-shrink: 0;
+  }
+
+  .w-band-close:hover {
+    background: rgba(231, 215, 192, 0.6);
+  }
+
+  .w-mates-wrap {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(115, 15, 15, 0.15);
+  }
+
+  .w-mates-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(115, 15, 15, 0.82);
+    margin-bottom: 6px;
+  }
+
+  .w-mates-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .w-mate-chip {
+    padding: 2px 10px;
+    border-radius: 2px;
+    font-size: 12px;
+    background: #F4EBDD;
+    color: #730F0F;
+    border: 1px solid rgba(115, 15, 15, 0.2);
+  }
+
+  .w-mate-chip.is-self {
+    background: #730F0F;
+    color: #F4EBDD;
+    border-color: #730F0F;
+    font-weight: 700;
+  }
+
+  .w-other-matches {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(115, 15, 15, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .w-other-match-btn {
+    padding: 2px 4px;
+    border-bottom: 1px solid rgba(115, 15, 15, 0.35);
+    color: #730F0F;
+    font-weight: 500;
+  }
+
+  .w-other-match-btn:hover {
+    border-bottom-color: #730F0F;
+  }
+
+  .w-band-facility {
+    padding: 12px 16px;
+    background: rgba(244, 235, 221, 0.78);
+    border-bottom: 1px solid rgba(115, 15, 15, 0.15);
+    border-left: 4px solid #C89D4C;
+    font-size: 12.5px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .w-band-facility-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: #730F0F;
+  }
+
+  .w-band-facility-desc {
+    margin: 2px 0 0;
+    color: rgba(115, 15, 15, 0.86);
+  }
+
+  /* Interactive 29-Table SVG Floor Plan */
+  #map-scroll-box {
+    overflow: auto;
+    padding: 8px;
+    background: #FCF8F1;
+  }
+
+  #map-zoom-inner {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 580px;
+  }
+
+  #floorplan-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  @keyframes tableHalo {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.24); opacity: 0.3; }
+  }
+
+  .table-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tableHalo 1.8s ease-in-out infinite;
+  }
+
+  .w-sheet-footer {
+    padding: 10px 16px;
+    background: #F4EBDD;
+    border-top: 1px solid rgba(115, 15, 15, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(115, 15, 15, 0.82);
+  }
+
+  /* ==================== 5. Traffic & Closing Banner ==================== */
+  #sec-traffic {
+    color: #730F0F;
+    padding: 24px 20px 32px;
+  }
+
+  .w-traffic-wrap {
+    max-width: 896px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(115, 15, 15, 0.15);
+    padding-top: 32px;
+  }
+
+  .w-traffic-head {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .w-traffic-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #730F0F;
+  }
+
+  .w-traffic-sub {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: rgba(115, 15, 15, 0.78);
+  }
+
+  .w-traffic-grid {
+    max-width: 768px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .w-traffic-col {
+    padding-top: 8px;
+  }
+
+  .w-traffic-col-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #730F0F;
+  }
+
+  .w-traffic-col-desc {
+    margin: 8px 0 0;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: rgba(115, 15, 15, 0.88);
+  }
+
+  .w-closing {
+    padding: 32px 20px 56px;
+    text-align: center;
+    color: #730F0F;
+  }
+
+  .w-closing-flower {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.16));
+  }
+
+  .w-closing-quote {
+    margin: 0;
+    font-size: 42px;
+    line-height: 1.16;
+    color: #730F0F;
+  }
+
+  .w-closing-meta {
+    margin: 16px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(115, 15, 15, 0.68);
+  }
+
+  /* ==================== Desktop Breakpoint (>= 768px) ==================== */
+  @media (min-width: 768px) {
+    .w-nav-links { gap: 22px; }
+
+    #sec-hero { padding: 48px 32px 56px; }
+    .w-hero-eyebrow { font-size: 12px; letter-spacing: 0.28em; }
+    .w-hero-title { font-size: 88px; line-height: 1.04; margin-bottom: 28px; }
+    .w-hero-polaroid-row { grid-template-columns: 1fr 48% 1fr; gap: 20px; }
+    .w-hero-flank { font-size: 13px; letter-spacing: 0.24em; }
+    .w-hero-polaroid-pad { padding: 12px 12px 24px; }
+    .w-hero-floral { width: 144px; bottom: -32px; right: -32px; }
+    .w-hero-pageboy { font-size: 13px; letter-spacing: 0.24em; margin-top: 20px; }
+    .w-hero-tagline { font-size: 13px; letter-spacing: 0.24em; margin-top: 26px; }
+
+    #sec-invite { padding: 48px 28px 56px; }
+    .w-venue-outer { padding: 10px; }
+    .w-venue-card-inner { padding: 32px 24px 36px; }
+    .w-divider-img { width: 156px; margin: 12px auto; }
+    .w-venue-date { font-size: 26px; }
+    .w-venue-hotel { font-size: 32px; }
+    .w-venue-hall { font-size: 25px; margin-top: 6px; }
+    .w-venue-addr { font-size: 19px; }
+    .w-venue-tel { font-size: 18px; letter-spacing: 0.14em; }
+    .w-jm-text { font-size: 48px; padding: 10px 0; }
+
+    #sec-schedule { margin-top: 52px; }
+    .w-schedule-title { font-size: 68px; margin-bottom: 40px; }
+    .w-schedule-grid { gap: 24px; }
+    .w-schedule-flower { width: 64px; height: 64px; margin-bottom: 12px; }
+    .w-schedule-zh { font-size: 28px; }
+    .w-schedule-en { font-size: 32px; }
+    .w-schedule-time { font-size: 14px; margin-top: 8px; }
+
+    #sec-highlights { padding: 64px 40px; }
+    .w-faq-grid { grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
+    .w-faq-head { display: block; }
+    .w-faq-title { font-size: 68px; }
+    .w-faq-floral { width: 176px; margin-top: 24px; margin-left: 56px; }
+    .w-faq-list { gap: 48px; }
+    .w-faq-desc { font-size: 17.5px; }
+
+    #sec-seating { padding: 48px 28px 32px; }
+    .w-seating-title { font-size: 64px; }
+    .w-search-band { padding: 16px; }
+    #map-scroll-box { padding: 16px; }
+
+    #sec-traffic { padding: 24px 32px 32px; }
+    .w-traffic-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .w-closing-quote { font-size: 60px; line-height: 1.12; }
+  }
+
+/* ==================== Live Sheet Status Banner ==================== */
+.w-sheet-status {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(92vw, 480px);
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: rgba(58, 11, 11, 0.94);
+  border: 1px solid rgba(200, 157, 76, 0.65);
+  color: #F4EBDD;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}

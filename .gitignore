@@ -1,0 +1,7 @@
+.DS_Store
+preview.html
+
+# Keep raw high-resolution originals local; GitHub Pages serves optimized assets/web/
+assets/*.png
+assets/*.jpg
+assets/textures/
