@@ -7,17 +7,17 @@
   <title>線上電子喜帖版型展示（共 21 款）</title>
   <meta name="description" content="共 21 款手機優先電子喜帖與互動座位查詢版型，支援單一 Google 試算表後台與 29 桌互動平面圖。" />
   <meta property="og:title" content="線上電子喜帖版型展示（共 21 款）" />
-  <meta property="og:description" content="包含 5 款全螢幕寫真邀請函、15 款互動機關喜帖與 1 款復古手工紙拼貼。" />
+  <meta property="og:description" content="包含 5 款全螢幕寫真邀請函、15 款互動機關喜帖與 1 款復古手工紙拼貼，目錄縮圖為 1:1 手機實機截圖。" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/editorial-cinema.jpg" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/previews/cinematic.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #111113;
       --surface: #19191d;
-      --border: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
       --ink: #f4f1ea;
       --muted: #9b968e;
       --accent: #d4b27a;
@@ -33,7 +33,7 @@
       overflow-x: clip;
     }
 
-    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     a { color: inherit; text-decoration: none; }
 
     .wrap {
@@ -46,7 +46,7 @@
       .wrap { padding: 0 28px; }
     }
 
-    /* Compact Mobile-First Header so Row 1 phones sit right in first screen */
+    /* Compact Mobile-First Header */
     .cat-header {
       padding: max(18px, env(safe-area-inset-top)) 0 14px;
       border-bottom: 1px solid var(--border);
@@ -118,7 +118,6 @@
       outline-offset: 2px;
     }
 
-    /* Main Sections */
     .catalog-main {
       padding: 20px 0 48px;
     }
@@ -186,28 +185,15 @@
       transform: translateY(-3px);
     }
 
-    /* Authentic 9:16 Vertical Phone Screen Frame */
+    /* Authentic 9:16 Vertical Phone Frame displaying 1:1 Captured Screenshot */
     .phone-screen {
       position: relative;
       aspect-ratio: 9 / 16;
       border-radius: 22px;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.16);
       background: #1d1d21;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
-    }
-
-    .phone-notch {
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 34%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
-      z-index: 8;
-      pointer-events: none;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
     }
 
     .phone-meta {
@@ -234,78 +220,6 @@
       flex-shrink: 0;
     }
 
-    /* ==== Collection 2: 5 9:16 Phone Miniatures ==== */
-    .p-cinematic { position: relative; }
-    .p-cinematic .scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(10, 10, 12, 0.94) 0%, rgba(10, 10, 12, 0.15) 56%);
-    }
-    .p-cinematic .txt {
-      position: absolute; left: 12px; right: 12px; bottom: 16px;
-      color: #f4f1ea;
-    }
-    .p-cinematic .txt small { display: block; font-size: 10px; color: #d4b27a; font-family: "Cormorant Garamond", serif; }
-    .p-cinematic .txt b { display: block; font-size: 14px; font-family: "Noto Serif TC", serif; font-weight: 500; margin-top: 2px; }
-
-    .p-minimal { background: #f7f5f0; padding: 10px; display: flex; flex-direction: column; }
-    .p-minimal .mat { position: relative; flex: 1; border-radius: 6px; overflow: hidden; }
-    .p-minimal .mat::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 18, 16, 0.72), transparent 55%); }
-    .p-minimal .cap { position: absolute; left: 10px; bottom: 12px; z-index: 2; color: #fff; font-family: "Noto Serif TC", serif; font-size: 13px; }
-    .p-minimal .foot { padding-top: 6px; font-size: 9px; color: #6f685d; display: flex; justify-content: space-between; }
-
-    .p-nature { position: relative; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .p-nature > img { position: absolute; inset: 0; }
-    .p-nature .glass {
-      position: relative; z-index: 2; width: 100%; padding: 14px 10px; border-radius: 12px;
-      background: rgba(248, 250, 247, 0.85); backdrop-filter: blur(8px);
-      text-align: center; color: #223026;
-    }
-    .p-nature .glass b { display: block; font-family: "Noto Serif TC", serif; font-size: 13px; font-weight: 500; }
-    .p-nature .glass span { font-size: 10px; color: #526e58; }
-
-    .p-romantic { background: #fbf7f5; display: flex; flex-direction: column; }
-    .p-romantic .top { height: 64%; overflow: hidden; }
-    .p-romantic .ribbon {
-      margin: -20px 10px 0; padding: 12px 8px; border-radius: 10px;
-      background: rgba(255, 253, 251, 0.94); border: 1px solid rgba(166, 104, 99, 0.28);
-      text-align: center; color: #332424; z-index: 2;
-    }
-    .p-romantic .ribbon b { display: block; font-family: "Noto Serif TC", serif; font-size: 13px; font-weight: 500; }
-    .p-romantic .ribbon span { font-size: 10px; color: #a66863; }
-
-    .p-vintage { position: relative; background: #160b0f; }
-    .p-vintage .frame { position: absolute; inset: 9px; border: 1px solid rgba(212, 170, 106, 0.65); z-index: 2; }
-    .p-vintage .scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(22, 11, 15, 0.94), transparent 58%); }
-    .p-vintage .cap { position: absolute; left: 12px; right: 12px; bottom: 18px; z-index: 3; text-align: center; color: #f3eadc; }
-    .p-vintage .cap small { display: block; font-size: 10px; color: #d4aa6a; }
-    .p-vintage .cap b { display: block; font-family: "Noto Serif TC", serif; font-size: 13px; font-weight: 500; }
-
-    /* ==== Collection 1: 15 Card 9:16 Phone Miniatures ==== */
-    .c-paper { background: #fdf9f0; color: #2b2723; padding: 24px 12px 14px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
-    .c-dark { background: #0e0e0e; color: #f5f0e3; padding: 24px 12px 14px; display: flex; flex-direction: column; justify-content: space-between; }
-    .c-title-sm { font-family: "Cormorant Garamond", serif; font-size: 15px; font-weight: 500; line-height: 1.15; }
-    .c-sub-sm { font-size: 10px; opacity: 0.72; }
-
-    .m-hex-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; }
-    .m-hex { aspect-ratio: 1; clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); overflow: hidden; }
-    .m-circle { width: 76%; aspect-ratio: 1; margin: 6px auto; border-radius: 50%; overflow: hidden; border: 2px solid #bfa878; }
-    .m-arch { width: 78%; height: 58%; margin: 6px auto; border-radius: 999px 999px 4px 4px; overflow: hidden; border: 1px solid #c9b58e; }
-    .m-trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; height: 58%; }
-    .m-disc { width: 78%; aspect-ratio: 1; margin: 6px auto; border-radius: 50%; background: radial-gradient(circle, #3b3936 0 28%, #161514 29% 100%); border: 2px solid #bfa878; padding: 22%; }
-    .m-disc img { border-radius: 50%; }
-    .m-wheel { width: 80%; aspect-ratio: 1; margin: 6px auto; border-radius: 50%; border: 2px solid #b8893f; display: flex; align-items: center; justify-content: center; }
-    .m-wheel-box { width: 52%; aspect-ratio: 3 / 4; border: 1px solid #b8893f; padding: 2px; background: #fff; }
-    .m-polaroid { width: 76%; margin: 8px auto; background: #fff; padding: 5px 5px 16px; border: 1px solid #e2ddd2; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08); transform: rotate(-3deg); aspect-ratio: 3 / 4; }
-    .m-film { display: grid; grid-template-columns: 44% 1fr; height: 100%; padding: 0; text-align: left; }
-    .m-film-col { background: #141414; padding: 8px 6px; border-left: 3px dashed #cbb890; border-right: 3px dashed #cbb890; display: grid; gap: 6px; }
-    .m-film-txt { padding: 14px 8px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-
-    /* ==== Scrapbook 9:16 Miniature ==== */
-    .p-scrapbook { background: #730f0f; padding: 26px 12px 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
-    .p-scrap-note { width: 100%; padding: 10px; background: #e5d4bb; color: #730f0f; text-align: center; font-family: "Noto Serif TC", serif; font-size: 11px; border: 1px solid rgba(115, 15, 15, 0.25); }
-    .p-scrap-pol { width: 78%; aspect-ratio: 3 / 4; background: #fffdf8; padding: 5px 5px 16px; transform: rotate(-3deg); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34); }
-
-    /* Footer */
     .cat-footer {
       border-top: 1px solid var(--border);
       padding: 24px 16px 40px;
@@ -320,7 +234,7 @@
     <div class="wrap">
       <div class="cat-top-row">
         <h1 class="cat-title">電子喜帖版型目錄</h1>
-        <span class="cat-sub">共 21 款 · 點擊手機畫面實機預覽</span>
+        <span class="cat-sub">共 21 款 · 實機截圖與點選預覽</span>
       </div>
       <div class="filter-scroll" role="tablist" aria-label="版型分類篩選">
         <button type="button" class="filter-btn is-active" data-filter="all">全部 21 款</button>
@@ -340,53 +254,27 @@
       </div>
       <div class="phone-grid">
         <a class="phone-card" href="../w/cinematic/">
-          <div class="phone-screen p-cinematic">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <img src="../assets/web/editorial-cinema.jpg" alt="夜幕分鏡預覽" />
-            <div class="scrim"></div>
-            <div class="txt"><small>Alex &amp; Emma</small><b>林承翰 ＆ 陳語晴</b></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/cinematic.jpg" alt="夜幕分鏡實機畫面預覽" width="792" height="1408" /></div>
           <div class="phone-meta"><span class="phone-name">夜幕分鏡</span><span class="phone-slug">cinematic</span></div>
         </a>
 
         <a class="phone-card" href="../w/minimal/">
-          <div class="phone-screen p-minimal">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="mat">
-              <img src="../assets/web/editorial-studio.jpg" alt="極簡相框預覽" />
-              <div class="cap">林承翰 ＆ 陳語晴</div>
-            </div>
-            <div class="foot"><span>2026.12.12</span><span>台北萬豪</span></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/minimal.jpg" alt="極簡相框實機畫面預覽" width="792" height="1408" /></div>
           <div class="phone-meta"><span class="phone-name">極簡相框</span><span class="phone-slug">minimal</span></div>
         </a>
 
         <a class="phone-card" href="../w/nature/">
-          <div class="phone-screen p-nature">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <img src="../assets/web/gallery-2.jpg" alt="霧面花園預覽" />
-            <div class="glass"><span>DEC 12 · 2026</span><b>林承翰 ＆ 陳語晴</b></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/nature.jpg" alt="霧面花園實機畫面預覽" width="792" height="1408" /></div>
           <div class="phone-meta"><span class="phone-name">霧面花園</span><span class="phone-slug">nature</span></div>
         </a>
 
         <a class="phone-card" href="../w/romantic/">
-          <div class="phone-screen p-romantic">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="top"><img src="../assets/web/gallery-4.jpg" alt="柔焦絲緞預覽" /></div>
-            <div class="ribbon"><span>Alex &amp; Emma</span><b>林承翰 ＆ 陳語晴</b></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/romantic.jpg" alt="柔焦絲緞實機畫面預覽" width="792" height="1408" /></div>
           <div class="phone-meta"><span class="phone-name">柔焦絲緞</span><span class="phone-slug">romantic</span></div>
         </a>
 
         <a class="phone-card" href="../w/vintage/">
-          <div class="phone-screen p-vintage">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <img src="../assets/web/gallery-3.jpg" alt="午夜絲絨預覽" />
-            <div class="frame"></div>
-            <div class="scrim"></div>
-            <div class="cap"><small>12 · 12 · 2026</small><b>林承翰 ＆ 陳語晴</b></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/vintage.jpg" alt="午夜絲絨實機畫面預覽" width="792" height="1408" /></div>
           <div class="phone-meta"><span class="phone-name">午夜絲絨</span><span class="phone-slug">vintage</span></div>
         </a>
       </div>
@@ -396,160 +284,81 @@
     <section class="group-block" data-category="cards" id="cards">
       <div class="group-head">
         <h2 class="group-title">互動機關喜帖系列（15 款）</h2>
-        <span class="group-note">保留互動轉盤、黑膠、底片與刮刮卡</span>
+        <span class="group-note">轉盤、黑膠、底片與拍立得</span>
       </div>
       <div class="phone-grid">
         <a class="phone-card" href="../w/card06/">
-          <div class="phone-screen c-paper">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-hex-pair">
-              <div class="m-hex"><img src="../assets/web/gallery-1.jpg" alt="card06 預覽" loading="lazy" /></div>
-              <div class="m-hex"><img src="../assets/web/gallery-2.jpg" alt="card06 預覽 2" loading="lazy" /></div>
-            </div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Honeycomb 12.12</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card06.jpg" alt="六角蜂巢剪影實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">六角蜂巢剪影</span><span class="phone-slug">card06</span></div>
         </a>
 
         <a class="phone-card" href="../w/card07a/">
-          <div class="phone-screen" style="position:relative;background:#f0eee9;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <img src="../assets/web/gallery-3.jpg" alt="card07a 預覽" loading="lazy" />
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(240,238,233,0.96) 28%,transparent 65%);"></div>
-            <div style="position:absolute;left:12px;right:12px;bottom:14px;color:#2b2723;"><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Watercolor Mist</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card07a.jpg" alt="水彩暈染漸層實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">水彩暈染漸層</span><span class="phone-slug">card07a</span></div>
         </a>
 
         <a class="phone-card" href="../w/card07b/">
-          <div class="phone-screen" style="display:flex;flex-direction:column;background:#fff;color:#2b2723;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div style="height:60%;overflow:hidden;"><img src="../assets/web/gallery-4.jpg" alt="card07b 預覽" loading="lazy" /></div>
-            <div style="padding:14px 10px;text-align:center;"><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Clean Split</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card07b.jpg" alt="俐落對半留白實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">俐落對半留白</span><span class="phone-slug">card07b</span></div>
         </a>
 
         <a class="phone-card" href="../w/card09/">
-          <div class="phone-screen c-paper" style="background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-trio">
-              <img src="../assets/web/gallery-1.jpg" alt="card09 預覽 1" loading="lazy" />
-              <img src="../assets/web/gallery-2.jpg" alt="card09 預覽 2" loading="lazy" />
-              <img src="../assets/web/gallery-3.jpg" alt="card09 預覽 3" loading="lazy" />
-            </div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Triple Contact</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card09.jpg" alt="三連拍直條圖庫實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">三連拍直條圖庫</span><span class="phone-slug">card09</span></div>
         </a>
 
         <a class="phone-card" href="../w/card11a/">
-          <div class="phone-screen c-paper" style="background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div style="height:56%;display:flex;align-items:center;justify-content:center;gap:4px;">
-              <div style="width:24%;height:68%;overflow:hidden;opacity:0.6;"><img src="../assets/web/gallery-1.jpg" alt="card11a 側圖" loading="lazy" /></div>
-              <div style="width:46%;height:90%;overflow:hidden;border:1px solid #bfa878;"><img src="../assets/web/gallery-4.jpg" alt="card11a 主圖" loading="lazy" /></div>
-              <div style="width:24%;height:68%;overflow:hidden;opacity:0.6;"><img src="../assets/web/gallery-2.jpg" alt="card11a 側圖 2" loading="lazy" /></div>
-            </div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Portrait Coverflow</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card11a.jpg" alt="滑動相簿卡片實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">滑動相簿卡片</span><span class="phone-slug">card11a</span></div>
         </a>
 
         <a class="phone-card" href="../w/card11b/">
-          <div class="phone-screen c-paper" style="background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-disc"><img src="../assets/web/gallery-2.jpg" alt="card11b 黑膠預覽" loading="lazy" /></div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Vinyl Side Spin</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card11b.jpg" alt="黑膠側翼旋轉實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">黑膠側翼旋轉</span><span class="phone-slug">card11b</span></div>
         </a>
 
         <a class="phone-card" href="../w/card11c/">
-          <div class="phone-screen c-paper" style="background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-disc" style="margin-top:-20px;"><img src="../assets/web/gallery-3.jpg" alt="card11c 半圓黑膠" loading="lazy" /></div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Half Disc Dome</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card11c.jpg" alt="穹頂半圓黑膠實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">穹頂半圓黑膠</span><span class="phone-slug">card11c</span></div>
         </a>
 
         <a class="phone-card" href="../w/card11d/">
-          <div class="phone-screen c-paper" style="background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-wheel" style="margin-top:-18px;"><div class="m-wheel-box"><img src="../assets/web/gallery-1.jpg" alt="card11d 摩天輪" loading="lazy" /></div></div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Ferris Dome</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card11d.jpg" alt="穹頂摩天輪相框實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">穹頂摩天輪相框</span><span class="phone-slug">card11d</span></div>
         </a>
 
         <a class="phone-card" href="../w/card11e/">
-          <div class="phone-screen c-paper" style="background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-wheel"><div class="m-wheel-box"><img src="../assets/web/gallery-4.jpg" alt="card11e 側半環" loading="lazy" /></div></div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Side Wheel</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card11e.jpg" alt="側半環摩天輪實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">側半環摩天輪</span><span class="phone-slug">card11e</span></div>
         </a>
 
         <a class="phone-card" href="../w/card13/">
-          <div class="phone-screen c-paper" style="background:#fffefa;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-polaroid"><img src="../assets/web/gallery-3.jpg" alt="card13 拍立得" loading="lazy" /></div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Polaroid Stack</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card13.jpg" alt="抽換拍立得卡片實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">抽換拍立得卡片</span><span class="phone-slug">card13</span></div>
         </a>
 
         <a class="phone-card" href="../w/card14/">
-          <div class="phone-screen c-paper m-film" style="background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-film-col" style="background:#eae4d7;border-color:#b8a070;">
-              <img src="../assets/web/gallery-2.jpg" alt="card14 底片 1" loading="lazy" />
-              <img src="../assets/web/gallery-1.jpg" alt="card14 底片 2" loading="lazy" />
-            </div>
-            <div class="m-film-txt"><div class="c-title-sm">ALEX &amp; EMMA</div><div class="c-sub-sm">12.12 · 2026</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card14.jpg" alt="米白捲軸底片實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">米白捲軸底片</span><span class="phone-slug">card14</span></div>
         </a>
 
         <a class="phone-card" href="../w/card14-dark/">
-          <div class="phone-screen c-dark m-film">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-film-col">
-              <img src="../assets/web/gallery-2.jpg" alt="card14-dark 底片 1" loading="lazy" />
-              <img src="../assets/web/gallery-4.jpg" alt="card14-dark 底片 2" loading="lazy" />
-            </div>
-            <div class="m-film-txt"><div class="c-title-sm" style="color:#f5f0e3;">ALEX &amp; EMMA</div><div class="c-sub-sm" style="color:#d4b078;">12.12 · 2026</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card14-dark.jpg" alt="深黑銀鹽暗房底片實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">深黑銀鹽暗房底片</span><span class="phone-slug">card14-dark</span></div>
         </a>
 
         <a class="phone-card" href="../w/card15/">
-          <div class="phone-screen" style="position:relative;background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <img src="../assets/web/editorial-studio.jpg" alt="card15 雙排" loading="lazy" />
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,16,0.75),transparent 52%);"></div>
-            <div style="position:absolute;left:10px;right:10px;bottom:14px;color:#fff;"><div class="c-title-sm">ALEX &amp; EMMA</div><div class="c-sub-sm">Bilingual Grid</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card15.jpg" alt="雙欄文字照片卡實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">雙欄文字照片卡</span><span class="phone-slug">card15</span></div>
         </a>
 
         <a class="phone-card" href="../w/card16/">
-          <div class="phone-screen c-paper" style="background:#f5efe5;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-arch"><img src="../assets/web/gallery-1.jpg" alt="card16 花邊拱門" loading="lazy" /></div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Scalloped Arch</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card16.jpg" alt="象牙紙花邊拱門實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">象牙紙花邊拱門</span><span class="phone-slug">card16</span></div>
         </a>
 
         <a class="phone-card" href="../w/card17/">
-          <div class="phone-screen c-paper" style="background:#faf9f7;">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="m-circle"><img src="../assets/web/gallery-4.jpg" alt="card17 置中" loading="lazy" /></div>
-            <div><div class="c-title-sm">Alex &amp; Emma</div><div class="c-sub-sm">Classic Crest</div></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/card17.jpg" alt="置中圓章賀卡實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">置中圓章賀卡</span><span class="phone-slug">card17</span></div>
         </a>
       </div>
@@ -563,11 +372,7 @@
       </div>
       <div class="phone-grid">
         <a class="phone-card" href="../w/josh-mina/">
-          <div class="phone-screen p-scrapbook">
-            <span class="phone-notch" aria-hidden="true"></span>
-            <div class="p-scrap-note">台北萬豪酒店<br />2026.12.12</div>
-            <div class="p-scrap-pol"><img src="../assets/web/hero-family-portrait.jpg" alt="勃艮第手工紙拼貼預覽" loading="lazy" /></div>
-          </div>
+          <div class="phone-screen"><img src="../assets/web/previews/josh-mina.jpg" alt="勃艮第手工紙拼貼實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
           <div class="phone-meta"><span class="phone-name">勃艮第手工紙拼貼</span><span class="phone-slug">scrapbook</span></div>
         </a>
       </div>
@@ -575,7 +380,7 @@
   </main>
 
   <footer class="cat-footer">
-    JM Wedding Studio · 全系列共用六分頁 Google 試算表後台與 29 桌平面圖
+    Atelier Muse Studio · 全系列共用六分頁 Google 試算表後台與 29 桌平面圖
   </footer>
 
   <script>

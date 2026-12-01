@@ -7,8 +7,8 @@
 
   // ==================== 1. DEFAULT DATASET (FALLBACK DEMO) ====================
   const DEFAULT_SETTINGS = {
-    site_title: 'Josh & Mina Wedding Invitation',
-    nav_brand: 'J & M',
+    site_title: 'Julian & Claire Wedding Invitation',
+    nav_brand: 'J & C',
     nav_invite: '喜帖',
     nav_schedule: '流程',
     nav_highlights: '亮點',
@@ -16,21 +16,21 @@
     nav_traffic: '交通',
 
     hero_eyebrow: 'Wedding Invitation',
-    couple_title: 'Josh and Mina',
+    couple_title: 'Julian and Claire',
     hero_left_label: 'Bride',
     hero_right_label: 'Bridegroom',
-    hero_bottom_label: 'Page Boy',
-    hero_tagline: 'Two years later, we still do!',
+    hero_bottom_label: 'Autumn Luncheon',
+    hero_tagline: 'October 16, 2027 · Taipei',
     hero_cta_text: '查詢座位與平面圖',
 
-    monogram: 'JM',
-    wedding_date: '2026年 12月12日',
-    venue_name: '台北萬豪酒店',
-    venue_hall: '萬豪5樓萬豪一廳',
-    venue_address: '台北市中山區樂群二路199號',
-    venue_phone: '(02) 8502-9999',
-    map_url: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E8%90%AC%E8%B1%AA%E9%85%92%E5%BA%97',
-    calendar_url: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Josh+%26+Mina+%E5%A9%9A%E7%A6%AE%E5%AE%B4%E5%AE%A2&dates=20261212T173000/20261212T213000&ctz=Asia/Taipei&location=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%A8%82%E7%BE%A4%E4%BA%8C%E8%B7%AF199%E8%99%9F',
+    monogram: 'JC',
+    wedding_date: '2027年 10月16日',
+    venue_name: '沐光花園酒店',
+    venue_hall: '三樓 晴空廳',
+    venue_address: '台北市信義區松仁路888號',
+    venue_phone: '(02) 2700-0000',
+    map_url: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80',
+    calendar_url: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Julian+%26+Claire+%E5%A9%9A%E7%A6%AE%E5%8D%88%E5%AE%B4&dates=20271016T113000/20271016T150000&ctz=Asia/Taipei&location=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%9D%BE%E4%BB%81%E8%B7%AF888%E8%99%9F',
     map_btn_text: '地圖導航',
     calendar_btn_text: '加入日曆',
 
@@ -44,8 +44,8 @@
     faq_heading: 'Frequently\nAsked Qs',
 
     seating_heading: 'Seating Chart',
-    seating_subtitle: '萬豪一廳 29 桌直線紅毯座位查詢 ＆ 互動平面圖',
-    seating_map_title: 'Grand Ballroom I · 直線紅毯 29 桌（不含 4 號、27 號）',
+    seating_subtitle: '晴空廳 29 桌直線紅毯座位查詢 ＆ 互動平面圖',
+    seating_map_title: '晴空廳 · 直線紅毯 29 桌（不含 4 號、27 號）',
     seating_footer_hint: '點擊任一圓桌可檢視親友名單；點擊區塊可查看設施位置',
     seating_footer_summary: '共 29 桌（主桌＋左 14 桌＋右 14 桌）',
 
@@ -56,20 +56,20 @@
     show_traffic_section: 'TRUE',
 
     traffic_heading: '交通與停車指引',
-    traffic_subtitle: '台北萬豪酒店 Taipei Marriott Hotel · 5F 萬豪一廳',
+    traffic_subtitle: '沐光花園酒店 Lumiere Garden Hotel · 3F 晴空廳',
     traffic_mrt_title: '搭乘捷運',
-    traffic_mrt_desc: '文湖線「劍南路站」3 號出口出站，沿敬業二路步行約 8 分鐘即可抵達台北萬豪酒店。',
+    traffic_mrt_desc: '捷運象山站 1 號出口出站，沿松仁路步行約 6 分鐘即可抵達沐光花園酒店（示範場地）。',
     traffic_car_title: '自行開車與停車',
-    traffic_car_desc: '飯店備有地下停車場（樂群二路入口），請將停車磁扣攜帶至 5F 接待桌進行婚宴停車折抵。',
+    traffic_car_desc: '館內地下室備有貴賓平面車位（松仁路側入口），請將停車磁扣攜帶至 3F 接待桌消磁折抵。',
 
     closing_quote: 'Just having you here is the best.',
-    closing_meta: 'Josh & Mina · 2026.12.12'
+    closing_meta: 'Julian & Claire · 2027.10.16'
   };
 
   const DEFAULT_SCHEDULE = [
-    { zh: '迎賓酒會', en: 'Welcome Reception', time: '17:30', icon: 'crimson' },
-    { zh: '賓客入席', en: 'Guest seating', time: '18:00', icon: 'golden' },
-    { zh: '宴會開始', en: 'Let the banquet begin', time: '18:30', icon: 'cream' }
+    { zh: '迎賓茶敘', en: 'Welcome Reception', time: '11:30', icon: 'crimson' },
+    { zh: '賓客入席', en: 'Guest seating', time: '12:00', icon: 'golden' },
+    { zh: '午宴開席', en: 'Let the luncheon begin', time: '12:30', icon: 'cream' }
   ];
 
   const DEFAULT_HIGHLIGHTS = [
@@ -100,7 +100,7 @@
     },
     photobooth: {
       title: '回憶拍貼機（前廳右下方）',
-      desc: '進入前廳往右前方走到底！手機照片上傳拍貼機即可無限列印，歡迎 17:30 迎賓酒會時搶先開拍。'
+      desc: '進入前廳往右前方走到底！手機照片上傳拍貼機即可無限列印，歡迎 11:30 迎賓茶敘時搶先開拍。'
     },
     kids: {
       title: '放電遊戲區（主廳右後方 · 7.20m × 3.45m）',
@@ -108,11 +108,11 @@
     },
     bar: {
       title: '迎賓酒會吧檯 & 小點（前廳右上方）',
-      desc: '17:30 準時開放，提供迎賓飲品與精緻小點心。'
+      desc: '11:30 準時開放，提供迎賓飲品與精緻小點心。'
     },
     reception: {
       title: '男女方接待桌（前廳最左側）',
-      desc: '由電梯廳進入萬豪一廳後左手邊即是接待桌，辦理簽到、領取喜餅與停車折抵。'
+      desc: '由電梯廳進入晴空廳後左手邊即是接待桌，辦理簽到、領取喜餅與停車折抵。'
     },
     backdrop: {
       title: '拍照背板區（前廳正中央下方）',
@@ -189,13 +189,13 @@
       "note": ""
     },
     {
-      "name": "Josh",
+      "name": "Julian",
       "table": "主桌",
       "group": "主婚人與新人",
       "note": "新郎"
     },
     {
-      "name": "Mina",
+      "name": "Claire",
       "table": "主桌",
       "group": "主婚人與新人",
       "note": "新娘"
@@ -1484,8 +1484,9 @@
     renderHighlights(DEFAULT_HIGHLIGHTS);
     renderFloorPlanTables();
 
+    const paramsTop = new URLSearchParams(window.location.search);
     const demoSwitcher = document.getElementById('demo-switcher-pill');
-    if (demoSwitcher && CFG.SHOW_DEMO_SWITCHER === true) {
+    if (demoSwitcher && CFG.SHOW_DEMO_SWITCHER === true && paramsTop.get('preview_shot') !== '1') {
       demoSwitcher.classList.remove('hidden');
     }
 

@@ -306,13 +306,17 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
 
   // Serve visual lookbook catalog at BOTH / (root storefront) and /catalog/
-  const rootLookbookHtml = catalogHtml
+  const bustedCatalogHtml = catalogHtml.replace(
+    /(assets\/web\/previews\/[a-z0-9-]+\.jpg)/g,
+    `$1?v=${buildHash}`
+  );
+  const rootLookbookHtml = bustedCatalogHtml
     .replace(/\.\.\/w\//g, './w/')
     .replace(/\.\.\/assets\//g, './assets/');
   fs.writeFileSync(path.join(outDir, 'index.html'), rootLookbookHtml, 'utf8');
 
   fs.mkdirSync(path.join(outDir, 'catalog'), { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'catalog/index.html'), catalogHtml, 'utf8');
+  fs.writeFileSync(path.join(outDir, 'catalog/index.html'), bustedCatalogHtml, 'utf8');
 
   for (const file of ['styles.css', 'app.js', 'config.js']) {
     fs.copyFileSync(path.join(rootDir, file), path.join(outDir, file));

@@ -31,22 +31,22 @@
   const ASSET_BASE = String(CFG.ASSET_BASE || '../../assets/web/').replace(/\/?$/, '/');
 
   const DEFAULT_SETTINGS = {
-    site_title: '林承翰 ＆ 陳語晴婚禮邀請｜Alex & Emma',
-    couple_title: 'Alex & Emma',
-    couple_title_zh: '林承翰 ＆ 陳語晴',
-    couple_title_en: 'Alex & Emma',
-    wedding_date: '2026 年 12 月 12 日（六）',
-    wedding_datetime: '2026-12-12T17:30:00+08:00',
-    venue_name: '台北萬豪酒店',
-    venue_hall: '五樓 萬豪一廳',
-    venue_address: '台北市中山區樂群二路 199 號',
-    traffic_mrt_desc: '捷運劍南路站 3 號出口步行約 8 分鐘；開車可停飯店地下停車場，離場前請至五樓接待桌消磁折抵。',
-    map_url: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E8%90%AC%E8%B1%AA%E9%85%92%E5%BA%97',
+    site_title: '林予安 ＆ 蘇語晴婚禮邀請｜Julian & Claire',
+    couple_title: 'Julian & Claire',
+    couple_title_zh: '林予安 ＆ 蘇語晴',
+    couple_title_en: 'Julian & Claire',
+    wedding_date: '2027 年 10 月 16 日（六）',
+    wedding_datetime: '2027-10-16T12:00:00+08:00',
+    venue_name: '沐光花園酒店',
+    venue_hall: '三樓 晴空廳',
+    venue_address: '台北市信義區松仁路 888 號（示範場地）',
+    traffic_mrt_desc: '捷運象山站 1 號出口步行約 6 分鐘；館內地下室備有貴賓平面車位，離場前請至三樓接待桌消磁折抵（示範資訊）。',
+    map_url: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80',
     photo_hero: '',
     hero_video_url: '',
     gallery_photos: '',
-    story_zh: '認識第七年，我們決定在今年冬天請大家吃頓飯。沒有準備太繁瑣的儀式，主要是想把平時照顧我們的長輩、還有好久沒見的朋友聚在一起，好好聊聊天、喝杯酒。十二月十二日傍晚，我們在台北萬豪五樓等大家。',
-    story_en: 'Seven years in, we are gathering our favorite people for winter dinner and drinks in Taipei. Nothing overly formal—just good food, warm company, and a toast together on December 12.',
+    story_zh: '認識第七年，我們決定在明年秋天請大家吃頓午飯。沒有準備繁瑣的儀式，主要是想把平時照顧我們的長輩、還有好久沒見的朋友聚在一起，好好聊聊天、喝杯酒。十月十六日中午，我們在沐光花園酒店三樓等大家。',
+    story_en: 'Seven years in, we are gathering our favorite people for an autumn luncheon in Taipei. Nothing overly formal—just good food, warm company, and a toast together on October 16, 2027.',
     dress_code_zh: '米白、香檳、淺卡其或深灰正裝',
     dress_code_en: 'Ivory, champagne, taupe, or charcoal attire',
     rsvp_formspree_id: '',
@@ -56,17 +56,17 @@
     show_seating_section: 'TRUE',
     show_floorplan_map: 'TRUE',
     show_tablemates: 'TRUE',
-    seating_map_title: '萬豪一廳 · 直線紅毯 29 桌（不含 4 號、27 號）',
+    seating_map_title: '晴空廳 · 直線紅毯 29 桌（不含 4 號、27 號）',
     seating_footer_hint: '點選圓桌可查看同桌名單，點選區塊可查看設施說明',
     seating_footer_summary: '共 29 桌（主桌＋左 14 桌＋右 14 桌）',
     bgm_url: '',
-    closing_meta: '2026 年 12 月 12 日 · 台北萬豪酒店'
+    closing_meta: '2027 年 10 月 16 日 · 沐光花園酒店'
   };
 
   const DEFAULT_SCHEDULE = [
-    { zh: '迎賓酒會與茶點', en: 'Welcome Drinks', time: '17:30' },
-    { zh: '親友入席', en: 'Seating', time: '18:00' },
-    { zh: '晚宴開席', en: 'Dinner Service', time: '18:30' }
+    { zh: '迎賓茶敘', en: 'Welcome Drinks', time: '11:30' },
+    { zh: '親友入席', en: 'Guest Seating', time: '12:00' },
+    { zh: '午宴開席', en: 'Luncheon Service', time: '12:30' }
   ];
 
   const DEFAULT_HIGHLIGHTS = [
@@ -103,7 +103,7 @@
     claw: { title: '迎賓娃娃機（前廳左上、送客門旁）', desc: '現場工作人員備有免費代幣，迎賓酒會時即可開夾。' },
     photobooth: { title: '即拍即印拍貼機（前廳右下方）', desc: '支援現場合照與手機選圖上傳免費列印。' },
     kids: { title: '兒童遊戲角（主廳右後方）', desc: '軟墊安全空間，有陪玩姊姊協助照看小朋友。' },
-    bar: { title: '迎賓酒會吧檯與茶點（前廳右上方）', desc: '17:30 準時開放，備有無酒精特調、氣泡酒與輕食小點。' },
+    bar: { title: '迎賓酒會吧檯與茶點（前廳右上方）', desc: '11:30 準時開放，備有無酒精特調、氣泡酒與輕食小點。' },
     reception: { title: '男女方接待桌（前廳左側）', desc: '辦理禮金簽到、領取喜餅與停車折抵消磁。' },
     backdrop: { title: '拍照背板區（前廳正中下方）', desc: '婚宴開場前與送客時段歡迎自由合影留念。' }
   };
@@ -145,8 +145,8 @@
     { name: '林淑芬', table: '主桌', group: '主婚人與新人', note: '' },
     { name: '陳志明', table: '主桌', group: '主婚人與新人', note: '' },
     { name: '張秀梅', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: 'Alex', table: '主桌', group: '主婚人與新人', note: '新郎' },
-    { name: 'Emma', table: '主桌', group: '主婚人與新人', note: '新娘' },
+    { name: 'Julian', table: '主桌', group: '主婚人與新人', note: '新郎' },
+    { name: 'Claire', table: '主桌', group: '主婚人與新人', note: '新娘' },
     { name: '林美玲', table: '1', group: '女方至親', note: '素食' },
     { name: '林宗翰', table: '1', group: '女方至親', note: '' },
     { name: '吳佳穎', table: '3', group: '女方親戚', note: '兒童座椅 x1' },
@@ -316,8 +316,8 @@
     document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
     if (s.site_title) document.title = s.site_title;
 
-    const coupleZh = s.couple_title_zh || s.couple_title || '林承翰 ＆ 陳語晴';
-    const coupleEn = s.couple_title_en || s.couple_title || 'Alex & Emma';
+    const coupleZh = s.couple_title_zh || s.couple_title || '林予安 ＆ 蘇語晴';
+    const coupleEn = s.couple_title_en || s.couple_title || 'Julian & Claire';
     const coupleCurrent = lang === 'zh' ? coupleZh : coupleEn;
 
     document.querySelectorAll('[data-bind="couple"]').forEach(el => { el.textContent = coupleEn; });
@@ -497,7 +497,7 @@
   function startCountdown() {
     const box = document.getElementById('countdown');
     if (!box) return;
-    const target = new Date(state.settings.wedding_datetime || '2026-12-12T17:30:00+08:00').getTime();
+    const target = new Date(state.settings.wedding_datetime || '2027-10-16T12:00:00+08:00').getTime();
     if (Number.isNaN(target)) { box.innerHTML = ''; return; }
 
     const tick = () => {
@@ -527,13 +527,14 @@
     if (state.slideTimer) clearInterval(state.slideTimer);
     const wraps = document.querySelectorAll('[data-hero-slideshow]');
     if (!wraps.length) return;
+    const isPreviewShot = new URLSearchParams(window.location.search).get('preview_shot') === '1';
     const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     wraps.forEach(wrap => {
       const slides = Array.from(wrap.querySelectorAll('.slide'));
       if (slides.length <= 1) return;
       let idx = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
       slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-      if (reduceMotion) return;
+      if (reduceMotion || isPreviewShot) return;
       state.slideTimer = setInterval(() => {
         slides[idx].classList.remove('is-active');
         idx = (idx + 1) % slides.length;
@@ -545,10 +546,10 @@
   function renderWeddingCalendar() {
     const hosts = document.querySelectorAll('[data-wedding-calendar]');
     if (!hosts.length) return;
-    const dt = new Date(state.settings.wedding_datetime || '2026-12-12T17:30:00+08:00');
-    const year = Number.isNaN(dt.getTime()) ? 2026 : dt.getFullYear();
-    const monthIdx = Number.isNaN(dt.getTime()) ? 11 : dt.getMonth();
-    const targetDay = Number.isNaN(dt.getTime()) ? 12 : dt.getDate();
+    const dt = new Date(state.settings.wedding_datetime || '2027-10-16T12:00:00+08:00');
+    const year = Number.isNaN(dt.getTime()) ? 2027 : dt.getFullYear();
+    const monthIdx = Number.isNaN(dt.getTime()) ? 9 : dt.getMonth();
+    const targetDay = Number.isNaN(dt.getTime()) ? 16 : dt.getDate();
     const firstDow = new Date(year, monthIdx, 1).getDay();
     const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
     const monthStr = String(monthIdx + 1).padStart(2, '0');
@@ -562,7 +563,7 @@
       const aria = d === targetDay ? ' aria-current="date"' : '';
       cells += '<span class="' + cls + '"' + aria + '>' + d + '</span>';
     }
-    const label = state.lang === 'zh' ? '晚宴日 · 17:30 入席' : 'Wedding Day · 17:30';
+    const label = state.lang === 'zh' ? '午宴日 · 12:00 入席' : 'Luncheon · 12:00';
     hosts.forEach(host => {
       host.innerHTML =
         '<div class="ecms-cal-card">' +
@@ -971,7 +972,7 @@
     const calBtn = document.getElementById('addToCalendar');
     if (calBtn) {
       calBtn.addEventListener('click', () => {
-        const start = new Date(state.settings.wedding_datetime || '2026-12-12T17:30:00+08:00');
+        const start = new Date(state.settings.wedding_datetime || '2027-10-16T12:00:00+08:00');
         const end = new Date(start.getTime() + 3.5 * 3600000);
         const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
         const summary = (state.settings.couple_title_en || state.settings.couple_title || 'Wedding') + ' Wedding';
@@ -1128,8 +1129,9 @@
       });
     }
 
-    // Bottom Scroll-Activated Action Bar (strictly hidden on Hero screen!)
-    if (!document.getElementById('ecms-bottom-bar')) {
+    // Bottom Scroll-Activated Action Bar (strictly hidden on Hero screen & during preview_shot)
+    const isPreviewShot = new URLSearchParams(window.location.search).get('preview_shot') === '1';
+    if (!isPreviewShot && !document.getElementById('ecms-bottom-bar')) {
       const curTheme = String(CFG.THEME || document.body.getAttribute('data-theme') || '').trim();
       const showDemo = CFG.SHOW_DEMO_SWITCHER === true;
       const bar = document.createElement('nav');

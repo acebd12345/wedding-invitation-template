@@ -12,7 +12,7 @@
  * 注意：Google 試算表右上角「共用」必須設為「知道連結的使用者皆可檢視」。
  */
 window.WEDDING_CONFIG = {
-  // 留空時，開啟首頁會顯示示範婚禮內容（Josh & Mina 29 桌範例資料）
+  // 留空時，開啟首頁會顯示示範婚禮內容（Julian & Claire 29 桌範例資料）
   SHEET_ID: '',
 
   // 選填：若同時部署了 Google Apps Script ?format=json API，也可填寫其 /exec 網址

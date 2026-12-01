@@ -31,7 +31,7 @@
     claw: { title: '歡樂夾娃娃機（前廳左上、送客門旁）', desc: '不限次數免費投幣，夾完為止；請向工作人員索取代幣。' },
     photobooth: { title: '回憶拍貼機（前廳右下方）', desc: '手機照片上傳即可無限列印，歡迎迎賓酒會時開拍。' },
     kids: { title: '放電遊戲區（主廳右後方 · 7.20m × 3.45m）', desc: '位於紅毯右側後方區域，有陪玩姊姊協助安全照看。' },
-    bar: { title: '迎賓酒會吧檯 & 小點（前廳右上方）', desc: '17:30 準時開放，提供迎賓飲品與精緻點心。' },
+    bar: { title: '迎賓酒會吧檯 & 小點（前廳右上方）', desc: '11:30 準時開放，提供迎賓飲品與精緻點心。' },
     reception: { title: '男女方接待桌（前廳最左側）', desc: '辦理簽到、領取喜餅與停車折抵。' },
     backdrop: { title: '拍照背板區（前廳正中央下方）', desc: '婚宴前與送客時段歡迎自由合影留念。' }
   };
@@ -73,8 +73,8 @@
     { name: '林淑芬', table: '主桌', group: '主婚人與新人', note: '' },
     { name: '陳志明', table: '主桌', group: '主婚人與新人', note: '' },
     { name: '張秀梅', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: 'Alex', table: '主桌', group: '主婚人與新人', note: '新郎' },
-    { name: 'Emma', table: '主桌', group: '主婚人與新人', note: '新娘' },
+    { name: 'Julian', table: '主桌', group: '主婚人與新人', note: '新郎' },
+    { name: 'Claire', table: '主桌', group: '主婚人與新人', note: '新娘' },
     { name: '林美玲', table: '1', group: '女方至親', note: '素食' },
     { name: '林宗翰', table: '1', group: '女方至親', note: '' },
     { name: '吳佳穎', table: '3', group: '女方親戚', note: '兒童座椅 x1' },
@@ -91,7 +91,7 @@
       show_seating_section: 'TRUE',
       show_floorplan_map: 'TRUE',
       show_tablemates: 'TRUE',
-      seating_map_title: 'Grand Ballroom I · 直線紅毯 29 桌（不含 4 號、27 號）',
+      seating_map_title: '晴空廳 · 直線紅毯 29 桌（不含 4 號、27 號）',
       seating_footer_hint: '點擊任一圓桌可檢視親友名單；點擊區塊可查看設施位置',
       seating_footer_summary: '共 29 桌（主桌＋左 14 桌＋右 14 桌）'
     },
@@ -690,6 +690,7 @@
   // ==================== DEMO BAR & RSVP ====================
   function mountDemoSwitcher() {
     if (CFG.SHOW_DEMO_SWITCHER !== true) return;
+    if (new URLSearchParams(window.location.search).get('preview_shot') === '1') return;
     const curSlug = String(CFG.TEMPLATE_ID || CFG.CLIENT_SLUG || '').trim();
     const idx = Math.max(0, CARD_CATALOG.findIndex(c => c.slug === curSlug));
     const cur = CARD_CATALOG[idx] || { slug: curSlug, title: curSlug };
