@@ -882,8 +882,8 @@
 
     const appEl = document.getElementById('wedding-app');
     if (appEl) {
-      const bTex = resolveTextureUrl(s.burgundy_texture, ASSET_BASE + 'burgundy-4.jpg');
-      const cTex = resolveTextureUrl(s.cream_texture, ASSET_BASE + 'cream-3.jpg');
+      const bTex = new URL(resolveTextureUrl(s.burgundy_texture, ASSET_BASE + 'burgundy-4.jpg'), window.location.href).href;
+      const cTex = new URL(resolveTextureUrl(s.cream_texture, ASSET_BASE + 'cream-3.jpg'), window.location.href).href;
       appEl.style.setProperty('--tex-burgundy', 'url("' + bTex + '")');
       appEl.style.setProperty('--tex-cream', 'url("' + cTex + '")');
     }
