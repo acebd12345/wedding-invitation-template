@@ -2,7 +2,7 @@
 /**
  * Add or update a client entry in clients.json.
  * Usage:
- *   node scripts/new-client.mjs <slug> "<coupleName>" "<sheetIdOrUrl>" [snapshot|live]
+ *   node scripts/new-client.mjs <slug> "<coupleName>" "<sheetIdOrUrl>" [template] [snapshot|live]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,11 +12,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const clientsPath = path.join(rootDir, 'clients.json');
 
-const [, , rawSlug, coupleName, rawSheet = '', rawMode = 'snapshot'] = process.argv;
+const VALID_TEMPLATES = new Set(['scrapbook', 'cinematic', 'minimal', 'nature', 'romantic', 'vintage']);
+const [, , rawSlug, coupleName, rawSheet = '', arg4 = 'scrapbook', arg5 = 'snapshot'] = process.argv;
 
 if (!rawSlug || !coupleName) {
-  console.error('用法：node scripts/new-client.mjs <slug> "<新人名稱>" "<試算表ID或網址>" [snapshot|live]');
-  console.error('範例：node scripts/new-client.mjs kevin-alice "Kevin & Alice" "https://docs.google.com/spreadsheets/d/1AbCd.../edit" snapshot');
+  console.error('用法：node scripts/new-client.mjs <slug> "<新人名稱>" "<試算表ID或網址>" [版型] [snapshot|live]');
+  console.error('可用版型：scrapbook（預設，酒紅復古拼貼）| cinematic | minimal | nature | romantic | vintage');
+  console.error('範例：node scripts/new-client.mjs kevin-alice "Kevin & Alice" "https://docs.google.com/spreadsheets/d/1AbCd.../edit" cinematic snapshot');
   process.exit(1);
 }
 
@@ -33,7 +35,10 @@ function extractSheetId(raw) {
   return m ? m[1] : val;
 }
 
-const mode = rawMode === 'live' ? 'live' : 'snapshot';
+// Allow skipping template arg cleanly: new-client.mjs slug "Name" "sheet" live
+let template = VALID_TEMPLATES.has(arg4) ? arg4 : 'scrapbook';
+let mode = (arg4 === 'live' || arg5 === 'live') ? 'live' : 'snapshot';
+
 const sheetId = extractSheetId(rawSheet);
 const registry = JSON.parse(fs.readFileSync(clientsPath, 'utf8'));
 const existingIdx = registry.clients.findIndex(c => c.slug === slug);
@@ -41,6 +46,7 @@ const existingIdx = registry.clients.findIndex(c => c.slug === slug);
 const entry = {
   slug,
   coupleName: coupleName.trim(),
+  template,
   sheetId,
   mode,
   status: 'active',
@@ -52,10 +58,10 @@ const entry = {
 
 if (existingIdx >= 0) {
   registry.clients[existingIdx] = Object.assign({}, registry.clients[existingIdx], entry);
-  console.log(`已更新客戶：${slug}`);
+  console.log(`已更新客戶：${slug}（版型：${template} / 模式：${mode}）`);
 } else {
   registry.clients.push(entry);
-  console.log(`已新增客戶：${slug}`);
+  console.log(`已新增客戶：${slug}（版型：${template} / 模式：${mode}）`);
 }
 
 fs.writeFileSync(clientsPath, JSON.stringify(registry, null, 2) + '\n', 'utf8');

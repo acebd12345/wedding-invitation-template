@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0E0E0E" />
+  <title>Wedding Invitation</title>
+  <meta name="description" content="線上婚禮喜帖與互動座位查詢" />
+  <meta property="og:title" content="Wedding Invitation" />
+  <meta property="og:description" content="線上婚禮喜帖與互動座位查詢" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/hero-family-portrait.jpg" />
+  <link id="theme-stylesheet" rel="stylesheet" href="../../templates/editorial/themes/cinematic.css" />
+  <link rel="stylesheet" href="../../templates/editorial/base.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body data-theme="cinematic">
+
+  <!-- Side Dot Nav -->
+  <nav class="dot-nav" aria-label="Sections">
+    <a href="#hero" class="dot is-active" data-target="hero" aria-label="Top"></a>
+    <a href="#story" class="dot" data-target="story" aria-label="Story"></a>
+    <a href="#details" class="dot" data-target="details" aria-label="Details"></a>
+    <a href="#gallery" class="dot" data-target="gallery" aria-label="Gallery"></a>
+    <a href="#seating" class="dot" data-target="seating" aria-label="Seating"></a>
+    <a href="#rsvp" class="dot" data-target="rsvp" aria-label="RSVP"></a>
+  </nav>
+
+  <!-- HERO: Full-Bleed Photo / Video + Live Countdown -->
+  <header class="hero" id="hero">
+    <div class="hero-media">
+      <img class="hero-image" data-bind="heroImage" src="../../assets/web/hero-family-portrait.jpg" alt="Wedding Hero" decoding="async" fetchpriority="high" />
+      <video class="hero-video" data-bind="heroVideo" autoplay muted loop playsinline hidden></video>
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-bind="heroEyebrow">Wedding Invitation</p>
+      <h1 class="couple" data-bind="couple">Alex &amp; Emma</h1>
+      <p class="hero-date" data-bind="dateDisplay">2026年 12月12日</p>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
+    <span class="hero-cue" aria-hidden="true">
+      <span class="hero-cue-line"></span>
+    </span>
+  </header>
+
+  <main class="content">
+    <!-- STORY -->
+    <section class="section section-story" id="story">
+      <p class="section-eyebrow" data-i18n="story_eyebrow">第 一 章</p>
+      <h2 class="section-title" data-i18n="story">我們的故事</h2>
+      <p class="story-text" data-bind="story"></p>
+    </section>
+
+    <!-- DETAILS -->
+    <section class="section section-details" id="details">
+      <p class="section-eyebrow" data-i18n="details_eyebrow">當  日</p>
+      <h2 class="section-title" data-i18n="details">婚禮當日</h2>
+
+      <div class="details-stack">
+        <article class="detail-block">
+          <p class="detail-label" data-i18n="time">時間</p>
+          <p class="detail-headline" data-bind="dateDisplay"></p>
+          <ul class="schedule-list" data-bind="schedule"></ul>
+          <button class="ghost-btn" id="addToCalendar" type="button">
+            <span data-i18n="addToCalendar">加入行事曆</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="detail-block">
+          <p class="detail-label" data-i18n="location">地點</p>
+          <p class="detail-headline" data-bind="venueName"></p>
+          <p class="detail-sub" data-bind="venueAddress"></p>
+          <p class="detail-muted" data-bind="venueTransport"></p>
+          <a class="ghost-btn" id="openMaps" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="openMaps">開啟地圖導航</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="detail-block detail-block-inline">
+          <p class="detail-label" data-i18n="dressCode">著裝</p>
+          <p class="detail-headline" data-bind="dressCode"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY: Horizontal Swipe Carousel -->
+    <section class="section section-gallery" id="gallery">
+      <p class="section-eyebrow" data-i18n="gallery_eyebrow">記  錄</p>
+      <h2 class="section-title" data-i18n="gallery">時光片段</h2>
+      <div class="gallery-rail" data-bind="gallery"></div>
+    </section>
+
+    <!-- INTERACTIVE SEATING CHART (Unified Sheet CMS + 29-Table Map) -->
+    <section class="section section-seating" id="seating">
+      <p class="section-eyebrow" data-i18n="seating_eyebrow">座  位</p>
+      <h2 class="section-title" data-i18n="seating">座位查詢</h2>
+
+      <div class="seating-sheet">
+        <div class="seating-search-bar">
+          <div class="seating-input-wrap">
+            <input id="seat-search-input" type="text" placeholder="請輸入您的姓名或桌號" autocomplete="off" />
+            <button id="seat-clear-btn" type="button" class="seating-clear-btn hidden" aria-label="清除搜尋">✕</button>
+          </div>
+          <button id="seat-search-btn" type="button" class="ghost-btn seating-search-btn">查詢座位</button>
+        </div>
+
+        <div id="seat-result-card"></div>
+
+        <div id="facility-info-card" class="seat-band-card is-facility hidden">
+          <div>
+            <div id="facility-info-title" class="seat-headline"></div>
+            <p id="facility-info-desc" class="seat-hint"></p>
+          </div>
+          <button type="button" onclick="selectFacility('all')" class="seat-close-btn">關閉</button>
+        </div>
+
+        <div id="map-scroll-box" class="seating-map-wrap">
+          <div class="seating-map-inner">
+            <svg id="floorplan-svg" viewBox="0 0 600 660" role="img" aria-label="宴會廳 29 桌直線紅毯互動平面圖">
+              <defs>
+                <linearGradient id="carpetGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8B1111" />
+                  <stop offset="100%" stop-color="#B91C1C" />
+                </linearGradient>
+                <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <text id="svg-map-title" x="300" y="15" text-anchor="middle" fill="#730F0F" font-size="11" font-weight="600" letter-spacing="1">
+                Grand Ballroom I · 直線紅毯 29 桌（不含 4 號、27 號）
+              </text>
+
+              <rect x="30" y="24" width="540" height="421" rx="8" fill="#FAF4EA" stroke="#730F0F" stroke-width="2" />
+              <rect x="30" y="445" width="540" height="192" rx="8" fill="#F3E9D8" stroke="#730F0F" stroke-width="1.6" stroke-dasharray="5 3" />
+
+              <line x1="30" y1="445" x2="108" y2="445" stroke="#730F0F" stroke-width="3" />
+              <line x1="162" y1="445" x2="270" y2="445" stroke="#730F0F" stroke-width="3" />
+              <line x1="330" y1="445" x2="570" y2="445" stroke="#730F0F" stroke-width="3" />
+
+              <g>
+                <rect x="110" y="435" width="50" height="20" rx="2" fill="#E6ECEF" stroke="#5A7284" stroke-width="1" />
+                <text x="135" y="448" text-anchor="middle" fill="#2F4657" font-size="9.5" font-weight="700">送客出口 ↓</text>
+              </g>
+
+              <rect x="215" y="34" width="170" height="44" rx="3" fill="#4A3C38" stroke="#2D2220" stroke-width="1.5" />
+              <text x="300" y="55" text-anchor="middle" fill="#F4EBDD" font-size="13" font-weight="700">主舞台 Stage</text>
+              <text x="300" y="70" text-anchor="middle" fill="#E7D7C0" font-size="9.5">7.32m × 3.66m</text>
+
+              <circle cx="192" cy="64" r="8" fill="#DFC48C" stroke="#8C6D3F" stroke-width="1.5" />
+              <text x="164" y="67" text-anchor="end" fill="#730F0F" font-size="10" font-weight="600">香檳塔</text>
+
+              <rect x="282" y="146" width="36" height="306" rx="2" fill="url(#carpetGrad)" opacity="0.92" />
+              <text x="300" y="295" text-anchor="middle" fill="#F4EBDD" font-size="11" font-weight="700" writing-mode="tb">直線紅毯</text>
+
+              <g>
+                <path d="M300 486 L300 456 M293 464 L300 455 L307 464" stroke="#730F0F" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="300" y="499" text-anchor="middle" fill="#730F0F" font-size="10" font-weight="700">宴會廳入口 ↑</text>
+              </g>
+
+              <g class="facility-node" style="cursor:pointer;" data-facility="kids" onclick="selectFacility('kids')">
+                <rect x="404" y="380" width="156" height="54" rx="4" fill="#EFE0DC" stroke="#730F0F" stroke-width="1.4" stroke-dasharray="4 2" />
+                <text x="482" y="403" text-anchor="middle" fill="#730F0F" font-size="12" font-weight="700">兒童遊戲區</text>
+                <text x="482" y="420" text-anchor="middle" fill="#730F0F" opacity="0.82" font-size="9.5">7.20m × 3.45m · 陪玩姊姊照看</text>
+              </g>
+
+              <g class="facility-node" style="cursor:pointer;" data-facility="reception" onclick="selectFacility('reception')">
+                <rect x="40" y="502" width="54" height="82" rx="3" fill="#EFE4D0" stroke="#8C6D3F" stroke-width="1.4" />
+                <text x="67" y="538" text-anchor="middle" fill="#5C4018" font-size="10.5" font-weight="700">男女方</text>
+                <text x="67" y="554" text-anchor="middle" fill="#5C4018" font-size="10.5" font-weight="700">接待桌</text>
+              </g>
+
+              <g>
+                <path d="M116 648 L116 618 M110 626 L116 617 L122 626" stroke="#730F0F" stroke-width="2" fill="none" stroke-linecap="round" />
+                <text x="142" y="630" text-anchor="start" fill="#730F0F" font-size="10" font-weight="600">梯廳入口</text>
+              </g>
+
+              <g class="facility-node" style="cursor:pointer;" data-facility="claw" onclick="selectFacility('claw')">
+                <rect x="166" y="458" width="84" height="36" rx="3" fill="#EFE0DC" stroke="#730F0F" stroke-width="1.4" />
+                <text x="208" y="480" text-anchor="middle" fill="#730F0F" font-size="11" font-weight="700">娃娃機台</text>
+              </g>
+
+              <g>
+                <rect x="196" y="504" width="66" height="32" rx="3" fill="#F4EBDD" stroke="#8C6D3F" stroke-width="1.2" />
+                <text x="229" y="524" text-anchor="middle" fill="#5C4018" font-size="10" font-weight="600">座位看板</text>
+              </g>
+
+              <g class="facility-node" style="cursor:pointer;" data-facility="backdrop" onclick="selectFacility('backdrop')">
+                <rect x="242" y="588" width="118" height="38" rx="3" fill="#EAE3D9" stroke="#5B4636" stroke-width="1.4" />
+                <text x="301" y="611" text-anchor="middle" fill="#4A382B" font-size="11" font-weight="700">拍照背板區</text>
+              </g>
+
+              <g class="facility-node" style="cursor:pointer;" data-facility="bar" onclick="selectFacility('bar')">
+                <rect x="356" y="458" width="96" height="36" rx="3" fill="#EFE4D0" stroke="#8C6D3F" stroke-width="1.4" />
+                <text x="404" y="480" text-anchor="middle" fill="#5C4018" font-size="11" font-weight="700">酒會吧檯</text>
+                <rect x="466" y="464" width="88" height="44" rx="3" fill="#EFE4D0" stroke="#8C6D3F" stroke-width="1.2" />
+                <text x="510" y="490" text-anchor="middle" fill="#5C4018" font-size="10.5" font-weight="700">迎賓小點</text>
+              </g>
+
+              <g class="facility-node" style="cursor:pointer;" data-facility="photobooth" onclick="selectFacility('photobooth')">
+                <rect x="396" y="566" width="114" height="46" rx="3" fill="#EAE3D9" stroke="#5B4636" stroke-width="1.4" />
+                <text x="453" y="593" text-anchor="middle" fill="#4A382B" font-size="11.5" font-weight="700">拍貼區</text>
+              </g>
+
+              <g id="svg-tables-layer"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div id="seating-footer-bar" class="seating-footer-strip">
+          <span id="txt-seating-footer-hint">點擊任一圓桌可檢視親友名單；點擊區塊可查看設施位置</span>
+          <span id="txt-seating-footer-summary">共 29 桌（主桌＋左 14 桌＋右 14 桌）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section section-rsvp" id="rsvp">
+      <p class="section-eyebrow" data-i18n="rsvp_eyebrow">回  覆</p>
+      <h2 class="section-title" data-i18n="rsvp">出席回覆</h2>
+      <form id="rsvpForm" novalidate>
+        <div class="form-group">
+          <label data-i18n="name" for="rsvp-name">姓名</label>
+          <input id="rsvp-name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="guests" for="guestsSelect">人數</label>
+          <select name="guests" id="guestsSelect"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="note" for="rsvp-note">備註 / 飲食偏好</label>
+          <textarea id="rsvp-note" name="note" rows="3"></textarea>
+        </div>
+        <button type="submit" data-i18n="send">送出回覆</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span data-bind="footer"></span>
+  </footer>
+
+  <!-- Mobile Sticky CTA -->
+  <a href="#seating" class="sticky-cta" id="stickyCta" data-i18n="stickyCta">查詢座位 →</a>
+
+  <!-- Bilingual Language Toggle -->
+  <button class="lang-btn" id="langToggle" type="button">EN</button>
+
+  <!-- Optional BGM Control -->
+  <div class="music-control" id="musicControl" hidden>
+    <audio id="bgm" loop preload="none"></audio>
+    <button id="musicToggle" type="button" aria-label="Toggle music">♪</button>
+    <input type="range" id="musicVolume" min="0" max="1" step="0.1" value="0.5" />
+  </div>
+
+  <!-- Native Dialog Photo Lightbox (zero external JS) -->
+  <dialog id="photoLightbox" class="lightbox-modal" aria-label="照片放大檢視">
+    <div class="lightbox-frame">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="關閉">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </dialog>
+
+  <div id="statusToast" class="status-toast hidden" role="status" aria-live="polite"></div>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-app.js"></script>
+</body>
+</html>

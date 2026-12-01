@@ -5,12 +5,25 @@
     {
       "slug": "josh-mina",
       "coupleName": "Josh & Mina",
+      "template": "scrapbook",
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
       "ogTitle": "Josh & Mina Wedding Invitation",
-      "ogDescription": "2026年12月12日 · 台北萬豪酒店 5F 萬豪一廳｜線上喜帖與 29 桌互動座位查詢",
+      "ogDescription": "2026年12月12日 · 台北萬豪酒店 5F 萬豪一廳｜復古手工紙喜帖與 29 桌互動座位查詢",
+      "ogImage": ""
+    },
+    {
+      "slug": "cinematic-demo",
+      "coupleName": "Alex & Emma",
+      "template": "cinematic",
+      "sheetId": "",
+      "mode": "snapshot",
+      "status": "active",
+      "expiresAt": "",
+      "ogTitle": "Alex & Emma Wedding Invitation",
+      "ogDescription": "2026年12月12日 · 台北萬豪酒店｜全螢幕婚紗電影風範本（支援 5 款主題切換）",
       "ogImage": ""
     }
   ]

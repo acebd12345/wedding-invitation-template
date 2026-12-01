@@ -1,0 +1,171 @@
+/* ─────────────────────────────────────────────
+   Deco Midnight — 午夜藏青 × 金箔 × 翡翠綠
+   靈感：Art Deco、The Great Gatsby、爵士晚宴
+   全面拋棄棕色 sepia 與拍立得，改走幾何金紋
+   ───────────────────────────────────────────── */
+:root {
+    --bg: #0E1F2C;
+    --text: #F0E6D2;
+    --accent: #D4AF37;
+    --accent-contrast: #0E1F2C;
+    --card: #143042;
+    --border: rgba(212, 175, 55, 0.25);
+    --subtle: #8A9BA8;
+    --secondary: #1F4A3F;
+    --nav-bg: rgba(14, 31, 44, 0.88);
+    --hero-bg: linear-gradient(180deg, #0E1F2C 0%, #143042 60%, #0E1F2C 100%);
+
+    --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+    --font-heading: 'DM Serif Display', 'Noto Serif TC', serif;
+    --font-display: 'DM Serif Display', 'Noto Serif TC', serif;
+    --font-logo: 'DM Serif Display', serif;
+
+    --logo-size: 1.05rem;
+    --logo-spacing: 0.55em;
+    --logo-weight: 400;
+    --logo-transform: uppercase;
+
+    --couple-spacing: -0.005em;
+    --couple-weight: 400;
+    --couple-line-height: 1;
+
+    --title-weight: 400;
+    --title-spacing: 0.04em;
+    --title-divider-width: 60px;
+    --title-divider-opacity: 0.7;
+
+    --card-padding: 64px 56px;
+    --card-border: 1px solid rgba(212, 175, 55, 0.25);
+    --card-radius: 0;
+    --button-radius: 0;
+    --gallery-radius: 0;
+    --gallery-aspect: 3/4;
+    --gallery-filter: saturate(0.85) brightness(0.95) contrast(1.05);
+    --gallery-hover-filter: saturate(1) brightness(1) contrast(1);
+}
+
+body[data-theme="vintage"] {
+    background: var(--bg);
+}
+
+/* 細金線雙層 nav */
+body[data-theme="vintage"] .nav {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: inset 0 -3px 0 -1px rgba(212, 175, 55, 0.08);
+}
+
+body[data-theme="vintage"] .nav-links a {
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0.32em;
+}
+
+/* 區塊標題使用大寫追蹤字距 */
+body[data-theme="vintage"] .section-title {
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    letter-spacing: 0.18em;
+}
+
+/* 標題上方裝飾線 */
+body[data-theme="vintage"] .section-title {
+    position: relative;
+    padding-top: 36px;
+}
+
+body[data-theme="vintage"] .section-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 8px;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 80 8' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23D4AF37' stroke-width='1'%3E%3Cline x1='0' y1='4' x2='30' y2='4'/%3E%3Cpolygon points='40,0 44,4 40,8 36,4' fill='%23D4AF37'/%3E%3Cline x1='50' y1='4' x2='80' y2='4'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0.85;
+}
+
+/* card 四角金箔幾何裝飾 */
+body[data-theme="vintage"] .card {
+    background: var(--card);
+    background-image:
+        linear-gradient(135deg, rgba(212, 175, 55, 0.06) 0%, transparent 30%),
+        linear-gradient(-135deg, rgba(212, 175, 55, 0.06) 0%, transparent 30%);
+}
+
+body[data-theme="vintage"] .card::before,
+body[data-theme="vintage"] .card::after {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-style: solid;
+    border-color: var(--accent);
+    opacity: 0.7;
+}
+
+body[data-theme="vintage"] .card::before {
+    top: 14px;
+    left: 14px;
+    border-width: 1px 0 0 1px;
+}
+
+body[data-theme="vintage"] .card::after {
+    bottom: 14px;
+    right: 14px;
+    border-width: 0 1px 1px 0;
+}
+
+body[data-theme="vintage"] .card p {
+    font-size: 1.05rem;
+    line-height: 1.95;
+    color: rgba(240, 230, 210, 0.9);
+}
+
+body[data-theme="vintage"] .schedule-list strong {
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 400;
+}
+
+body[data-theme="vintage"] .detail-item h3 {
+    color: var(--accent);
+    letter-spacing: 0.5em;
+}
+
+body[data-theme="vintage"] input,
+body[data-theme="vintage"] select,
+body[data-theme="vintage"] textarea {
+    background: rgba(212, 175, 55, 0.04);
+    border-bottom-color: rgba(212, 175, 55, 0.3);
+    color: var(--text);
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+body[data-theme="vintage"] textarea { border: 1px solid rgba(212, 175, 55, 0.3); }
+
+body[data-theme="vintage"] button[type=submit] {
+    font-family: var(--font-body);
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    transition: all 0.3s;
+}
+
+body[data-theme="vintage"] button[type=submit]:hover {
+    background: var(--accent);
+    color: var(--accent-contrast);
+}
+
+body[data-theme="vintage"] .gallery img {
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+body[data-theme="vintage"] .footer { color: var(--accent); opacity: 0.45; }
+
+body[data-theme="vintage"] .countdown-done {
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+}

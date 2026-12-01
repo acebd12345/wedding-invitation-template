@@ -108,7 +108,23 @@ const DEFAULT_SETTINGS_LIST = [
   { key: 'traffic_car_desc',        value: '飯店備有地下停車場（樂群二路入口），請將停車磁扣攜帶至 5F 接待桌進行婚宴停車折抵。', desc: '開車停車說明' },
 
   { key: 'closing_quote',           value: 'Just having you here is the best.', desc: '頁尾感謝金句' },
-  { key: 'closing_meta',            value: 'Josh & Mina · 2026.12.12',        desc: '頁尾署名與日期' }
+  { key: 'closing_meta',            value: 'Josh & Mina · 2026.12.12',        desc: '頁尾署名與日期' },
+
+  // 以下欄位專為 5 款全螢幕婚紗電影風版型（cinematic / minimal / nature / romantic / vintage）預留
+  { key: 'template',                value: 'scrapbook',                       desc: '版型選擇：scrapbook（復古拼貼）或 cinematic / minimal / nature / romantic / vintage' },
+  { key: 'wedding_datetime',        value: '2026-12-12T17:30:00+08:00',       desc: '婚禮精確時間（ISO 8601，用於倒數計時器與 .ics 日曆）' },
+  { key: 'couple_title_zh',         value: 'Josh & Mina',                     desc: '中文模式顯示之新人姓名' },
+  { key: 'couple_title_en',         value: 'Josh and Mina',                   desc: '英文模式顯示之新人姓名' },
+  { key: 'story_zh',                value: '那年午後的一杯熱拿鐵，成了我們生命中最溫柔的座標，誠摯邀請您共同見證我們的新篇章。', desc: '中文版愛情故事段落' },
+  { key: 'story_en',                value: 'That warm afternoon grew into the gentlest anchor of our lives. We warmly invite you to celebrate with us.', desc: '英文版愛情故事段落' },
+  { key: 'dress_code_zh',           value: '正式 / 半正式禮服',               desc: '中文著裝建議' },
+  { key: 'dress_code_en',           value: 'Formal / Semi-formal',            desc: '英文著裝建議' },
+  { key: 'hero_video_url',          value: '',                                desc: '選填：全螢幕背景影片 https:// MP4 網址（留空則顯示 photo_hero）' },
+  { key: 'gallery_photos',          value: '',                                desc: '婚紗相簿照片清單（多張網址請換行或用逗號分隔，支援 Google Drive 連結）' },
+  { key: 'show_rsvp_section',       value: 'FALSE',                           desc: '是否顯示出席回覆表單（TRUE / FALSE）' },
+  { key: 'rsvp_formspree_id',       value: '',                                desc: 'Formspree 表單代碼（啟用 RSVP 回覆收集用）' },
+  { key: 'rsvp_max_guests',         value: '4',                               desc: 'RSVP 表單單次最多選擇人數' },
+  { key: 'bgm_url',                 value: '',                                desc: '選填：背景音樂 MP3 公開網址（留空則隱藏播放鈕）' }
 ];
 
 const DEFAULT_SCHEDULE_ROWS = [

@@ -1,0 +1,159 @@
+/* ─────────────────────────────────────────────
+   Cinematic Photo-First — 全螢幕婚紗照 × 編輯雜誌
+   靈感：apple events / withjoy premium / vogue issue cover
+   2026 — ivory + 黑 + coral，Fraunces SOFT 軸 + Inter Tight
+   ───────────────────────────────────────────── */
+
+:root {
+    /* 色彩 */
+    --bg: #FAF7F0;         /* 象牙米白 */
+    --text: #111111;       /* 深黑 */
+    --accent: #B5462A;     /* 燒陶 coral／oxblood 中間值，遠離 dusty rose */
+    --rule: rgba(17, 17, 17, 0.10);
+
+    /* 字型 */
+    --font-display: 'Fraunces', 'Noto Serif TC', serif;
+    --font-body: 'Inter Tight', 'Noto Sans TC', sans-serif;
+
+    /* 排版細節 — 覆蓋 base.css 預設 */
+    --couple-spacing: -0.025em;
+    --couple-weight: 300;
+    --couple-style: normal;
+    --couple-vsettings: "SOFT" 100, "opsz" 144;
+
+    --title-weight: 300;
+    --title-spacing: -0.025em;
+    --title-style: normal;
+    --title-vsettings: "SOFT" 100, "opsz" 144;
+
+    --story-style: italic;
+}
+
+body[data-theme="cinematic"] {
+    background: var(--bg);
+}
+
+/* hero 字級加重，hero 上的字保持白色 */
+body[data-theme="cinematic"] .couple {
+    color: #FFFFFF;
+    /* 細微陰影，避免白字在淺色背景處消失 */
+    text-shadow: 0 1px 30px rgba(0, 0, 0, 0.35);
+}
+
+body[data-theme="cinematic"] .hero-eyebrow {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+body[data-theme="cinematic"] .hero-date {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* hero 上的倒數採用 Fraunces 與更鬆字距 */
+body[data-theme="cinematic"] .cd-unit b {
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    font-weight: 300;
+}
+
+/* section-eyebrow 用 coral，但更微妙 */
+body[data-theme="cinematic"] .section-eyebrow {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* story 段落用大義式義體 */
+body[data-theme="cinematic"] .story-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    color: #1C1A1A;
+}
+
+/* schedule 強化 */
+body[data-theme="cinematic"] .schedule-list strong {
+    color: var(--accent);
+    font-weight: 400;
+}
+
+/* ghost 按鈕黑邊（保持 base 預設行為，這裡只強化一點） */
+body[data-theme="cinematic"] .ghost-btn {
+    border-color: var(--text);
+}
+
+/* 表單細節 */
+body[data-theme="cinematic"] input,
+body[data-theme="cinematic"] select,
+body[data-theme="cinematic"] textarea {
+    color: var(--text);
+}
+
+body[data-theme="cinematic"] input:focus,
+body[data-theme="cinematic"] select:focus {
+    border-color: var(--text);
+}
+
+/* gallery 圖片無圓角，純編輯風格 */
+body[data-theme="cinematic"] .gallery-rail img {
+    border-radius: 0;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-theme="cinematic"] .gallery-rail img:hover {
+    transform: scale(1.015);
+}
+
+/* dot nav：在淺色 section 上顯示黑點 */
+body[data-theme="cinematic"] .dot-nav { mix-blend-mode: difference; }
+
+/* sticky CTA 用主色 coral 強調 */
+body[data-theme="cinematic"] .sticky-cta {
+    background: var(--text);
+    color: var(--bg);
+}
+
+body[data-theme="cinematic"] .sticky-cta:hover {
+    background: var(--accent);
+    color: #FFFFFF;
+}
+
+/* footer */
+body[data-theme="cinematic"] .footer {
+    color: var(--text);
+    border-top: 1px solid var(--rule);
+}
+
+/* hero 圖片的 ken-burns 微動 */
+body[data-theme="cinematic"] .hero-image {
+    animation: kenBurns 18s ease-out forwards;
+    transform-origin: 50% 40%;
+}
+
+@keyframes kenBurns {
+    from { transform: scale(1.04); }
+    to   { transform: scale(1.12); }
+}
+
+/* scroll-driven 縮放：scroll 到 hero 結束時，圖片同時 zoom + fade（支援的瀏覽器） */
+@supports (animation-timeline: view()) {
+    body[data-theme="cinematic"] .hero-image {
+        animation: heroScroll linear both;
+        animation-timeline: scroll();
+        animation-range: 0 100vh;
+    }
+
+    @keyframes heroScroll {
+        from { transform: scale(1.04); opacity: 1; }
+        to   { transform: scale(1.18); opacity: 0.5; }
+    }
+}
+
+/* details headline 大小 */
+body[data-theme="cinematic"] .detail-headline {
+    color: var(--text);
+}
+
+/* 細微：每個 section 之間用一條極淡水平線分隔（只在桌機需要） */
+@media (min-width: 768px) {
+    body[data-theme="cinematic"] .section + .section {
+        border-top: 1px solid var(--rule);
+    }
+}

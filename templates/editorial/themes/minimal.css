@@ -1,0 +1,120 @@
+/* ─────────────────────────────────────────────
+   Editorial Noir — 編輯雜誌式深夜質感
+   靈感：Vogue / Kinfolk / 精品婚紗誌
+   ───────────────────────────────────────────── */
+:root {
+    --bg: #1A1A1C;
+    --text: #F5F1EA;
+    --accent: #C9A961;
+    --accent-contrast: #1A1A1C;
+    --card: transparent;
+    --border: #2E2E30;
+    --subtle: #7A7470;
+    --nav-bg: rgba(26, 26, 28, 0.7);
+    --hero-bg: radial-gradient(ellipse at top, #232325 0%, #1A1A1C 70%);
+
+    --font-body: 'Inter', 'Noto Sans TC', sans-serif;
+    --font-heading: 'Fraunces', 'Noto Serif TC', serif;
+    --font-display: 'Fraunces', 'Noto Serif TC', serif;
+    --font-logo: 'Fraunces', serif;
+
+    --logo-size: 1rem;
+    --logo-spacing: 0.5em;
+    --logo-weight: 400;
+
+    --couple-spacing: -0.02em;
+    --couple-weight: 300;
+    --couple-line-height: 0.95;
+
+    --title-weight: 300;
+    --title-spacing: -0.01em;
+    --title-divider-width: 40px;
+    --title-divider-opacity: 0.5;
+
+    --card-padding: 60px 48px;
+    --card-border: none;
+    --button-radius: 0;
+    --gallery-radius: 0;
+    --gallery-aspect: 3/4;
+    --gallery-filter: grayscale(100%) contrast(0.95);
+    --gallery-hover-filter: grayscale(0%) contrast(1);
+    --gallery-hover-transform: scale(1.015);
+}
+
+body[data-theme="minimal"] {
+    background: var(--bg);
+}
+
+/* hairline grain overlay — 編輯雜誌的紙質感 */
+body[data-theme="minimal"]::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 20% 10%, rgba(201, 169, 97, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(201, 169, 97, 0.03) 0%, transparent 50%);
+    z-index: 1;
+}
+
+body[data-theme="minimal"] .nav,
+body[data-theme="minimal"] .section,
+body[data-theme="minimal"] .hero,
+body[data-theme="minimal"] .footer { position: relative; z-index: 2; }
+
+/* 黃銅色細線分隔 */
+body[data-theme="minimal"] .nav { border-bottom-color: rgba(201, 169, 97, 0.15); }
+
+/* couple 名字使用 Fraunces 義式優雅 */
+body[data-theme="minimal"] .couple {
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    font-feature-settings: "ss01";
+}
+
+/* 區塊標題加入小字編號 01 / 02 / 03 / 04 */
+body[data-theme="minimal"] .section-title {
+    position: relative;
+    padding-top: 32px;
+}
+
+body[data-theme="minimal"] .section-title::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+    opacity: 0.7;
+    font-weight: 500;
+    font-style: normal;
+}
+
+body[data-theme="minimal"] #story    .section-title::before { content: "01 — CHAPTER ONE"; }
+body[data-theme="minimal"] #details  .section-title::before { content: "02 — THE DAY"; }
+body[data-theme="minimal"] #rsvp     .section-title::before { content: "03 — RSVP"; }
+body[data-theme="minimal"] #gallery  .section-title::before { content: "04 — MOMENTS"; }
+
+/* card 使用左右細線而非邊框 */
+body[data-theme="minimal"] .card {
+    border-top: 1px solid rgba(201, 169, 97, 0.2);
+    border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+    background: linear-gradient(180deg, rgba(255,255,255,0.01) 0%, transparent 100%);
+}
+
+body[data-theme="minimal"] .card p { color: rgba(245, 241, 234, 0.85); }
+
+/* 小選單字 */
+body[data-theme="minimal"] .nav-links a { font-weight: 400; }
+
+body[data-theme="minimal"] input,
+body[data-theme="minimal"] select,
+body[data-theme="minimal"] textarea {
+    border-bottom-color: rgba(245, 241, 234, 0.2);
+    color: var(--text);
+}
+
+body[data-theme="minimal"] textarea { border-color: rgba(245, 241, 234, 0.2); }
+
+body[data-theme="minimal"] .gallery img { border: 1px solid rgba(201, 169, 97, 0.1); }

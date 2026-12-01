@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 /**
- * Build static showcase + per-client routes (/w/<slug>/) into _site/
- * Zero external npm dependencies (requires Node.js 18+).
+ * Build static showcase + multi-template client routes (/w/<slug>/) into _site/
+ * Supports:
+ *   - scrapbook (vintage handmade paper collage + 29-table seating chart)
+ *   - cinematic / minimal / nature / romantic / vintage (full-bleed editorial + countdown + gallery + RSVP + 29-table seating)
+ * Appends ?v=<buildHash> to CSS/JS assets so GitHub Pages bypasses stale 10-minute caches immediately.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +15,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const outDir = path.join(rootDir, '_site');
 const strictFetch = process.env.STRICT_SHEET_FETCH === '1';
+
+const EDITORIAL_THEMES = new Set(['cinematic', 'minimal', 'nature', 'romantic', 'vintage']);
+
+function computeBuildHash(files) {
+  const hash = crypto.createHash('sha256');
+  for (const rel of files) {
+    const abs = path.join(rootDir, rel);
+    if (fs.existsSync(abs)) {
+      hash.update(fs.readFileSync(abs));
+    }
+  }
+  return hash.digest('hex').slice(0, 8);
+}
 
 function escapeAttr(str) {
   return String(str == null ? '' : str)
@@ -49,39 +66,21 @@ function parseCsv(text) {
     const ch = input[i];
     if (inQuotes) {
       if (ch === '"') {
-        if (i + 1 < input.length && input[i + 1] === '"') {
-          cur += '"';
-          i++;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        cur += ch;
-      }
+        if (i + 1 < input.length && input[i + 1] === '"') { cur += '"'; i++; }
+        else inQuotes = false;
+      } else cur += ch;
     } else if (ch === '"') {
       inQuotes = true;
     } else if (ch === ',') {
-      row.push(cur);
-      cur = '';
+      row.push(cur); cur = '';
     } else if (ch === '\r') {
       if (i + 1 < input.length && input[i + 1] === '\n') i++;
-      row.push(cur);
-      rows.push(row);
-      row = [];
-      cur = '';
+      row.push(cur); rows.push(row); row = []; cur = '';
     } else if (ch === '\n') {
-      row.push(cur);
-      rows.push(row);
-      row = [];
-      cur = '';
-    } else {
-      cur += ch;
-    }
+      row.push(cur); rows.push(row); row = []; cur = '';
+    } else cur += ch;
   }
-  if (cur.length > 0 || row.length > 0) {
-    row.push(cur);
-    rows.push(row);
-  }
+  if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
   return rows;
 }
 
@@ -99,8 +98,7 @@ async function fetchSheetTabCsv(sheetId, tabName) {
 async function fetchClientSnapshot(sheetId) {
   const tabs = ['網站設定', '婚禮流程', '婚禮亮點', '場地設施', '桌次定義', '賓客名單'];
   const settled = await Promise.allSettled(tabs.map(t => fetchSheetTabCsv(sheetId, t)));
-  const anyOk = settled.some(r => r.status === 'fulfilled');
-  if (!anyOk) {
+  if (!settled.some(r => r.status === 'fulfilled')) {
     const firstErr = settled[0].status === 'rejected' ? settled[0].reason?.message : 'Unknown error';
     throw new Error(firstErr);
   }
@@ -186,7 +184,7 @@ async function fetchClientSnapshot(sheetId) {
   return payload;
 }
 
-function buildPausedHtml({ coupleName, studioBrand, reason }) {
+function buildPausedHtml({ coupleName, studioBrand, reason, buildHash }) {
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -194,7 +192,7 @@ function buildPausedHtml({ coupleName, studioBrand, reason }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeAttr(coupleName || 'Wedding Invitation')} · ${escapeAttr(reason)}</title>
   <link rel="stylesheet" href="../../fonts/wedding-hand.css" />
-  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../styles.css?v=${buildHash}" />
 </head>
 <body class="wedding-cream" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:#730F0F;">
   <main style="max-width:440px;width:100%;background:#FCF8F1;border:1px solid rgba(115,15,15,0.25);padding:36px 24px;text-align:center;box-shadow:0 12px 32px rgba(58,11,11,0.12);">
@@ -212,51 +210,97 @@ function buildPausedHtml({ coupleName, studioBrand, reason }) {
 `;
 }
 
-function buildClientHtml({ templateHtml, client, baseUrl, resolvedMeta, configObj }) {
-  let html = templateHtml;
-
-  // Rewrite relative paths for /w/<slug>/
-  html = html.replace(/href="\.\/fonts\/wedding-hand\.css"/g, 'href="../../fonts/wedding-hand.css"');
-  html = html.replace(/href="\.\/styles\.css"/g, 'href="../../styles.css"');
-  html = html.replace(/src="\.\/assets\/web\//g, 'src="../../assets/web/');
-  html = html.replace(/src="\.\/app\.js"/g, 'src="../../app.js"');
-
-  const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
-  html = html.replace('<script src="./config.js"></script>', configInline);
-
-  const pageUrl = `${baseUrl}/w/${client.slug}/`;
+function applyMetaTags(html, { pageUrl, resolvedMeta }) {
   const titleAttr = escapeAttr(resolvedMeta.ogTitle);
   const descAttr = escapeAttr(resolvedMeta.ogDescription);
   const imgAttr = escapeAttr(resolvedMeta.ogImage);
 
-  html = html.replace(/<title>.*?<\/title>/s, `<title>${titleAttr}</title>`);
-  html = html.replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${descAttr}" />`);
-  html = html.replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${titleAttr}" />`);
-  html = html.replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${descAttr}" />`);
-  html = html.replace(
+  let out = html;
+  out = out.replace(/<title>.*?<\/title>/s, `<title>${titleAttr}</title>`);
+  out = out.replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${descAttr}" />`);
+  out = out.replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${titleAttr}" />`);
+  out = out.replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${descAttr}" />`);
+  out = out.replace(
     /<meta property="og:image" content="[^"]*"\s*\/>/,
     `<meta property="og:image" content="${imgAttr}" />\n  <meta property="og:url" content="${escapeAttr(pageUrl)}" />`
   );
+  return out;
+}
 
-  return html;
+function buildScrapbookHtml({ templateHtml, client, baseUrl, resolvedMeta, configObj, buildHash }) {
+  let html = templateHtml;
+  html = html.replace(/href="\.\/fonts\/wedding-hand\.css"/g, 'href="../../fonts/wedding-hand.css"');
+  html = html.replace(/href="\.\/styles\.css"/g, `href="../../styles.css?v=${buildHash}"`);
+  html = html.replace(/src="\.\/assets\/web\//g, 'src="../../assets/web/');
+  html = html.replace(/src="\.\/app\.js"/g, `src="../../app.js?v=${buildHash}"`);
+
+  const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
+  html = html.replace('<script src="./config.js"></script>', configInline);
+
+  return applyMetaTags(html, { pageUrl: `${baseUrl}/w/${client.slug}/`, resolvedMeta });
+}
+
+function buildEditorialHtml({ editorialHtml, template, client, baseUrl, resolvedMeta, configObj, buildHash }) {
+  let html = editorialHtml;
+  html = html.replace(
+    'href="../../templates/editorial/themes/cinematic.css"',
+    `href="../../templates/editorial/themes/${template}.css?v=${buildHash}"`
+  );
+  html = html.replace(
+    'href="../../templates/editorial/base.css"',
+    `href="../../templates/editorial/base.css?v=${buildHash}"`
+  );
+  html = html.replace(
+    'src="../../templates/editorial/editorial-app.js"',
+    `src="../../templates/editorial/editorial-app.js?v=${buildHash}"`
+  );
+
+  const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
+  html = html.replace('<script>window.WEDDING_CONFIG = {};</script>', configInline);
+
+  return applyMetaTags(html, { pageUrl: `${baseUrl}/w/${client.slug}/`, resolvedMeta });
 }
 
 async function main() {
+  const buildHash = computeBuildHash([
+    'styles.css',
+    'app.js',
+    'templates/editorial/base.css',
+    'templates/editorial/editorial-app.js',
+    'templates/editorial/themes/cinematic.css',
+    'templates/editorial/themes/minimal.css',
+    'templates/editorial/themes/nature.css',
+    'templates/editorial/themes/romantic.css',
+    'templates/editorial/themes/vintage.css'
+  ]);
+
   const registry = JSON.parse(fs.readFileSync(path.join(rootDir, 'clients.json'), 'utf8'));
   const baseUrl = String(registry.baseUrl || 'https://acebd12345.github.io/wedding-invitation-template').replace(/\/+$/, '');
   const defaultOgImage = `${baseUrl}/assets/web/hero-family-portrait.jpg`;
-  const templateHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+
+  const scrapbookTemplateHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  const editorialTemplateHtml = fs.readFileSync(path.join(rootDir, 'templates/editorial/index.html'), 'utf8');
 
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
 
-  // Copy root showcase files
-  for (const file of ['index.html', 'styles.css', 'app.js', 'config.js']) {
+  // Root showcase index.html with cache-busted styles.css and app.js
+  let rootIndexHtml = scrapbookTemplateHtml
+    .replace('href="./styles.css"', `href="./styles.css?v=${buildHash}"`)
+    .replace('src="./app.js"', `src="./app.js?v=${buildHash}"`);
+  fs.writeFileSync(path.join(outDir, 'index.html'), rootIndexHtml, 'utf8');
+
+  for (const file of ['styles.css', 'app.js', 'config.js']) {
     fs.copyFileSync(path.join(rootDir, file), path.join(outDir, file));
   }
   for (const dir of ['assets/web', 'fonts', 'LICENSES']) {
     fs.cpSync(path.join(rootDir, dir), path.join(outDir, dir), { recursive: true });
   }
+  // Copy editorial CSS/JS/themes (skip unused template shell html at _site/templates/editorial/)
+  fs.mkdirSync(path.join(outDir, 'templates/editorial/themes'), { recursive: true });
+  fs.copyFileSync(path.join(rootDir, 'templates/editorial/base.css'), path.join(outDir, 'templates/editorial/base.css'));
+  fs.copyFileSync(path.join(rootDir, 'templates/editorial/editorial-app.js'), path.join(outDir, 'templates/editorial/editorial-app.js'));
+  fs.cpSync(path.join(rootDir, 'templates/editorial/themes'), path.join(outDir, 'templates/editorial/themes'), { recursive: true });
 
   const today = new Date().toISOString().slice(0, 10);
   const summary = [];
@@ -275,10 +319,10 @@ async function main() {
       const reason = isExpired ? '已屆期關閉' : '暫停開放';
       fs.writeFileSync(
         path.join(clientDir, 'index.html'),
-        buildPausedHtml({ coupleName: client.coupleName, studioBrand: registry.studioBrand, reason }),
+        buildPausedHtml({ coupleName: client.coupleName, studioBrand: registry.studioBrand, reason, buildHash }),
         'utf8'
       );
-      summary.push({ slug, mode: client.mode || 'snapshot', status: isExpired ? 'expired' : 'paused', guests: 0, url: `${baseUrl}/w/${slug}/` });
+      summary.push({ slug, template: client.template || 'scrapbook', mode: client.mode || 'snapshot', status: isExpired ? 'expired' : 'paused', guests: 0, url: `${baseUrl}/w/${slug}/` });
       continue;
     }
 
@@ -305,6 +349,9 @@ async function main() {
       }
     }
 
+    const chosenTemplate = String(client.template || sheetSettings.template || 'scrapbook').trim().toLowerCase();
+    const isEditorial = EDITORIAL_THEMES.has(chosenTemplate);
+
     if (mode === 'snapshot') {
       fs.writeFileSync(path.join(clientDir, 'data.json'), JSON.stringify(snapshotData, null, 2), 'utf8');
     }
@@ -321,24 +368,38 @@ async function main() {
 
     const configObj = {
       ASSET_BASE: '../../assets/web/',
+      THEME_BASE: '../../templates/editorial/themes/',
+      THEME: isEditorial ? chosenTemplate : 'scrapbook',
+      CACHE_BUST: buildHash,
       CLIENT_SLUG: slug,
       SHEET_ID: mode === 'live' ? sheetId : '',
       DATA_URL: mode === 'snapshot' ? './data.json' : ''
     };
 
-    const clientHtml = buildClientHtml({
-      templateHtml,
-      client,
-      baseUrl,
-      resolvedMeta,
-      configObj
-    });
+    const clientHtml = isEditorial
+      ? buildEditorialHtml({
+          editorialHtml: editorialTemplateHtml,
+          template: chosenTemplate,
+          client,
+          baseUrl,
+          resolvedMeta,
+          configObj,
+          buildHash
+        })
+      : buildScrapbookHtml({
+          templateHtml: scrapbookTemplateHtml,
+          client,
+          baseUrl,
+          resolvedMeta,
+          configObj,
+          buildHash
+        });
 
     fs.writeFileSync(path.join(clientDir, 'index.html'), clientHtml, 'utf8');
-    summary.push({ slug, mode, status: 'active', guests: guestsCount, url: `${baseUrl}/w/${slug}/` });
+    summary.push({ slug, template: chosenTemplate, mode, status: 'active', guests: guestsCount, url: `${baseUrl}/w/${slug}/` });
   }
 
-  console.log('\nBuild completed into _site/:');
+  console.log(`\nBuild completed into _site/ (cache-bust v=${buildHash}):`);
   console.table(summary);
 }
 

@@ -1,0 +1,120 @@
+/* ─────────────────────────────────────────────
+   Dusty Rose — 香檳紫煙 × 陶土玫瑰 × 義式抒情
+   靈感：法式婚禮、Anthropologie、慢時尚
+   不再是糖果粉，而是經得起放大的成熟玫瑰
+   ───────────────────────────────────────────── */
+:root {
+    --bg: #F2E8E2;
+    --text: #4A3640;
+    --accent: #9B6B6B;
+    --accent-contrast: #FFFFFF;
+    --card: #ECDDD3;
+    --border: rgba(74, 54, 64, 0.15);
+    --subtle: #C9A19A;
+    --nav-bg: rgba(242, 232, 226, 0.88);
+    --hero-bg: radial-gradient(ellipse at 20% 30%, #F5DAD0 0%, #F2E8E2 60%);
+
+    --font-body: 'Jost', 'Noto Sans TC', sans-serif;
+    --font-heading: 'Cormorant Garamond', 'Noto Serif TC', serif;
+    --font-display: 'Cormorant Garamond', 'Noto Serif TC', serif;
+    --font-logo: 'Cormorant Garamond', serif;
+
+    --logo-size: 1.25rem;
+    --logo-spacing: 0.18em;
+    --logo-weight: 400;
+
+    --couple-spacing: 0;
+    --couple-weight: 300;
+    --couple-style: italic;
+    --couple-line-height: 0.98;
+
+    --title-weight: 300;
+    --title-style: italic;
+    --title-spacing: 0.005em;
+
+    --card-padding: 64px 48px;
+    --card-border: none;
+    --card-radius: 4px;
+    --button-radius: 999px;
+    --gallery-radius: 4px;
+    --gallery-aspect: 3/4;
+    --gallery-gap: 18px;
+    --gallery-filter: saturate(0.92) brightness(1.02);
+    --gallery-hover-filter: saturate(1.05) brightness(1.05);
+}
+
+body[data-theme="romantic"] {
+    background-image:
+        radial-gradient(circle at 80% 5%, rgba(155, 107, 107, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(201, 161, 154, 0.10) 0%, transparent 45%);
+    background-attachment: fixed;
+    background-color: var(--bg);
+}
+
+body[data-theme="romantic"] .nav { border-bottom-color: transparent; }
+body[data-theme="romantic"] .nav-links a { font-weight: 400; letter-spacing: 0.28em; }
+
+body[data-theme="romantic"] .logo {
+    font-style: italic;
+    font-feature-settings: "swsh";
+}
+
+body[data-theme="romantic"] .couple {
+    font-feature-settings: "swsh", "calt", "liga";
+}
+
+/* 單一花飾符號替代橫線 */
+body[data-theme="romantic"] .section-title::after {
+    content: '❦';
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 1.4rem;
+    color: var(--accent);
+    opacity: 0.7;
+    margin: 22px auto 0;
+    line-height: 1;
+}
+
+body[data-theme="romantic"] .card {
+    box-shadow: 0 4px 28px rgba(74, 54, 64, 0.06);
+}
+
+body[data-theme="romantic"] .card p {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.95;
+    font-style: italic;
+}
+
+body[data-theme="romantic"] .schedule-list strong {
+    font-style: italic;
+    font-weight: 500;
+}
+
+body[data-theme="romantic"] .gallery img {
+    box-shadow: 0 6px 18px rgba(74, 54, 64, 0.1);
+}
+
+body[data-theme="romantic"] button[type=submit] {
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0.3em;
+}
+
+body[data-theme="romantic"] input,
+body[data-theme="romantic"] select,
+body[data-theme="romantic"] textarea {
+    border-bottom-color: rgba(155, 107, 107, 0.3);
+}
+
+body[data-theme="romantic"] textarea {
+    border: 1px solid rgba(155, 107, 107, 0.3);
+    border-radius: 4px;
+}
+
+body[data-theme="romantic"] .cd-unit b {
+    font-style: italic;
+    font-weight: 400;
+}

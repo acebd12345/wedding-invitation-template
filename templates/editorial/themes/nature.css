@@ -1,0 +1,102 @@
+/* ─────────────────────────────────────────────
+   Botanical Cream — 燕麥奶 × 橄欖綠 × 亞麻紙
+   靈感：wabi-sabi、生機派婚禮、文具品牌
+   ───────────────────────────────────────────── */
+:root {
+    --bg: #F4EFE6;
+    --text: #3A3530;
+    --accent: #7B7D5C;
+    --accent-contrast: #F4EFE6;
+    --card: #EAE2D2;
+    --border: rgba(58, 53, 48, 0.15);
+    --subtle: #B8A989;
+    --nav-bg: rgba(244, 239, 230, 0.85);
+    --hero-bg: linear-gradient(180deg, #F4EFE6 0%, #ECE5D6 100%);
+
+    --font-body: 'EB Garamond', 'Noto Serif TC', serif;
+    --font-heading: 'EB Garamond', 'Noto Serif TC', serif;
+    --font-display: 'EB Garamond', 'Noto Serif TC', serif;
+    --font-logo: 'EB Garamond', serif;
+
+    --logo-size: 1.15rem;
+    --logo-spacing: 0.35em;
+    --logo-weight: 500;
+
+    --couple-spacing: 0.005em;
+    --couple-weight: 400;
+    --couple-line-height: 1.02;
+
+    --title-weight: 400;
+    --title-style: italic;
+    --title-spacing: 0.01em;
+
+    --card-padding: 64px 48px;
+    --card-border: 1px solid rgba(123, 125, 92, 0.18);
+    --card-radius: 2px;
+    --button-radius: 0;
+    --gallery-radius: 2px;
+    --gallery-aspect: 4/5;
+    --gallery-filter: saturate(0.85) brightness(0.98);
+    --gallery-hover-filter: saturate(1) brightness(1.02);
+}
+
+body[data-theme="nature"] {
+    background-image:
+        linear-gradient(rgba(244, 239, 230, 0.97), rgba(244, 239, 230, 0.97)),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.46 0 0 0 0 0.49 0 0 0 0 0.36 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    font-feature-settings: "kern", "liga", "onum";
+}
+
+body[data-theme="nature"] .nav {
+    border-bottom-color: rgba(123, 125, 92, 0.15);
+}
+
+body[data-theme="nature"] .nav-links a { font-family: var(--font-body); letter-spacing: 0.3em; }
+
+body[data-theme="nature"] .couple {
+    font-style: italic;
+    font-feature-settings: "swsh", "calt";
+}
+
+/* 橄欖枝細線分隔（行內 SVG 當 background） */
+body[data-theme="nature"] .section-title::after {
+    content: '';
+    display: block;
+    width: 90px;
+    height: 22px;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 30' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237B7D5C' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M5 15 L115 15'/%3E%3Cpath d='M40 15 Q42 8 50 9'/%3E%3Cpath d='M50 15 Q52 8 60 9'/%3E%3Cpath d='M60 15 Q62 8 70 9'/%3E%3Cpath d='M70 15 Q72 8 80 9'/%3E%3Cpath d='M40 15 Q42 22 50 21'/%3E%3Cpath d='M50 15 Q52 22 60 21'/%3E%3Cpath d='M60 15 Q62 22 70 21'/%3E%3Cpath d='M70 15 Q72 22 80 21'/%3E%3C/svg%3E") center / contain no-repeat;
+    margin: 28px auto 0;
+    opacity: 0.7;
+    background-color: transparent;
+}
+
+body[data-theme="nature"] .card {
+    box-shadow: 0 1px 0 rgba(58, 53, 48, 0.04);
+}
+
+body[data-theme="nature"] .card p {
+    font-size: 1.15rem;
+    line-height: 2;
+    font-feature-settings: "kern", "liga", "onum";
+}
+
+body[data-theme="nature"] .schedule-list strong {
+    font-style: italic;
+    font-weight: 500;
+}
+
+body[data-theme="nature"] .gallery img {
+    box-shadow: 0 1px 3px rgba(58, 53, 48, 0.08);
+}
+
+body[data-theme="nature"] button[type=submit] {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.9rem;
+    letter-spacing: 0.25em;
+    text-transform: none;
+    font-weight: 500;
+}
+
+body[data-theme="nature"] .cd-unit b { font-style: italic; }
