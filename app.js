@@ -1484,6 +1484,11 @@
     renderHighlights(DEFAULT_HIGHLIGHTS);
     renderFloorPlanTables();
 
+    const demoSwitcher = document.getElementById('demo-switcher-pill');
+    if (demoSwitcher && CFG.SHOW_DEMO_SWITCHER === true) {
+      demoSwitcher.classList.remove('hidden');
+    }
+
     // Wire anchor links & search events
     document.querySelectorAll('.nav-anchor').forEach(link => {
       link.addEventListener('click', e => {

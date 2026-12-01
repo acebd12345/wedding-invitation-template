@@ -10,6 +10,8 @@
     --accent-contrast: #0E1F2C;
     --card: #143042;
     --border: rgba(212, 175, 55, 0.25);
+    --rule: rgba(212, 175, 55, 0.28);
+    --seating-surface: rgba(20, 48, 66, 0.85);
     --subtle: #8A9BA8;
     --secondary: #1F4A3F;
     --nav-bg: rgba(14, 31, 44, 0.88);
@@ -77,12 +79,28 @@ body[data-theme="vintage"] .section-title::before {
     content: '';
     position: absolute;
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    transform: none;
     width: 80px;
     height: 8px;
     background: url("data:image/svg+xml,%3Csvg viewBox='0 0 80 8' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23D4AF37' stroke-width='1'%3E%3Cline x1='0' y1='4' x2='30' y2='4'/%3E%3Cpolygon points='40,0 44,4 40,8 36,4' fill='%23D4AF37'/%3E%3Cline x1='50' y1='4' x2='80' y2='4'/%3E%3C/svg%3E") center / contain no-repeat;
     opacity: 0.85;
+}
+
+body[data-theme="vintage"] .lang-btn.is-dark {
+    background: rgba(212, 175, 55, 0.14);
+    color: var(--accent);
+    border-color: rgba(212, 175, 55, 0.35);
+}
+
+body[data-theme="vintage"] .gallery-rail img {
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    filter: var(--gallery-filter);
+    transition: filter 0.4s ease;
+}
+
+body[data-theme="vintage"] .gallery-rail img:hover {
+    filter: var(--gallery-hover-filter);
 }
 
 /* card 四角金箔幾何裝飾 */

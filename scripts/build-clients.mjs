@@ -370,6 +370,7 @@ async function main() {
       ASSET_BASE: '../../assets/web/',
       THEME_BASE: '../../templates/editorial/themes/',
       THEME: isEditorial ? chosenTemplate : 'scrapbook',
+      SHOW_DEMO_SWITCHER: Boolean(client.showDemoSwitcher),
       CACHE_BUST: buildHash,
       CLIENT_SLUG: slug,
       SHEET_ID: mode === 'live' ? sheetId : '',

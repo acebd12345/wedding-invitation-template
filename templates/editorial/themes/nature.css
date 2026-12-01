@@ -9,6 +9,8 @@
     --accent-contrast: #F4EFE6;
     --card: #EAE2D2;
     --border: rgba(58, 53, 48, 0.15);
+    --rule: rgba(58, 53, 48, 0.16);
+    --seating-surface: rgba(234, 226, 210, 0.65);
     --subtle: #B8A989;
     --nav-bg: rgba(244, 239, 230, 0.85);
     --hero-bg: linear-gradient(180deg, #F4EFE6 0%, #ECE5D6 100%);
@@ -66,7 +68,7 @@ body[data-theme="nature"] .section-title::after {
     width: 90px;
     height: 22px;
     background: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 30' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237B7D5C' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M5 15 L115 15'/%3E%3Cpath d='M40 15 Q42 8 50 9'/%3E%3Cpath d='M50 15 Q52 8 60 9'/%3E%3Cpath d='M60 15 Q62 8 70 9'/%3E%3Cpath d='M70 15 Q72 8 80 9'/%3E%3Cpath d='M40 15 Q42 22 50 21'/%3E%3Cpath d='M50 15 Q52 22 60 21'/%3E%3Cpath d='M60 15 Q62 22 70 21'/%3E%3Cpath d='M70 15 Q72 22 80 21'/%3E%3C/svg%3E") center / contain no-repeat;
-    margin: 28px auto 0;
+    margin: 18px 0 0;
     opacity: 0.7;
     background-color: transparent;
 }

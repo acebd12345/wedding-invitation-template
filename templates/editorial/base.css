@@ -5,7 +5,7 @@
 :root {
     /* 設計尺度 */
     --max-content: 720px;
-    --section-pad-y: clamp(96px, 18vh, 160px);
+    --section-pad-y: clamp(56px, 9vh, 84px);
     --section-pad-x: clamp(24px, 6vw, 48px);
     --hero-vh: 100svh;
 
@@ -44,6 +44,7 @@ body {
 a { color: inherit; text-decoration: none; }
 img, video { display: block; max-width: 100%; }
 button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 
 /* ───────── HERO ───────── */
 .hero {
@@ -328,7 +329,7 @@ button { font: inherit; cursor: pointer; }
     letter-spacing: 0.32em;
     text-transform: uppercase;
     font-weight: 500;
-    border-radius: 0;
+    border-radius: var(--button-radius, 0);
     transition: background 0.3s ease, color 0.3s ease;
     align-self: flex-start;
     min-width: 220px;
@@ -338,6 +339,53 @@ button { font: inherit; cursor: pointer; }
 .ghost-btn:active {
     background: var(--text);
     color: var(--bg);
+}
+
+/* ───────── HIGHLIGHTS GRID ───────── */
+.highlights-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.highlight-card {
+    padding: 24px 22px;
+    border: 1px solid var(--rule, var(--border, rgba(17, 17, 17, 0.14)));
+    background: var(--seating-surface, rgba(255, 255, 255, 0.45));
+    border-radius: var(--gallery-radius, 2px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.highlight-title {
+    font-family: var(--font-display, serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.highlight-desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    opacity: 0.82;
+    white-space: pre-line;
+}
+
+.highlight-btn {
+    margin-top: 4px;
+    min-width: auto;
+    padding: 10px 16px;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+}
+
+@media (min-width: 768px) {
+    .highlights-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 /* ───────── GALLERY：手機橫向 swipe 軌道 ───────── */
@@ -432,7 +480,7 @@ button[type=submit] {
     background: var(--text);
     color: var(--bg);
     border: none;
-    border-radius: 0;
+    border-radius: var(--button-radius, 0);
     font-family: var(--font-body, inherit);
     font-size: 0.78rem;
     font-weight: 600;
@@ -570,6 +618,95 @@ button[type=submit]:active { transform: translateY(1px); }
 
 #musicVolume { width: 56px; accent-color: #fff; }
 
+body.has-demo-switcher .music-control {
+    top: 68px;
+    left: 20px;
+}
+
+/* ───────── DEMO STYLE SWITCHER ───────── */
+.demo-style-bar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: var(--z-nav);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.demo-style-toggle {
+    background: rgba(18, 18, 20, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+}
+
+.demo-style-menu {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: min(90vw, 340px);
+    background: rgba(18, 18, 20, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.demo-style-bar.is-open .demo-style-menu {
+    display: flex;
+}
+
+.demo-style-pill {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.88);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.demo-style-pill:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+}
+
+.demo-style-pill.is-active {
+    background: #FFFFFF;
+    color: #111111;
+    font-weight: 500;
+}
+
+@media (min-width: 900px) {
+    .demo-style-toggle {
+        display: none;
+    }
+
+    .demo-style-menu {
+        display: flex;
+        flex-wrap: nowrap;
+        max-width: none;
+        background: rgba(18, 18, 20, 0.58);
+        border-radius: 999px;
+        padding: 4px;
+        gap: 4px;
+    }
+}
+
 /* ───────── Reveal ───────── */
 [data-reveal] {
     opacity: 0;
@@ -602,7 +739,7 @@ button[type=submit]:active { transform: translateY(1px); }
 /* ───────── Tablet ＋ ───────── */
 @media (min-width: 768px) {
     :root {
-        --section-pad-y: clamp(140px, 22vh, 220px);
+        --section-pad-y: clamp(72px, 11vh, 112px);
     }
 
     .hero-content {
@@ -638,9 +775,10 @@ button[type=submit]:active { transform: translateY(1px); }
 
 /* ───────── INTERACTIVE SEATING & FLOOR PLAN ───────── */
 .seating-sheet {
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid var(--rule, rgba(17, 17, 17, 0.14));
+    background: var(--seating-surface, rgba(255, 255, 255, 0.55));
+    border: 1px solid var(--rule, var(--border, rgba(17, 17, 17, 0.14)));
     border-radius: var(--gallery-radius, 2px);
+    color: var(--text);
     overflow: hidden;
 }
 
@@ -659,6 +797,12 @@ button[type=submit]:active { transform: translateY(1px); }
 
 .seating-input-wrap input {
     padding: 10px 32px 10px 4px;
+    color: var(--text);
+}
+
+.seating-input-wrap input::placeholder {
+    color: var(--text);
+    opacity: 0.5;
 }
 
 .seating-clear-btn {

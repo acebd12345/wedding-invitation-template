@@ -1132,3 +1132,26 @@
   text-align: center;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
+
+.w-demo-switcher {
+  position: fixed;
+  top: 58px;
+  left: 16px;
+  z-index: 45;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(58, 11, 11, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(231, 215, 192, 0.4);
+  color: #F4EBDD;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.w-demo-switcher:hover {
+  background: #5B0A0A;
+  transform: translateY(-1px);
+}

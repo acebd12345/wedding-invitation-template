@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="../../templates/editorial/base.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=DM+Serif+Display:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 <body data-theme="cinematic">
 
@@ -23,6 +23,7 @@
     <a href="#hero" class="dot is-active" data-target="hero" aria-label="Top"></a>
     <a href="#story" class="dot" data-target="story" aria-label="Story"></a>
     <a href="#details" class="dot" data-target="details" aria-label="Details"></a>
+    <a href="#highlights" class="dot" data-target="highlights" aria-label="Highlights"></a>
     <a href="#gallery" class="dot" data-target="gallery" aria-label="Gallery"></a>
     <a href="#seating" class="dot" data-target="seating" aria-label="Seating"></a>
     <a href="#rsvp" class="dot" data-target="rsvp" aria-label="RSVP"></a>
@@ -86,6 +87,13 @@
           <p class="detail-headline" data-bind="dressCode"></p>
         </article>
       </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="section section-highlights" id="highlights">
+      <p class="section-eyebrow" data-i18n="highlights_eyebrow">亮  點</p>
+      <h2 class="section-title" data-i18n="highlights">婚禮亮點</h2>
+      <div class="highlights-grid" data-bind="highlights"></div>
     </section>
 
     <!-- GALLERY: Horizontal Swipe Carousel -->
@@ -254,6 +262,19 @@
 
   <!-- Bilingual Language Toggle -->
   <button class="lang-btn" id="langToggle" type="button">EN</button>
+
+  <!-- Demo-Only 6-Style Switcher (enabled strictly on showcase routes via clients.json) -->
+  <div class="demo-style-bar hidden" id="demoStyleBar" aria-label="樣式預覽切換">
+    <button type="button" class="demo-style-toggle" id="demoStyleToggle" aria-expanded="false">6 款版型預覽 ▾</button>
+    <div class="demo-style-menu" id="demoStyleMenu">
+      <a class="demo-style-pill" href="../josh-mina/">復古手工紙</a>
+      <button type="button" class="demo-style-pill" data-switch-theme="cinematic">電影雜誌</button>
+      <button type="button" class="demo-style-pill" data-switch-theme="minimal">深夜極簡</button>
+      <button type="button" class="demo-style-pill" data-switch-theme="nature">燕麥森系</button>
+      <button type="button" class="demo-style-pill" data-switch-theme="romantic">香檳玫瑰</button>
+      <button type="button" class="demo-style-pill" data-switch-theme="vintage">午夜金箔</button>
+    </div>
+  </div>
 
   <!-- Optional BGM Control -->
   <div class="music-control" id="musicControl" hidden>

@@ -16,7 +16,7 @@
     template: 'cinematic',
     hero_eyebrow: 'Wedding Invitation',
     couple_title: 'Alex & Emma',
-    couple_title_zh: '艾力克斯 ＆ 艾瑪',
+    couple_title_zh: 'Alex & Emma',
     couple_title_en: 'Alex & Emma',
     wedding_date: '2026年 12月12日',
     wedding_datetime: '2026-12-12T17:30:00+08:00',
@@ -34,7 +34,8 @@
     dress_code_en: 'Formal / Semi-formal',
     rsvp_formspree_id: '',
     rsvp_max_guests: '4',
-    show_rsvp_section: 'FALSE',
+    show_highlights_section: 'TRUE',
+    show_rsvp_section: 'TRUE',
     show_seating_section: 'TRUE',
     show_floorplan_map: 'TRUE',
     show_tablemates: 'TRUE',
@@ -49,6 +50,36 @@
     { zh: '迎賓酒會', en: 'Welcome Reception', time: '17:30' },
     { zh: '賓客入席', en: 'Guest Seating', time: '18:00' },
     { zh: '宴會開始', en: 'Banquet', time: '18:30' }
+  ];
+
+  const DEFAULT_HIGHLIGHTS = [
+    {
+      title: '歡樂夾娃娃機',
+      titleEn: 'Claw Machine',
+      desc: '不限次數免費投幣，夾完為止；歡迎向工作人員索取代幣同樂。',
+      descEn: 'Unlimited free tokens until prizes run out—grab yours from our staff.',
+      facilityId: 'claw',
+      btnText: '查看場地位置',
+      btnTextEn: 'View on Map'
+    },
+    {
+      title: '回憶拍貼機',
+      titleEn: 'Photo Booth',
+      desc: '手機挑選喜愛的照片上傳，即可免費無限列印婚禮專屬紀念四格照。',
+      descEn: 'Upload snapshots straight from your phone for unlimited wedding prints.',
+      facilityId: 'photobooth',
+      btnText: '查看場地位置',
+      btnTextEn: 'View on Map'
+    },
+    {
+      title: '放電遊戲區',
+      titleEn: 'Kids Play Area',
+      desc: '於主廳右後方規劃寬敞兒童遊戲空間，安排陪玩姊姊協助安全照看。',
+      descEn: 'Dedicated play corner in the hall with friendly attendants on duty.',
+      facilityId: 'kids',
+      btnText: '查看場地位置',
+      btnTextEn: 'View on Map'
+    }
   ];
 
   const DEFAULT_FACILITIES = {
@@ -105,6 +136,9 @@
       dressCode: '著裝',
       addToCalendar: '加入行事曆',
       openMaps: '開啟地圖導航',
+      highlights_eyebrow: '亮  點',
+      highlights: '婚禮亮點',
+      viewOnMap: '查看場地位置',
       gallery_eyebrow: '記  錄',
       gallery: '時光片段',
       seating_eyebrow: '座  位',
@@ -136,6 +170,9 @@
       dressCode: 'Dress Code',
       addToCalendar: 'Add to Calendar',
       openMaps: 'Open in Maps',
+      highlights_eyebrow: 'HIGHLIGHTS',
+      highlights: 'Event Highlights',
+      viewOnMap: 'View on Map',
       gallery_eyebrow: 'MOMENTS',
       gallery: 'Moments',
       seating_eyebrow: 'SEATING',
@@ -163,6 +200,7 @@
     lang: 'zh',
     settings: Object.assign({}, DEFAULT_SETTINGS),
     schedule: DEFAULT_SCHEDULE.slice(),
+    highlights: DEFAULT_HIGHLIGHTS.slice(),
     facilities: Object.assign({}, DEFAULT_FACILITIES),
     tables: TABLE_COORDS.map(t => Object.assign({}, t)),
     guests: DEFAULT_GUESTS.map(g => Object.assign({}, g)),
@@ -272,6 +310,9 @@
       link.href = THEME_BASE + theme + '.css' + (CACHE_BUST ? '?v=' + CACHE_BUST : '');
     }
     document.body.dataset.theme = theme;
+    document.querySelectorAll('[data-switch-theme]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-switch-theme') === theme);
+    });
   }
 
   function bindAll() {
@@ -334,14 +375,40 @@
       ).join('');
     }
 
-    // Gallery rail (fallback to crisp web assets when gallery_photos is blank)
+    // Highlights grid
+    const highlightsEl = document.querySelector('[data-bind="highlights"]');
+    if (highlightsEl) {
+      highlightsEl.innerHTML = state.highlights.map(item => {
+        const title = (lang === 'zh' ? item.title : (item.titleEn || item.title)) || '';
+        const desc = (lang === 'zh' ? item.desc : (item.descEn || item.desc)) || '';
+        const btnLabel = (lang === 'zh' ? (item.btnText || t('viewOnMap')) : (item.btnTextEn || t('viewOnMap'))) || t('viewOnMap');
+        const facId = String(item.facilityId || '').trim();
+        const btnHtml = facId
+          ? '<button type="button" class="ghost-btn highlight-btn" onclick="jumpToFacility(\'' + escapeHtml(facId) + '\')">' +
+              '<span>' + escapeHtml(btnLabel) + '</span><span aria-hidden="true">→</span></button>'
+          : '';
+        return (
+          '<article class="highlight-card">' +
+            '<div>' +
+              '<h3 class="highlight-title">' + escapeHtml(title) + '</h3>' +
+              '<p class="highlight-desc">' + escapeHtml(desc) + '</p>' +
+            '</div>' +
+            btnHtml +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    // Gallery rail (fallback to 5 cohesive editorial wedding photos when gallery_photos is blank)
     const galleryEl = document.querySelector('[data-bind="gallery"]');
     if (galleryEl) {
       const rawGallery = String(s.gallery_photos || '').split(/[\n,]+/).map(x => normalizeImageUrl(x, '')).filter(Boolean);
       const photos = rawGallery.length > 0 ? rawGallery : [
-        defaultHero,
-        ASSET_BASE + 'lace-envelope.webp',
-        ASSET_BASE + 'gold-dried-floral.webp'
+        ASSET_BASE + 'gallery-1.jpg',
+        ASSET_BASE + 'gallery-2.jpg',
+        ASSET_BASE + 'gallery-3.jpg',
+        ASSET_BASE + 'gallery-4.jpg',
+        defaultHero
       ];
       galleryEl.innerHTML = photos.map((src, idx) =>
         '<img src="' + escapeHtml(src) + '" alt="moment-' + (idx + 1) + '" loading="lazy" decoding="async" />'
@@ -354,9 +421,11 @@
     // Section toggles & map link
     state.showFloorplanMap = parseBool(s.show_floorplan_map, true);
     state.showTablemates = parseBool(s.show_tablemates, true);
+    const showHighlights = parseBool(s.show_highlights_section, true);
     const showSeating = parseBool(s.show_seating_section, true);
-    const showRsvp = parseBool(s.show_rsvp_section, false);
+    const showRsvp = parseBool(s.show_rsvp_section, true);
 
+    toggleHidden('highlights', !showHighlights);
     toggleHidden('seating', !showSeating);
     toggleHidden('rsvp', !showRsvp);
     toggleHidden('map-scroll-box', !state.showFloorplanMap);
@@ -683,15 +752,23 @@
     }
   }
 
+  function jumpToFacility(fac) {
+    const seatingEl = document.getElementById('seating');
+    if (seatingEl) seatingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    selectFacility(fac);
+  }
+
   window.focusTableFromMatch = focusTableFromMatch;
   window.clearSeatSelection = clearSeatSelection;
   window.selectFacility = selectFacility;
+  window.jumpToFacility = jumpToFacility;
 
   // ==================== DATA LOADERS (6-TAB CSV + SNAPSHOT JSON) ====================
   function applyPayload(data) {
     if (!data || typeof data !== 'object') return;
     if (data.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, data.settings);
     if (Array.isArray(data.schedule) && data.schedule.length > 0) state.schedule = data.schedule;
+    if (Array.isArray(data.highlights) && data.highlights.length > 0) state.highlights = data.highlights;
     if (data.facilities) state.facilities = Object.assign({}, DEFAULT_FACILITIES, data.facilities);
     if (Array.isArray(data.tables)) {
       const byId = {};
@@ -724,6 +801,16 @@
       payload.schedule = settled[1].value.slice(1)
         .filter(r => String(r[0] || '').trim() || String(r[1] || '').trim())
         .map(r => ({ zh: String(r[0] || '').trim(), en: String(r[1] || '').trim(), time: String(r[2] || '').trim() }));
+    }
+    if (settled[2].status === 'fulfilled' && settled[2].value.length > 1) {
+      payload.highlights = settled[2].value.slice(1)
+        .filter(r => String(r[0] || '').trim() || String(r[1] || '').trim())
+        .map(r => ({
+          title: String(r[0] || '').trim(),
+          desc: String(r[1] || '').trim(),
+          facilityId: String(r[2] || '').trim(),
+          btnText: String(r[3] || '').trim()
+        }));
     }
     if (settled[3].status === 'fulfilled' && settled[3].value.length > 1) {
       payload.facilities = {};
@@ -853,26 +940,54 @@
     if (btn) btn.addEventListener('click', runSearch);
     if (clearBtn) clearBtn.addEventListener('click', clearSeatSelection);
 
+    // Demo-only 6-style switcher (hidden for real clients unless SHOW_DEMO_SWITCHER === true)
+    const demoBar = document.getElementById('demoStyleBar');
+    const demoToggle = document.getElementById('demoStyleToggle');
+    if (demoBar && CFG.SHOW_DEMO_SWITCHER === true) {
+      demoBar.classList.remove('hidden');
+      document.body.classList.add('has-demo-switcher');
+      const activeTheme = resolveTheme();
+      demoBar.querySelectorAll('[data-switch-theme]').forEach(pill => {
+        const nextTheme = pill.getAttribute('data-switch-theme');
+        pill.classList.toggle('is-active', nextTheme === activeTheme);
+        pill.addEventListener('click', () => {
+          if (!VALID_THEMES.has(nextTheme)) return;
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set('theme', nextTheme);
+          window.history.replaceState(null, '', nextUrl.toString());
+          applyTheme(nextTheme);
+          demoBar.classList.remove('is-open');
+          if (demoToggle) demoToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+      if (demoToggle) {
+        demoToggle.addEventListener('click', () => {
+          const isOpen = demoBar.classList.toggle('is-open');
+          demoToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+    }
+
     // Dot nav & reveal animations
     const dots = document.querySelectorAll('.dot');
     const sectionMap = new Map();
     dots.forEach(d => sectionMap.set(d.dataset.target, d));
-    const sections = ['hero', 'story', 'details', 'gallery', 'seating', 'rsvp']
+    const sections = ['hero', 'story', 'details', 'highlights', 'gallery', 'seating', 'rsvp']
       .map(id => document.getElementById(id)).filter(Boolean);
 
     if ('IntersectionObserver' in window) {
       const dotObs = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          if (entry.isIntersecting && entry.intersectionRatio > 0.35) {
+          if (entry.isIntersecting && entry.intersectionRatio > 0.2) {
             dots.forEach(d => d.classList.remove('is-active'));
             const d = sectionMap.get(entry.target.id);
             if (d) d.classList.add('is-active');
           }
         });
-      }, { threshold: [0.35, 0.65] });
+      }, { threshold: [0.2, 0.5] });
       sections.forEach(sec => dotObs.observe(sec));
 
-      const revealTargets = document.querySelectorAll('.section, .detail-block, .gallery-rail');
+      const revealTargets = document.querySelectorAll('.section:not(#seating), .detail-block, .highlight-card');
       revealTargets.forEach(el => el.setAttribute('data-reveal', ''));
       const revObs = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -881,8 +996,19 @@
             revObs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14 });
+      }, { threshold: 0.01, rootMargin: '0px 0px 100px 0px' });
       revealTargets.forEach(el => revObs.observe(el));
+
+      const revealVisibleFallback = () => {
+        revealTargets.forEach(el => {
+          if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < window.innerHeight + 120) {
+            el.classList.add('is-revealed');
+            revObs.unobserve(el);
+          }
+        });
+      };
+      setTimeout(revealVisibleFallback, 250);
+      window.addEventListener('scroll', revealVisibleFallback, { passive: true });
 
       const langToggle = document.getElementById('langToggle');
       const hero = document.getElementById('hero');

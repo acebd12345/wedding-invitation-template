@@ -9,6 +9,8 @@
     --accent-contrast: #1A1A1C;
     --card: transparent;
     --border: #2E2E30;
+    --rule: rgba(245, 241, 234, 0.16);
+    --seating-surface: rgba(255, 255, 255, 0.04);
     --subtle: #7A7470;
     --nav-bg: rgba(26, 26, 28, 0.7);
     --hero-bg: radial-gradient(ellipse at top, #232325 0%, #1A1A1C 70%);
@@ -71,30 +73,22 @@ body[data-theme="minimal"] .couple {
     font-feature-settings: "ss01";
 }
 
-/* 區塊標題加入小字編號 01 / 02 / 03 / 04 */
-body[data-theme="minimal"] .section-title {
-    position: relative;
-    padding-top: 32px;
+body[data-theme="minimal"] .lang-btn.is-dark {
+    background: rgba(245, 241, 234, 0.1);
+    color: var(--text);
+    border-color: rgba(245, 241, 234, 0.24);
 }
 
-body[data-theme="minimal"] .section-title::before {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--font-body);
-    font-size: 0.7rem;
-    letter-spacing: 0.4em;
-    color: var(--accent);
-    opacity: 0.7;
-    font-weight: 500;
-    font-style: normal;
+body[data-theme="minimal"] .gallery-rail img {
+    border: 1px solid rgba(201, 169, 97, 0.18);
+    filter: var(--gallery-filter);
+    transition: filter 0.5s ease, transform 0.5s ease;
 }
 
-body[data-theme="minimal"] #story    .section-title::before { content: "01 — CHAPTER ONE"; }
-body[data-theme="minimal"] #details  .section-title::before { content: "02 — THE DAY"; }
-body[data-theme="minimal"] #rsvp     .section-title::before { content: "03 — RSVP"; }
-body[data-theme="minimal"] #gallery  .section-title::before { content: "04 — MOMENTS"; }
+body[data-theme="minimal"] .gallery-rail img:hover {
+    filter: var(--gallery-hover-filter);
+    transform: var(--gallery-hover-transform);
+}
 
 /* card 使用左右細線而非邊框 */
 body[data-theme="minimal"] .card {
