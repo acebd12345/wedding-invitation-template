@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#141413" />
+  <title>林承翰 ＆ 陳語晴婚禮邀請｜Alex &amp; Emma</title>
+  <meta name="description" content="2026 年 12 月 12 日 · 台北萬豪酒店五樓萬豪一廳" />
+  <meta property="og:title" content="林承翰 ＆ 陳語晴婚禮邀請｜Alex &amp; Emma" />
+  <meta property="og:description" content="2026 年 12 月 12 日 · 台北萬豪酒店五樓萬豪一廳" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/editorial-cinema.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <style>
+    :root {
+      --reel-bg: #141413;
+      --reel-surface: #1E1D1B;
+      --paper-bg: #F2F0EB;
+      --ink-dark: #1B1A18;
+      --ink-muted: #5E5A53;
+      --ink-light: #F2F0EB;
+      --ink-light-dim: #B5AFA4;
+      --amber: #C8923B;
+      --line-dark: rgba(242, 240, 235, 0.16);
+      --line-paper: rgba(27, 26, 24, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--reel-bg);
+      color: var(--ink-dark);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      overflow-x: clip;
+    }
+
+    img, video { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    /* Hero: Widescreen 2-frame cinema diptych */
+    .cinema-hero {
+      background: var(--reel-bg);
+      color: var(--ink-light);
+      padding: 68px clamp(20px, 4vw, 56px) clamp(36px, 5vw, 56px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .cinema-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .diptych {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: clamp(24px, 4vw, 40px);
+    }
+
+    .frame-wide {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0C0C0B;
+    }
+
+    .frame-wide img,
+    .frame-wide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .frame-side {
+      display: none;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #0C0C0B;
+    }
+
+    .frame-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.06);
+    }
+
+    .subtitle-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      text-align: center;
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(14px, 2vw, 17px);
+      letter-spacing: 0.14em;
+      color: #F7F4ED;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .hero-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-couple-en {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-couple-zh {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--ink-light-dim);
+      font-weight: 400;
+    }
+
+    .hero-right-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-date-place {
+      font-size: 15px;
+      color: var(--ink-light-dim);
+    }
+
+    .countdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .cd-unit b {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--amber);
+    }
+
+    .cd-unit small {
+      font-size: 13px;
+      color: var(--ink-light-dim);
+    }
+
+    @media (min-width: 860px) {
+      .diptych {
+        grid-template-columns: 2fr 1fr;
+        align-items: stretch;
+      }
+
+      .frame-wide { aspect-ratio: auto; min-height: 460px; }
+      .frame-side { display: block; aspect-ratio: auto; min-height: 460px; }
+
+      .hero-meta-bar {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .hero-right-info {
+        align-items: flex-end;
+        text-align: right;
+      }
+    }
+
+    /* Language switch button */
+    .lang-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 900;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(20, 20, 19, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #F2F0EB;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .lang-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    /* Paper reading section: Sticky portrait + scrolling story & schedule */
+    .paper-band {
+      background: var(--paper-bg);
+      color: var(--ink-dark);
+      padding: clamp(48px, 7vw, 88px) clamp(20px, 4vw, 56px);
+    }
+
+    .sticky-spread {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .sticky-portrait img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .spread-heading {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    .story-copy {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--ink-dark);
+      max-width: 58ch;
+      margin-bottom: 36px;
+    }
+
+    .timetable {
+      list-style: none;
+      border-top: 1px solid var(--line-paper);
+      margin-bottom: 28px;
+    }
+
+    .timetable li {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line-paper);
+      font-size: 16px;
+    }
+
+    .timetable strong {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #7D5515;
+      font-variant-numeric: tabular-nums;
+      min-width: 64px;
+    }
+
+    .venue-panel {
+      padding: 24px;
+      background: #EAE6DE;
+      border-left: 3px solid #7D5515;
+      margin-bottom: 24px;
+    }
+
+    .venue-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .venue-sub { font-size: 15px; color: var(--ink-muted); margin-bottom: 8px; }
+    .venue-note { font-size: 14.5px; color: var(--ink-muted); line-height: 1.65; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 1px solid var(--ink-dark);
+      background: transparent;
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--ink-dark);
+      color: var(--paper-bg);
+    }
+
+    .btn-outline:focus-visible { outline: 2px solid #7D5515; outline-offset: 2px; }
+
+    @media (min-width: 860px) {
+      .sticky-spread {
+        grid-template-columns: 5fr 7fr;
+        gap: 60px;
+        align-items: start;
+      }
+
+      .sticky-portrait {
+        position: sticky;
+        top: 64px;
+      }
+    }
+
+    /* Dark sections: Contact sheet + Highlights + Seating + RSVP */
+    .dark-band {
+      background: var(--reel-bg);
+      color: var(--ink-light);
+      padding: clamp(48px, 7vw, 84px) clamp(20px, 4vw, 56px);
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .band-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .band-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--ink-light);
+      text-wrap: balance;
+    }
+
+    /* 35mm Contact Sheet */
+    .contact-sheet {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-sheet {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .frame-card {
+      background: var(--reel-surface);
+      padding: 10px 10px 14px;
+      border: 1px solid var(--line-dark);
+    }
+
+    .frame-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      margin-bottom: 8px;
+      transition: opacity 0.25s ease;
+    }
+
+    .frame-card img:hover { opacity: 0.88; }
+
+    .frame-num {
+      font-size: 12px;
+      color: var(--ink-light-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Highlights */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .highlights-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .highlight-card {
+      background: var(--reel-surface);
+      border: 1px solid var(--line-dark);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .highlight-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--ink-light);
+      margin-bottom: 8px;
+    }
+
+    .highlight-desc {
+      font-size: 14.5px;
+      color: var(--ink-light-dim);
+      line-height: 1.7;
+    }
+
+    .highlight-btn {
+      align-self: flex-start;
+      padding: 9px 16px;
+      min-height: 40px;
+      border: 1px solid var(--amber);
+      background: transparent;
+      color: var(--amber);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .highlight-btn:hover {
+      background: var(--amber);
+      color: var(--reel-bg);
+    }
+
+    .highlight-btn:focus-visible { outline: 2px solid var(--ink-light); outline-offset: 2px; }
+
+    /* Dark Floorplan Overrides */
+    body[data-theme="cinematic"] .ecms-seating-shell {
+      --ecms-surface: #1E1D1B;
+      --ecms-border: rgba(242, 240, 235, 0.18);
+      --ecms-ink: #F2F0EB;
+      --ecms-muted: #B5AFA4;
+      --ecms-accent: #C8923B;
+      --ecms-accent-contrast: #141413;
+      --fp-canvas: #181715;
+      --fp-foyer: #1F1E1B;
+      --fp-stroke: #C8923B;
+      --fp-stage: #2B2925;
+      --fp-stage-text: #F2F0EB;
+      --fp-aisle: #9B6C24;
+      --fp-aisle-text: #141413;
+      --fp-table: #262420;
+      --fp-table-stroke: #9A845D;
+      --fp-table-text: #F2F0EB;
+      --fp-main: #C8923B;
+      --fp-main-stroke: #F2F0EB;
+      --fp-active: #C8923B;
+      --fp-active-ring: #F2F0EB;
+      --fp-active-text: #141413;
+      --fp-fac-bg: #25231F;
+      --fp-fac-stroke: #8A7652;
+      --fp-fac-text: #EDE7DA;
+      --fp-exit-bg: #292927;
+      --fp-exit-stroke: #8F8A80;
+      --fp-exit-text: #E5E0D6;
+    }
+
+    /* Dark RSVP Form */
+    .rsvp-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .rsvp-split {
+        grid-template-columns: 5fr 7fr;
+        gap: 48px;
+      }
+    }
+
+    .rsvp-note-col p {
+      font-size: 15.5px;
+      color: var(--ink-light-dim);
+      max-width: 36ch;
+    }
+
+    .rsvp-form {
+      background: var(--reel-surface);
+      border: 1px solid var(--line-dark);
+      padding: clamp(22px, 4vw, 34px);
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink-light-dim);
+      margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      background: #141413;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-light);
+      font-family: inherit;
+      font-size: 16px;
+      border-radius: 2px;
+    }
+
+    .form-field input:focus-visible,
+    .form-field select:focus-visible,
+    .form-field textarea:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 1px;
+    }
+
+    .rsvp-submit {
+      min-height: 46px;
+      padding: 12px 24px;
+      border: none;
+      background: var(--amber);
+      color: var(--reel-bg);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .rsvp-submit:hover { opacity: 0.9; }
+    .rsvp-submit:focus-visible { outline: 2px solid var(--ink-light); outline-offset: 2px; }
+
+    .site-footer {
+      background: #0F0F0E;
+      color: var(--ink-light-dim);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 13px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body data-theme="cinematic">
+  <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+
+  <header class="cinema-hero" id="hero">
+    <div class="cinema-wrap">
+      <div class="diptych">
+        <div class="frame-wide">
+          <img data-photo-slot="0" src="../../assets/web/editorial-cinema.jpg" width="1280" height="800" alt="夜雨露台上的新人電影劇照" fetchpriority="high" />
+          <video data-bind="heroVideo" autoplay muted loop playsinline hidden></video>
+          <p class="subtitle-caption">十二月十二日，台北見。</p>
+        </div>
+        <div class="frame-side">
+          <img data-photo-slot="2" src="../../assets/web/gallery-1.jpg" width="900" height="1200" alt="素面霧金對戒與白色玫瑰花束" />
+        </div>
+      </div>
+
+      <div class="hero-meta-bar">
+        <div class="hero-titles">
+          <h1 class="hero-couple-en" data-bind="couple">Alex &amp; Emma</h1>
+          <p class="hero-couple-zh" data-bind="coupleZh">林承翰 ＆ 陳語晴</p>
+        </div>
+        <div class="hero-right-info">
+          <p class="hero-date-place"><span data-bind="dateDisplay">2026 年 12 月 12 日（六）</span>　<span data-bind="venueFull">台北萬豪酒店 · 五樓 萬豪一廳</span></p>
+          <div class="countdown" id="countdown" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="paper-band" id="story">
+      <div class="sticky-spread">
+        <div class="sticky-portrait">
+          <img data-photo-slot="3" src="../../assets/web/gallery-2.jpg" width="900" height="1200" alt="日光溫室裡並肩前行的兩人" loading="lazy" />
+        </div>
+        <div>
+          <h2 class="spread-heading">給親朋好友的一封信</h2>
+          <p class="story-copy" data-bind="story"></p>
+
+          <h2 class="spread-heading" id="details">當日時間與地點</h2>
+          <ul class="timetable" data-bind="schedule"></ul>
+
+          <div class="venue-panel">
+            <p class="venue-name" data-bind="venueFull">台北萬豪酒店 · 五樓 萬豪一廳</p>
+            <p class="venue-sub" data-bind="venueAddress">台北市中山區樂群二路 199 號</p>
+            <p class="venue-note" data-bind="venueTransport"></p>
+            <p class="venue-note" style="margin-top:8px;">服裝參考：<span data-bind="dressCode"></span></p>
+          </div>
+
+          <div class="action-row">
+            <a class="btn-outline" id="openMaps" target="_blank" rel="noopener noreferrer" data-i18n="openMaps">Google 地圖路線</a>
+            <button class="btn-outline" id="addToCalendar" type="button" data-i18n="addToCalendar">加入行事曆</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="gallery">
+      <div class="band-inner">
+        <h2 class="band-title">三十五釐米毛片印樣</h2>
+        <div class="contact-sheet">
+          <figure class="frame-card">
+            <img data-photo-slot="1" data-lightbox src="../../assets/web/editorial-studio.jpg" width="900" height="1200" alt="畫室陽光壁面新人合影" loading="lazy" />
+            <figcaption class="frame-num">No. 01 · Taipei Studio</figcaption>
+          </figure>
+          <figure class="frame-card">
+            <img data-photo-slot="2" data-lightbox src="../../assets/web/gallery-1.jpg" width="900" height="1200" alt="絲綢緞帶上的金戒" loading="lazy" />
+            <figcaption class="frame-num">No. 02 · Morning Flatlay</figcaption>
+          </figure>
+          <figure class="frame-card">
+            <img data-photo-slot="4" data-lightbox src="../../assets/web/gallery-3.jpg" width="900" height="1200" alt="傍晚點上長蠟燭的長桌佈置" loading="lazy" />
+            <figcaption class="frame-num">No. 03 · Twilight Table</figcaption>
+          </figure>
+          <figure class="frame-card">
+            <img data-photo-slot="5" data-lightbox src="../../assets/web/gallery-4.jpg" width="900" height="1200" alt="無花果橄欖葉婚禮蛋糕與香檳杯塔" loading="lazy" />
+            <figcaption class="frame-num">No. 04 · Night Reception</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="highlights">
+      <div class="band-inner">
+        <h2 class="band-title">現場交流空間</h2>
+        <div class="highlights-grid" data-bind="highlights"></div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="seating">
+      <div class="band-inner">
+        <h2 class="band-title">入席座位查詢</h2>
+        <div data-editorial-seating></div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="rsvp">
+      <div class="band-inner rsvp-split">
+        <div class="rsvp-note-col">
+          <h2 class="band-title">出席回覆</h2>
+          <p>若您確定前來或需安排素食、兒童座椅，請於表單留個訊息，好讓我們替您備好餐具。</p>
+        </div>
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div class="form-field">
+            <label for="rsvp-name" data-i18n="nameLabel">姓名</label>
+            <input id="rsvp-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="form-field">
+            <label for="guestsSelect" data-i18n="guestsLabel">出席人數</label>
+            <select id="guestsSelect" name="guests"></select>
+          </div>
+          <div class="form-field">
+            <label for="rsvp-note" data-i18n="noteLabel">備註或飲食需求</label>
+            <textarea id="rsvp-note" name="note" rows="3" placeholder="如：素食一名、需兒童座椅一張…"></textarea>
+          </div>
+          <button type="submit" class="rsvp-submit" data-i18n="sendBtn">送出回覆</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-bind="footer"></span>
+  </footer>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-cms.js"></script>
+</body>
+</html>

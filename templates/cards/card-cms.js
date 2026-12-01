@@ -364,45 +364,45 @@
                     '<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>' +
                   '</filter>' +
                 '</defs>' +
-                '<text id="ccms-map-title" x="300" y="15" text-anchor="middle" fill="#730F0F" font-size="11" font-weight="600" letter-spacing="1">' +
+                '<text id="ccms-map-title" x="300" y="15" text-anchor="middle" fill="var(--fp-stroke)" font-size="11" font-weight="600" letter-spacing="1">' +
                   escapeHtml(state.settings.seating_map_title) +
                 '</text>' +
-                '<rect x="30" y="24" width="540" height="421" rx="8" fill="#FAF4EA" stroke="#730F0F" stroke-width="2" />' +
-                '<rect x="30" y="445" width="540" height="192" rx="8" fill="#F3E9D8" stroke="#730F0F" stroke-width="1.6" stroke-dasharray="5 3" />' +
-                '<line x1="30" y1="445" x2="108" y2="445" stroke="#730F0F" stroke-width="3" />' +
-                '<line x1="162" y1="445" x2="270" y2="445" stroke="#730F0F" stroke-width="3" />' +
-                '<line x1="330" y1="445" x2="570" y2="445" stroke="#730F0F" stroke-width="3" />' +
-                '<g><rect x="110" y="435" width="50" height="20" rx="2" fill="#E6ECEF" stroke="#5A7284" stroke-width="1" />' +
-                '<text x="135" y="448" text-anchor="middle" fill="#2F4657" font-size="9.5" font-weight="700">送客出口 ↓</text></g>' +
-                '<rect x="215" y="34" width="170" height="44" rx="3" fill="#4A3C38" stroke="#2D2220" stroke-width="1.5" />' +
-                '<text x="300" y="55" text-anchor="middle" fill="#F4EBDD" font-size="13" font-weight="700">主舞台 Stage</text>' +
-                '<text x="300" y="70" text-anchor="middle" fill="#E7D7C0" font-size="9.5">7.32m × 3.66m</text>' +
-                '<circle cx="192" cy="64" r="8" fill="#DFC48C" stroke="#8C6D3F" stroke-width="1.5" />' +
-                '<text x="164" y="67" text-anchor="end" fill="#730F0F" font-size="10" font-weight="600">香檳塔</text>' +
-                '<rect x="282" y="146" width="36" height="306" rx="2" fill="url(#ccmsCarpetGrad)" opacity="0.92" />' +
-                '<text x="300" y="295" text-anchor="middle" fill="#F4EBDD" font-size="11" font-weight="700" writing-mode="tb">直線紅毯</text>' +
-                '<g><path d="M300 486 L300 456 M293 464 L300 455 L307 464" stroke="#730F0F" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />' +
-                '<text x="300" y="499" text-anchor="middle" fill="#730F0F" font-size="10" font-weight="700">宴會廳入口 ↑</text></g>' +
-                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="kids"><rect x="404" y="380" width="156" height="54" rx="4" fill="#EFE0DC" stroke="#730F0F" stroke-width="1.4" stroke-dasharray="4 2" />' +
-                '<text x="482" y="403" text-anchor="middle" fill="#730F0F" font-size="12" font-weight="700">兒童遊戲區</text>' +
-                '<text x="482" y="420" text-anchor="middle" fill="#730F0F" opacity="0.82" font-size="9.5">7.20m × 3.45m · 陪玩姊姊照看</text></g>' +
-                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="reception"><rect x="40" y="502" width="54" height="82" rx="3" fill="#EFE4D0" stroke="#8C6D3F" stroke-width="1.4" />' +
-                '<text x="67" y="538" text-anchor="middle" fill="#5C4018" font-size="10.5" font-weight="700">男女方</text>' +
-                '<text x="67" y="554" text-anchor="middle" fill="#5C4018" font-size="10.5" font-weight="700">接待桌</text></g>' +
-                '<g><path d="M116 648 L116 618 M110 626 L116 617 L122 626" stroke="#730F0F" stroke-width="2" fill="none" stroke-linecap="round" />' +
-                '<text x="142" y="630" text-anchor="start" fill="#730F0F" font-size="10" font-weight="600">梯廳入口</text></g>' +
-                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="claw"><rect x="166" y="458" width="84" height="36" rx="3" fill="#EFE0DC" stroke="#730F0F" stroke-width="1.4" />' +
-                '<text x="208" y="480" text-anchor="middle" fill="#730F0F" font-size="11" font-weight="700">娃娃機台</text></g>' +
-                '<g><rect x="196" y="504" width="66" height="32" rx="3" fill="#F4EBDD" stroke="#8C6D3F" stroke-width="1.2" />' +
-                '<text x="229" y="524" text-anchor="middle" fill="#5C4018" font-size="10" font-weight="600">座位看板</text></g>' +
-                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="backdrop"><rect x="242" y="588" width="118" height="38" rx="3" fill="#EAE3D9" stroke="#5B4636" stroke-width="1.4" />' +
-                '<text x="301" y="611" text-anchor="middle" fill="#4A382B" font-size="11" font-weight="700">拍照背板區</text></g>' +
-                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="bar"><rect x="356" y="458" width="96" height="36" rx="3" fill="#EFE4D0" stroke="#8C6D3F" stroke-width="1.4" />' +
-                '<text x="404" y="480" text-anchor="middle" fill="#5C4018" font-size="11" font-weight="700">酒會吧檯</text>' +
-                '<rect x="466" y="464" width="88" height="44" rx="3" fill="#EFE4D0" stroke="#8C6D3F" stroke-width="1.2" />' +
-                '<text x="510" y="490" text-anchor="middle" fill="#5C4018" font-size="10.5" font-weight="700">迎賓小點</text></g>' +
-                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="photobooth"><rect x="396" y="566" width="114" height="46" rx="3" fill="#EAE3D9" stroke="#5B4636" stroke-width="1.4" />' +
-                '<text x="453" y="593" text-anchor="middle" fill="#4A382B" font-size="11.5" font-weight="700">拍貼區</text></g>' +
+                '<rect x="30" y="24" width="540" height="421" rx="8" fill="var(--fp-canvas)" stroke="var(--fp-stroke)" stroke-width="2" />' +
+                '<rect x="30" y="445" width="540" height="192" rx="8" fill="var(--fp-foyer)" stroke="var(--fp-stroke)" stroke-width="1.6" stroke-dasharray="5 3" />' +
+                '<line x1="30" y1="445" x2="108" y2="445" stroke="var(--fp-stroke)" stroke-width="3" />' +
+                '<line x1="162" y1="445" x2="270" y2="445" stroke="var(--fp-stroke)" stroke-width="3" />' +
+                '<line x1="330" y1="445" x2="570" y2="445" stroke="var(--fp-stroke)" stroke-width="3" />' +
+                '<g><rect x="110" y="435" width="50" height="20" rx="2" fill="var(--fp-exit-bg)" stroke="var(--fp-exit-stroke)" stroke-width="1" />' +
+                '<text x="135" y="448" text-anchor="middle" fill="var(--fp-exit-text)" font-size="9.5" font-weight="700">送客出口</text></g>' +
+                '<rect x="215" y="34" width="170" height="44" rx="3" fill="var(--fp-stage)" stroke="var(--fp-stroke)" stroke-width="1.5" />' +
+                '<text x="300" y="55" text-anchor="middle" fill="var(--fp-stage-text)" font-size="13" font-weight="700">主舞台 Stage</text>' +
+                '<text x="300" y="70" text-anchor="middle" fill="var(--fp-stage-text)" opacity="0.78" font-size="9.5">7.32m × 3.66m</text>' +
+                '<circle cx="192" cy="64" r="8" fill="var(--fp-main)" stroke="var(--fp-main-stroke)" stroke-width="1.5" />' +
+                '<text x="164" y="67" text-anchor="end" fill="var(--fp-stroke)" font-size="10" font-weight="600">香檳塔</text>' +
+                '<rect x="282" y="146" width="36" height="306" rx="2" fill="var(--fp-aisle)" opacity="0.92" />' +
+                '<text x="300" y="295" text-anchor="middle" fill="var(--fp-aisle-text)" font-size="11" font-weight="700" writing-mode="tb">直線紅毯</text>' +
+                '<g><path d="M300 486 L300 456 M293 464 L300 455 L307 464" stroke="var(--fp-stroke)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />' +
+                '<text x="300" y="499" text-anchor="middle" fill="var(--fp-stroke)" font-size="10" font-weight="700">宴會廳入口</text></g>' +
+                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="kids"><rect x="404" y="380" width="156" height="54" rx="4" fill="var(--fp-fac-bg)" stroke="var(--fp-fac-stroke)" stroke-width="1.4" stroke-dasharray="4 2" />' +
+                '<text x="482" y="403" text-anchor="middle" fill="var(--fp-fac-text)" font-size="12" font-weight="700">兒童遊戲區</text>' +
+                '<text x="482" y="420" text-anchor="middle" fill="var(--fp-fac-text)" opacity="0.82" font-size="9.5">7.20m × 3.45m · 陪玩姊姊照看</text></g>' +
+                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="reception"><rect x="40" y="502" width="54" height="82" rx="3" fill="var(--fp-fac-bg)" stroke="var(--fp-fac-stroke)" stroke-width="1.4" />' +
+                '<text x="67" y="538" text-anchor="middle" fill="var(--fp-fac-text)" font-size="10.5" font-weight="700">男女方</text>' +
+                '<text x="67" y="554" text-anchor="middle" fill="var(--fp-fac-text)" font-size="10.5" font-weight="700">接待桌</text></g>' +
+                '<g><path d="M116 648 L116 618 M110 626 L116 617 L122 626" stroke="var(--fp-stroke)" stroke-width="2" fill="none" stroke-linecap="round" />' +
+                '<text x="142" y="630" text-anchor="start" fill="var(--fp-stroke)" font-size="10" font-weight="600">梯廳入口</text></g>' +
+                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="claw"><rect x="166" y="458" width="84" height="36" rx="3" fill="var(--fp-fac-bg)" stroke="var(--fp-fac-stroke)" stroke-width="1.4" />' +
+                '<text x="208" y="480" text-anchor="middle" fill="var(--fp-fac-text)" font-size="11" font-weight="700">娃娃機台</text></g>' +
+                '<g><rect x="196" y="504" width="66" height="32" rx="3" fill="var(--fp-table)" stroke="var(--fp-table-stroke)" stroke-width="1.2" />' +
+                '<text x="229" y="524" text-anchor="middle" fill="var(--fp-table-text)" font-size="10" font-weight="600">座位看板</text></g>' +
+                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="backdrop"><rect x="242" y="588" width="118" height="38" rx="3" fill="var(--fp-fac-bg)" stroke="var(--fp-fac-stroke)" stroke-width="1.4" />' +
+                '<text x="301" y="611" text-anchor="middle" fill="var(--fp-fac-text)" font-size="11" font-weight="700">拍照背板區</text></g>' +
+                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="bar"><rect x="356" y="458" width="96" height="36" rx="3" fill="var(--fp-fac-bg)" stroke="var(--fp-fac-stroke)" stroke-width="1.4" />' +
+                '<text x="404" y="480" text-anchor="middle" fill="var(--fp-fac-text)" font-size="11" font-weight="700">酒會吧檯</text>' +
+                '<rect x="466" y="464" width="88" height="44" rx="3" fill="var(--fp-fac-bg)" stroke="var(--fp-fac-stroke)" stroke-width="1.2" />' +
+                '<text x="510" y="490" text-anchor="middle" fill="var(--fp-fac-text)" font-size="10.5" font-weight="700">迎賓小點</text></g>' +
+                '<g class="ccms-fac-node" style="cursor:pointer;" data-fac="photobooth"><rect x="396" y="566" width="114" height="46" rx="3" fill="var(--fp-fac-bg)" stroke="var(--fp-fac-stroke)" stroke-width="1.4" />' +
+                '<text x="453" y="593" text-anchor="middle" fill="var(--fp-fac-text)" font-size="11.5" font-weight="700">拍貼區</text></g>' +
                 '<g id="ccms-tables-layer"></g>' +
               '</svg>' +
             '</div>' +
@@ -469,7 +469,7 @@
       if (isSelected) {
         const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         halo.setAttribute('cx', tb.x); halo.setAttribute('cy', tb.y); halo.setAttribute('r', tb.r + 7);
-        halo.setAttribute('fill', 'none'); halo.setAttribute('stroke', '#C89D4C'); halo.setAttribute('stroke-width', '3.5');
+        halo.setAttribute('fill', 'none'); halo.setAttribute('stroke', 'var(--fp-active-ring)'); halo.setAttribute('stroke-width', '3.5');
         halo.setAttribute('class', 'ccms-halo');
         g.appendChild(halo);
       }
@@ -477,19 +477,19 @@
       const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       circle.setAttribute('cx', tb.x); circle.setAttribute('cy', tb.y); circle.setAttribute('r', tb.r);
       if (isSelected) {
-        circle.setAttribute('fill', '#730F0F'); circle.setAttribute('stroke', '#C89D4C');
+        circle.setAttribute('fill', 'var(--fp-active)'); circle.setAttribute('stroke', 'var(--fp-active-ring)');
         circle.setAttribute('stroke-width', '3'); circle.setAttribute('filter', 'url(#ccmsGlowGold)');
       } else if (isMain) {
-        circle.setAttribute('fill', '#E2C488'); circle.setAttribute('stroke', '#730F0F'); circle.setAttribute('stroke-width', '2');
+        circle.setAttribute('fill', 'var(--fp-main)'); circle.setAttribute('stroke', 'var(--fp-main-stroke)'); circle.setAttribute('stroke-width', '2');
       } else {
-        circle.setAttribute('fill', '#F0E4CE'); circle.setAttribute('stroke', '#8C6D3F'); circle.setAttribute('stroke-width', '1.3');
+        circle.setAttribute('fill', 'var(--fp-table)'); circle.setAttribute('stroke', 'var(--fp-table-stroke)'); circle.setAttribute('stroke-width', '1.3');
       }
       g.appendChild(circle);
 
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       text.setAttribute('x', tb.x); text.setAttribute('y', tb.y + (isMain ? 4.5 : 4));
       text.setAttribute('text-anchor', 'middle'); text.setAttribute('font-size', isMain ? '12' : '11.5');
-      text.setAttribute('font-weight', '700'); text.setAttribute('fill', isSelected ? '#F4EBDD' : '#450A0A');
+      text.setAttribute('font-weight', '700'); text.setAttribute('fill', isSelected ? 'var(--fp-active-text)' : 'var(--fp-table-text)');
       text.textContent = tb.label;
       g.appendChild(text);
 

@@ -245,19 +245,15 @@ function buildScrapbookHtml({ templateHtml, client, baseUrl, resolvedMeta, confi
   return applyMetaTags(html, { pageUrl: `${baseUrl}/w/${client.slug}/`, resolvedMeta });
 }
 
-function buildEditorialHtml({ editorialHtml, template, client, baseUrl, resolvedMeta, configObj, buildHash }) {
+function buildEditorialHtml({ editorialHtml, client, baseUrl, resolvedMeta, configObj, buildHash }) {
   let html = editorialHtml;
   html = html.replace(
-    'href="../../templates/editorial/themes/cinematic.css"',
-    `href="../../templates/editorial/themes/${template}.css?v=${buildHash}"`
+    'href="../../templates/editorial/editorial-cms.css"',
+    `href="../../templates/editorial/editorial-cms.css?v=${buildHash}"`
   );
   html = html.replace(
-    'href="../../templates/editorial/base.css"',
-    `href="../../templates/editorial/base.css?v=${buildHash}"`
-  );
-  html = html.replace(
-    'src="../../templates/editorial/editorial-app.js"',
-    `src="../../templates/editorial/editorial-app.js?v=${buildHash}"`
+    'src="../../templates/editorial/editorial-cms.js"',
+    `src="../../templates/editorial/editorial-cms.js?v=${buildHash}"`
   );
 
   const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
@@ -287,13 +283,14 @@ async function main() {
   const buildHash = computeBuildHash([
     'styles.css',
     'app.js',
-    'templates/editorial/base.css',
-    'templates/editorial/editorial-app.js',
-    'templates/editorial/themes/cinematic.css',
-    'templates/editorial/themes/minimal.css',
-    'templates/editorial/themes/nature.css',
-    'templates/editorial/themes/romantic.css',
-    'templates/editorial/themes/vintage.css',
+    'catalog.html',
+    'templates/editorial/editorial-cms.css',
+    'templates/editorial/editorial-cms.js',
+    'templates/editorial/cinematic.html',
+    'templates/editorial/minimal.html',
+    'templates/editorial/nature.html',
+    'templates/editorial/romantic.html',
+    'templates/editorial/vintage.html',
     'templates/cards/card-cms.css',
     'templates/cards/card-cms.js'
   ]);
@@ -303,20 +300,19 @@ async function main() {
   const defaultOgImage = `${baseUrl}/assets/web/hero-family-portrait.jpg`;
 
   const scrapbookTemplateHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-  const editorialTemplateHtml = fs.readFileSync(path.join(rootDir, 'templates/editorial/index.html'), 'utf8');
+  const catalogHtml = fs.readFileSync(path.join(rootDir, 'catalog.html'), 'utf8');
 
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
 
-  // Root showcase index.html with cache-busted styles.css and app.js
-  let rootIndexHtml = scrapbookTemplateHtml
-    .replace('href="./styles.css"', `href="./styles.css?v=${buildHash}"`)
-    .replace('src="./app.js"', `src="./app.js?v=${buildHash}"`);
-  fs.writeFileSync(path.join(outDir, 'index.html'), rootIndexHtml, 'utf8');
+  // Serve visual lookbook catalog at BOTH / (root storefront) and /catalog/
+  const rootLookbookHtml = catalogHtml
+    .replace(/\.\.\/w\//g, './w/')
+    .replace(/\.\.\/assets\//g, './assets/');
+  fs.writeFileSync(path.join(outDir, 'index.html'), rootLookbookHtml, 'utf8');
 
-  // 21-template catalog showroom at /catalog/
   fs.mkdirSync(path.join(outDir, 'catalog'), { recursive: true });
-  fs.copyFileSync(path.join(rootDir, 'catalog.html'), path.join(outDir, 'catalog/index.html'));
+  fs.writeFileSync(path.join(outDir, 'catalog/index.html'), catalogHtml, 'utf8');
 
   for (const file of ['styles.css', 'app.js', 'config.js']) {
     fs.copyFileSync(path.join(rootDir, file), path.join(outDir, file));
@@ -324,11 +320,10 @@ async function main() {
   for (const dir of ['assets/web', 'fonts', 'LICENSES']) {
     fs.cpSync(path.join(rootDir, dir), path.join(outDir, dir), { recursive: true });
   }
-  // Copy editorial CSS/JS/themes (skip unused template shell html at _site/templates/editorial/)
-  fs.mkdirSync(path.join(outDir, 'templates/editorial/themes'), { recursive: true });
-  fs.copyFileSync(path.join(rootDir, 'templates/editorial/base.css'), path.join(outDir, 'templates/editorial/base.css'));
-  fs.copyFileSync(path.join(rootDir, 'templates/editorial/editorial-app.js'), path.join(outDir, 'templates/editorial/editorial-app.js'));
-  fs.cpSync(path.join(rootDir, 'templates/editorial/themes'), path.join(outDir, 'templates/editorial/themes'), { recursive: true });
+  // Copy shared editorial CMS module (each template compiles from its dedicated HTML into /w/<slug>/)
+  fs.mkdirSync(path.join(outDir, 'templates/editorial'), { recursive: true });
+  fs.copyFileSync(path.join(rootDir, 'templates/editorial/editorial-cms.css'), path.join(outDir, 'templates/editorial/editorial-cms.css'));
+  fs.copyFileSync(path.join(rootDir, 'templates/editorial/editorial-cms.js'), path.join(outDir, 'templates/editorial/editorial-cms.js'));
 
   // Copy interactive card CMS assets (skip raw template HTML copies in _site/templates/cards/)
   fs.mkdirSync(path.join(outDir, 'templates/cards'), { recursive: true });
@@ -414,9 +409,9 @@ async function main() {
 
     let clientHtml;
     if (isEditorial) {
+      const editorialHtml = fs.readFileSync(path.join(rootDir, `templates/editorial/${chosenTemplate}.html`), 'utf8');
       clientHtml = buildEditorialHtml({
-        editorialHtml: editorialTemplateHtml,
-        template: chosenTemplate,
+        editorialHtml,
         client,
         baseUrl,
         resolvedMeta,

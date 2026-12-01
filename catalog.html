@@ -2,552 +2,832 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>21 款商業婚禮網站版型總覽 · JM Wedding Studio</title>
-  <meta name="description" content="一份 Google 試算表共用 21 款婚禮網站版型，含手繪復古拼貼、全螢幕編輯誌與 15 款互動視覺喜帖，全系列內建 29 桌互動座位圖與賓客 RSVP 表單。" />
-  <meta property="og:title" content="21 款商業婚禮網站版型總覽" />
-  <meta property="og:description" content="1 份 Google 試算表驅動 21 款可商用婚禮網站版型｜即時互動座位圖、RSVP 與 LINE 分享專屬網址" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>線上電子喜帖與座位查詢版型目錄（共 21 款）</title>
+  <meta name="description" content="共 21 款可商用電子喜帖與互動座位查詢版型，支援單一 Google 試算表後台、29 桌互動平面圖與獨立賓客網址。" />
+  <meta property="og:title" content="線上電子喜帖與座位查詢版型目錄（共 21 款）" />
+  <meta property="og:description" content="包含 5 款雜誌與建築編排、15 款互動機關喜帖、1 款復古手工紙拼貼。" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/hero-family-portrait.jpg" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/editorial-studio.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF7F1;
-      --surface: #FFFDF8;
-      --ink: #1F1B18;
-      --muted: #6E655D;
-      --gold: #A67B38;
-      --burgundy: #730F0F;
-      --border: rgba(31, 27, 24, 0.12);
+      --bg: #F6F6F4;
+      --card: #FFFFFF;
+      --ink: #17181A;
+      --muted: #585C62;
+      --line: #E2E3E0;
+      --slate: #2B3942;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter Tight', 'Noto Sans TC', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: clip;
     }
 
-    .container {
-      max-width: 1180px;
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 40px);
+      padding: 0 clamp(20px, 4vw, 48px);
     }
 
-    /* Hero */
-    .catalog-hero {
-      padding: clamp(48px, 8vw, 88px) 0 clamp(32px, 5vw, 52px);
-      border-bottom: 1px solid var(--border);
+    /* Header */
+    .studio-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: clamp(44px, 7vw, 80px) 0 clamp(28px, 4vw, 44px);
     }
 
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    @media (min-width: 860px) {
+      .header-grid { grid-template-columns: 7fr 5fr; gap: 48px; }
+    }
+
+    .studio-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
       font-weight: 600;
-      margin: 0 0 12px;
-    }
-
-    .hero-title {
-      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      font-weight: 500;
-      line-height: 1.15;
-      margin: 0 0 14px;
+      line-height: 1.22;
       letter-spacing: -0.01em;
+      text-wrap: balance;
     }
 
-    .hero-sub {
-      max-width: 680px;
-      font-size: clamp(0.95rem, 2vw, 1.05rem);
+    .studio-lead {
+      font-size: 15.5px;
       color: var(--muted);
-      margin: 0 0 24px;
+      line-height: 1.8;
     }
 
-    .value-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 13px;
-      color: var(--ink);
-      padding-top: 8px;
-    }
-
-    .value-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .value-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-    }
-
-    /* Quick Filter Bar */
-    .filter-nav {
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 20px 0 8px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
     }
 
-    .filter-link {
-      padding: 7px 16px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .filter-btn {
+      min-height: 40px;
+      padding: 8px 18px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
       color: var(--ink);
-      text-decoration: none;
-      font-size: 13px;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .filter-link:hover {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
+    .filter-btn:hover { border-color: var(--slate); }
+    .filter-btn.is-active {
+      background: var(--slate);
+      color: #FFFFFF;
+      border-color: var(--slate);
     }
 
-    /* Sections */
-    .collection {
-      padding: clamp(36px, 6vw, 56px) 0 16px;
+    .filter-btn:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+
+    /* Grid */
+    .catalog-main {
+      padding: clamp(32px, 5vw, 56px) 0 48px;
     }
 
-    .col-header {
+    .group-block {
+      margin-bottom: 52px;
+    }
+
+    .group-block.is-hidden {
+      display: none;
+    }
+
+    .group-head {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 22px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ink);
     }
 
-    .col-title {
-      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
-      font-weight: 500;
-      margin: 0;
-    }
-
-    .col-count {
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
+    .group-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.75rem);
       font-weight: 600;
     }
 
-    .grid {
+    .group-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .lookbook-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 22px;
     }
 
     @media (min-width: 640px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lookbook-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (min-width: 1024px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lookbook-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 22px;
+    .look-card {
+      background: var(--card);
+      border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-      box-shadow: 0 14px 34px rgba(31, 27, 24, 0.08);
+    .look-card:hover {
+      border-color: var(--slate);
+      box-shadow: 0 12px 28px rgba(23, 24, 26, 0.08);
     }
 
-    .card-top {
+    /* 4:3 Visual Stage per Template */
+    .stage {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #E8E9E6;
+      border-bottom: 1px solid var(--line);
+      display: block;
+    }
+
+    .stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Miniature compositions inside stage */
+    /* 1. Scrapbook */
+    .st-scrapbook { background: #730F0F; display: grid; grid-template-columns: 1fr 1fr; padding: 16px; gap: 12px; align-items: center; }
+    .st-scrap-card { background: #E5D4BB; height: 100%; padding: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(115, 15, 15, 0.25); }
+    .st-scrap-card span { font-family: 'Noto Serif TC', serif; color: #730F0F; font-size: 13px; text-align: center; line-height: 1.5; }
+    .st-scrap-pol { background: #FFFDF8; padding: 6px 6px 16px; transform: rotate(-4deg); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28); height: 86%; }
+
+    /* 2. Cinematic */
+    .st-cinematic { background: #141413; padding: 16px; display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+    .st-cin-bw { filter: grayscale(100%) contrast(1.06); }
+
+    /* 3. Minimal */
+    .st-minimal { background: #FCFCFA; padding: 14px 16px; display: grid; grid-template-columns: 5fr 7fr; gap: 12px; align-items: center; }
+    .st-min-col { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 0; }
+    .st-min-vert { writing-mode: vertical-rl; font-family: 'Noto Serif TC', serif; font-size: 11px; color: #26382E; align-self: flex-end; letter-spacing: 0.14em; }
+    .st-min-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #171717; line-height: 1.05; }
+
+    /* 4. Nature */
+    .st-nature { background: #F3EFE6; padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+    .st-nat-arch { height: 100%; border: 1px solid #566850; padding: 4px; border-radius: 120px 120px 4px 4px; background: #FAF7F0; }
+    .st-nat-arch img { border-radius: 116px 116px 2px 2px; }
+    .st-nat-txt { font-family: 'Noto Serif TC', serif; color: #263024; font-size: 13px; }
+
+    /* 5. Romantic */
+    .st-romantic { background: #F7F0ED; padding: 14px; display: grid; grid-template-columns: 3fr 5fr 4fr; gap: 8px; align-items: center; }
+    .st-rom-oval { aspect-ratio: 3 / 4; border-radius: 999px; border: 1px solid #DFC9C2; padding: 3px; background: #FFFFFF; }
+    .st-rom-oval img { border-radius: 999px; }
+    .st-rom-card { background: #FFFFFF; border: 1px solid #DFC9C2; padding: 12px 6px; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #3B262D; }
+    .st-rom-port { height: 92%; border-radius: 6px; overflow: hidden; border: 1px solid #DFC9C2; padding: 3px; background: #FFFFFF; }
+
+    /* 6. Vintage */
+    .st-vintage { background: #0D1B26; padding: 12px; }
+    .st-vin-box { height: 100%; border: 1px solid #D5B467; padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+    .st-vin-txt { text-align: center; color: #F3EBDC; font-family: 'Cormorant Garamond', serif; font-size: 17px; }
+    .st-vin-txt small { display: block; color: #D5B467; font-size: 11px; margin-top: 4px; }
+    .st-vin-img { height: 100%; border: 1px solid #D5B467; padding: 3px; }
+
+    /* Interactive Cards Miniatures */
+    .st-card06 { background: #FDF9F0; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+    .st-hex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .st-hex { aspect-ratio: 1 / 1; clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); overflow: hidden; background: #C8852C; }
+    .st-title-gold { font-family: 'Cormorant Garamond', serif; color: #3D2A15; font-size: 16px; }
+    .st-title-gold span { display: block; color: #C8852C; font-size: 11px; }
+
+    .st-fade { background: #F0EEE9; position: relative; display: flex; align-items: center; padding: 16px; }
+    .st-fade img { position: absolute; right: 0; top: 0; width: 65%; height: 100%; }
+    .st-fade::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #F0EEE9 34%, transparent 72%); }
+    .st-fade-txt { position: relative; z-index: 2; font-family: 'Cormorant Garamond', serif; font-size: 17px; color: #2B2723; }
+
+    .st-split { display: grid; grid-template-columns: 1fr 1fr; height: 100%; background: #FFFFFF; }
+    .st-split-txt { display: flex; flex-direction: column; justify-content: center; padding: 16px; font-family: 'Cormorant Garamond', serif; font-size: 17px; color: #2B2723; }
+
+    .st-trio { background: #FAF9F7; padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .st-trio img { height: 100%; }
+
+    .st-coverflow { background: #FAF9F7; padding: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .st-cf-side { width: 22%; height: 68%; opacity: 0.72; overflow: hidden; border: 1px solid #D5CFC4; }
+    .st-cf-mid { width: 38%; height: 88%; overflow: hidden; border: 1px solid #BFA878; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14); }
+
+    .st-vinyl-side { background: #FAF9F7; position: relative; display: flex; align-items: center; padding: 18px; }
+    .st-disc { position: absolute; right: -46px; top: 50%; transform: translateY(-50%); width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #3B3936 0 28%, #161514 29% 100%); border: 3px solid #BFA878; display: flex; align-items: center; justify-content: center; }
+    .st-disc-lbl { width: 62px; height: 62px; border-radius: 50%; overflow: hidden; border: 2px solid #BFA878; }
+
+    .st-vinyl-dome { background: #FAF9F7; position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 16px; text-align: center; }
+    .st-disc-top { position: absolute; top: -64px; left: 50%; transform: translateX(-50%); width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, #3B3936 0 28%, #161514 29% 100%); border: 3px solid #BFA878; display: flex; align-items: center; justify-content: center; }
+
+    .st-ferris-dome { background: #FAF9F7; position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+    .st-wheel-top { position: absolute; top: -54px; left: 50%; transform: translateX(-50%); width: 158px; height: 158px; border-radius: 50%; border: 2px solid #B8893F; display: flex; align-items: center; justify-content: center; }
+    .st-cabin { width: 42px; height: 52px; border: 1px solid #B8893F; background: #FFF; padding: 2px; transform: translateY(34px); }
+
+    .st-ferris-half { background: #FAF9F7; position: relative; display: flex; align-items: center; padding: 18px; }
+    .st-wheel-right { position: absolute; right: -48px; top: 50%; transform: translateY(-50%); width: 158px; height: 158px; border-radius: 50%; border: 2px solid #B8893F; display: flex; align-items: center; justify-content: flex-start; padding-left: 16px; }
+    .st-cabin-side { width: 42px; height: 52px; border: 1px solid #B8893F; background: #FFF; padding: 2px; }
+
+    .st-polaroid { background: #FFFEFA; display: flex; align-items: center; justify-content: center; padding: 14px; gap: 14px; }
+    .st-pol-card { width: 44%; background: #FFF; border: 1px solid #E2DDD2; padding: 6px 6px 20px; transform: rotate(-3deg); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08); }
+
+    .st-film { background: #FAF9F7; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px 18px; }
+    .st-film-strip { width: 44%; height: 100%; background: #EAE4D7; padding: 8px; border-left: 4px dashed #B8A070; border-right: 4px dashed #B8A070; display: grid; gap: 6px; }
+    .st-film.is-dark { background: #0E0E0E; color: #F5F2EA; }
+    .st-film.is-dark .st-film-strip { background: #1A1918; border-color: #BFA878; }
+
+    .st-corner { background: #FAF9F7; padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+    .st-corner-box { height: 100%; border: 1px solid #B8893F; padding: 5px; background: #FFF; }
+
+    .st-curtain { display: grid; grid-template-columns: 5fr 3fr 5fr; height: 100%; background: #FFFFFF; }
+    .st-curtain-mid { display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 13px; text-align: center; padding: 4px; }
+
+    .st-diag { position: relative; background: #FAF9F7; overflow: hidden; }
+    .st-diag-img { position: absolute; inset: 0; clip-path: polygon(34% 0, 100% 0, 100% 100%, 8% 100%); }
+    .st-diag-txt { position: relative; z-index: 2; padding: 18px; font-family: 'Cormorant Garamond', serif; font-size: 16px; color: #2B2723; }
+
+    /* Card Content */
+    .card-body {
+      padding: 18px 20px 20px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      flex: 1;
     }
 
-    .code-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      padding: 3px 9px;
-      background: rgba(166, 123, 56, 0.12);
-      color: #6B4D1E;
-      border: 1px solid rgba(166, 123, 56, 0.28);
-    }
-
-    .swatches {
-      display: inline-flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .swatch {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.16);
-    }
-
-    .card-title {
-      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
-      font-size: 1.32rem;
+    .card-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.15rem;
       font-weight: 600;
-      margin: 0 0 4px;
+      margin-bottom: 4px;
       color: var(--ink);
     }
 
-    .card-en {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 0 0 10px;
+    .card-id {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
     .card-desc {
-      margin: 0;
-      font-size: 0.9rem;
+      font-size: 14px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .preview-btn {
+    .preview-link {
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 11px 16px;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 16px;
       border: 1px solid var(--ink);
       color: var(--ink);
       text-decoration: none;
-      font-size: 12.5px;
-      letter-spacing: 0.18em;
+      font-size: 14px;
       font-weight: 500;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .preview-btn:hover {
+    .preview-link:hover {
       background: var(--ink);
-      color: var(--bg);
+      color: #FFFFFF;
     }
 
-    .catalog-footer {
-      margin-top: 56px;
-      padding: 32px 0 48px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 12.5px;
-      letter-spacing: 0.14em;
+    .preview-link:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+
+    /* Delivery Workflow Footer Strip */
+    .workflow-section {
+      background: #FFFFFF;
+      border-top: 1px solid var(--line);
+      padding: clamp(36px, 5vw, 56px) 0;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .workflow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .step-box {
+      padding: 20px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+
+    .step-box h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 14px;
       color: var(--muted);
+    }
+
+    .studio-footer {
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <header class="catalog-hero">
-    <div class="container">
-      <p class="eyebrow">JM Wedding Studio · 21 Commercial Templates</p>
-      <h1 class="hero-title">全系列 21 款可商用婚禮網站版型展示館</h1>
-      <p class="hero-sub">
-        同一套 Google 試算表後台即刻切換 21 種風格。每款皆支援新人照片抽換、活動流程、Formspree 出席回覆、29 桌互動座位平面圖與獨立 LINE 預覽網址。
-      </p>
-      <div class="value-strip">
-        <span class="value-item"><span class="value-dot"></span>一份試算表共用全部 21 款版型</span>
-        <span class="value-item"><span class="value-dot"></span>內建 29 桌互動座位搜尋 &amp; 平面圖</span>
-        <span class="value-item"><span class="value-dot"></span>獨立客戶專屬網址 <code>/w/&lt;slug&gt;/</code></span>
-        <span class="value-item"><span class="value-dot"></span>客製化 LINE OG 分享縮圖與標題</span>
+  <header class="studio-header">
+    <div class="wrap">
+      <div class="header-grid">
+        <div>
+          <h1 class="studio-title">線上喜帖與二十九桌座位系統：全系列二十一款版型展示</h1>
+        </div>
+        <div>
+          <p class="studio-lead">
+            每款版型都接上同一份六分頁 Google 試算表。替換新人名字、婚紗照、時間表與賓客桌次後，即可產出獨立網址、LINE 分享縮圖，以及現場可點選圓桌查位置的互動平面圖。
+          </p>
+        </div>
       </div>
-      <nav class="filter-nav" aria-label="版型分類">
-        <a class="filter-link" href="#col-scrapbook">復古手工紙拼貼（1 款）</a>
-        <a class="filter-link" href="#col-editorial">全螢幕婚紗編輯誌（5 款）</a>
-        <a class="filter-link" href="#col-cards">高互動視覺特效喜帖（15 款）</a>
-      </nav>
+
+      <div class="filter-bar" role="group" aria-label="版型分類篩選">
+        <button type="button" class="filter-btn is-active" data-filter="all">全部款式（21）</button>
+        <button type="button" class="filter-btn" data-filter="editorial">雜誌與建築排版（5）</button>
+        <button type="button" class="filter-btn" data-filter="cards">互動機關喜帖（15）</button>
+        <button type="button" class="filter-btn" data-filter="scrapbook">手工紙拼貼（1）</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Collection 1: Scrapbook -->
-    <section class="collection" id="col-scrapbook">
-      <div class="col-header">
-        <h2 class="col-title">Collection 1 · 復古手工紙拼貼喜帖</h2>
-        <span class="col-count">1 Template</span>
+  <main class="wrap catalog-main">
+    <!-- Editorial Collection (5 completely distinct architectures) -->
+    <section class="group-block" data-category="editorial" id="editorial">
+      <div class="group-head">
+        <h2 class="group-title">雜誌與建築排版系列（五款各自獨立骨架）</h2>
+        <span class="group-note">五種截然不同的頁面節奏與專屬配色的二十九桌平面圖</span>
       </div>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="code-badge">scrapbook</span>
-              <span class="swatches"><span class="swatch" style="background:#730F0F"></span><span class="swatch" style="background:#E5D4BB"></span><span class="swatch" style="background:#C89D4C"></span></span>
+      <div class="lookbook-grid">
+        <article class="look-card">
+          <a class="stage st-cinematic" href="../w/cinematic/" aria-label="預覽寬銀幕劇照誌">
+            <img src="../assets/web/editorial-cinema.jpg" alt="寬銀幕雨夜劇照" loading="lazy" />
+            <img class="st-cin-bw" src="../assets/web/gallery-1.jpg" alt="黑白婚戒靜物" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">寬銀幕劇照誌</h3>
+              <p class="card-id">版型代碼：cinematic</p>
+              <p class="card-desc">黑銀雙色調搭配寬銀幕電影雙聯主圖、三十五釐米毛片相簿與固定側欄閱讀排版。</p>
             </div>
-            <h3 class="card-title">勃艮第手工紙 ＆ 羊皮紙拼貼</h3>
-            <p class="card-en">Vintage Paper Collage</p>
-            <p class="card-desc">拍立得拍貼、蕾絲信封、押花郵票與手寫體排版的經典實體喜帖質感，完整收錄亮點設施與交通指引。</p>
+            <a class="preview-link" href="../w/cinematic/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/josh-mina/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Collection 2: Editorial -->
-    <section class="collection" id="col-editorial">
-      <div class="col-header">
-        <h2 class="col-title">Collection 2 · 全螢幕婚紗編輯誌</h2>
-        <span class="col-count">5 Themes</span>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="code-badge">cinematic</span>
-              <span class="swatches"><span class="swatch" style="background:#FAF7F0"></span><span class="swatch" style="background:#111111"></span><span class="swatch" style="background:#B5462A"></span></span>
-            </div>
-            <h3 class="card-title">電影雜誌象牙紅</h3>
-            <p class="card-en">Cinematic Ivory &amp; Coral</p>
-            <p class="card-desc">Vogue 封面感全螢幕主視覺、即時間距倒數、橫滑相簿燈箱與燒陶紅細膩留白。</p>
-          </div>
-          <a class="preview-btn" href="../w/cinematic-demo/?theme=cinematic"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="code-badge">minimal</span>
-              <span class="swatches"><span class="swatch" style="background:#1A1A1C"></span><span class="swatch" style="background:#F5F1EA"></span><span class="swatch" style="background:#C9A961"></span></span>
+        <article class="look-card">
+          <a class="stage st-minimal" href="../w/minimal/" aria-label="預覽美術館白卡">
+            <div class="st-min-col">
+              <span class="st-min-vert">十二月十二日</span>
+              <span class="st-min-name">Alex &amp; Emma</span>
             </div>
-            <h3 class="card-title">深夜極簡黑白金</h3>
-            <p class="card-en">Editorial Noir</p>
-            <p class="card-desc">沉穩炭黑畫布搭配黃銅金細線與黑白雜誌濾鏡相簿，呈現精品時尚誌夜晚氛圍。</p>
+            <img src="../assets/web/editorial-studio.jpg" alt="畫室白牆新人合影" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">美術館白卡</h3>
+              <p class="card-id">版型代碼：minimal</p>
+              <p class="card-desc">白牆留白、中文直書日期欄與賓客穿搭色票建議，附上純黑白線稿建築平面圖。</p>
+            </div>
+            <a class="preview-link" href="../w/minimal/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/cinematic-demo/?theme=minimal"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="code-badge">nature</span>
-              <span class="swatches"><span class="swatch" style="background:#F4EFE6"></span><span class="swatch" style="background:#7B7D5C"></span><span class="swatch" style="background:#3A3530"></span></span>
+        <article class="look-card">
+          <a class="stage st-nature" href="../w/nature/" aria-label="預覽溫室植物手札">
+            <div class="st-nat-arch"><img src="../assets/web/gallery-2.jpg" alt="花房散步拱窗構圖" loading="lazy" /></div>
+            <div class="st-nat-txt">
+              <p style="font-size:15px;">Alex &amp; Emma</p>
+              <p style="font-size:12px;color:#566850;margin-top:4px;">原棉底色 × 鼠尾草綠</p>
             </div>
-            <h3 class="card-title">燕麥森系橄欖綠</h3>
-            <p class="card-en">Botanical Cream</p>
-            <p class="card-desc">自然亞麻紋理搭配橄欖枝分隔裝飾與襯線字體，最適合戶外莊園與森林系婚禮。</p>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">溫室植物手札</h3>
+              <p class="card-id">版型代碼：nature</p>
+              <p class="card-desc">圓拱溫室花窗主視覺、原棉書信排版、錯落相簿與鼠尾草綠配色宴會廳平面圖。</p>
+            </div>
+            <a class="preview-link" href="../w/nature/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/cinematic-demo/?theme=nature"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="code-badge">romantic</span>
-              <span class="swatches"><span class="swatch" style="background:#F2E8E2"></span><span class="swatch" style="background:#9B6B6B"></span><span class="swatch" style="background:#4A3640"></span></span>
+        <article class="look-card">
+          <a class="stage st-romantic" href="../w/romantic/" aria-label="預覽法式絲緞書簡">
+            <div class="st-rom-oval"><img src="../assets/web/gallery-1.jpg" alt="橢圓框對戒" loading="lazy" /></div>
+            <div class="st-rom-card">Alex &amp; Emma</div>
+            <div class="st-rom-port"><img src="../assets/web/editorial-studio.jpg" alt="新人全身合影" loading="lazy" /></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">法式絲緞書簡</h3>
+              <p class="card-id">版型代碼：romantic</p>
+              <p class="card-desc">柔和裸粉與暗梅紅字色，橢圓飾框搭配雙線信箋卡片與圓角按鈕。</p>
             </div>
-            <h3 class="card-title">香檳玫瑰古典詩意</h3>
-            <p class="card-en">Dusty Rose</p>
-            <p class="card-desc">柔和乾燥玫瑰霧粉色調與花飾徽章，展現法式浪漫與溫柔抒情節奏。</p>
+            <a class="preview-link" href="../w/romantic/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/cinematic-demo/?theme=romantic"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="code-badge">vintage</span>
-              <span class="swatches"><span class="swatch" style="background:#0E1F2C"></span><span class="swatch" style="background:#D4AF37"></span><span class="swatch" style="background:#F0E6D2"></span></span>
+        <article class="look-card">
+          <a class="stage st-vintage" href="../w/vintage/" aria-label="預覽午夜燙金晚宴節目單">
+            <div class="st-vin-box">
+              <div class="st-vin-txt">Alex &amp; Emma<small>2026.12.12</small></div>
+              <div class="st-vin-img"><img src="../assets/web/gallery-4.jpg" alt="燭光婚禮蛋糕與香檳塔" loading="lazy" /></div>
             </div>
-            <h3 class="card-title">午夜藏青金箔爵士</h3>
-            <p class="card-en">Deco Midnight</p>
-            <p class="card-desc">大亨小傳 Art Deco 幾何金線框飾與午夜深藍底色，奢華晚宴婚禮首選。</p>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">午夜燙金節目單</h3>
+              <p class="card-id">版型代碼：vintage</p>
+              <p class="card-desc">午夜海軍藍底色搭配香檳金雙層細線邊框、虛線對齊晚宴菜單，以及金線深藍座位圖。</p>
+            </div>
+            <a class="preview-link" href="../w/vintage/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/cinematic-demo/?theme=vintage"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
 
-    <!-- Collection 3: Bespoke Interactive Card Sites -->
-    <section class="collection" id="col-cards">
-      <div class="col-header">
-        <h2 class="col-title">Collection 3 · 高互動視覺特效喜帖網站</h2>
-        <span class="col-count">15 Interactive Cards</span>
+    <!-- Bespoke Interactive Cards Collection (15 designs) -->
+    <section class="group-block" data-category="cards" id="cards">
+      <div class="group-head">
+        <h2 class="group-title">互動機關喜帖系列（十五款）</h2>
+        <span class="group-note">保留每張實體電子卡片的專屬主視覺機關與動畫，下方統一接入 RSVP、團隊與二十九桌座位圖</span>
       </div>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card06</span><span class="swatches"><span class="swatch" style="background:#FDF9F0"></span><span class="swatch" style="background:#C8852C"></span><span class="swatch" style="background:#3D2A15"></span></span></div>
-            <h3 class="card-title">蜂巢蜜語</h3>
-            <p class="card-en">Bee With Me · Honeycomb</p>
-            <p class="card-desc">蜜蜂跟隨游標 8 字飛行互動、六邊形蜂巢照片群與暖金色調。</p>
+      <div class="lookbook-grid">
+        <article class="look-card">
+          <a class="stage st-card06" href="../w/card06/">
+            <div class="st-title-gold">Bee With Me<span>蜂巢蜜語</span></div>
+            <div class="st-hex-grid">
+              <div class="st-hex"><img src="../assets/web/gallery-2.jpg" alt="" loading="lazy" /></div>
+              <div class="st-hex"><img src="../assets/web/gallery-1.jpg" alt="" loading="lazy" /></div>
+              <div class="st-hex"><img src="../assets/web/gallery-3.jpg" alt="" loading="lazy" /></div>
+              <div class="st-hex"><img src="../assets/web/gallery-4.jpg" alt="" loading="lazy" /></div>
+            </div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">蜂巢蜜語</h3>
+              <p class="card-id">版型代碼：card06</p>
+              <p class="card-desc">蜜蜂跟隨鼠標繞行八字軌跡，搭配六角形蜂蜜相片牆與暖金卡片。</p>
+            </div>
+            <a class="preview-link" href="../w/card06/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card06/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card07a</span><span class="swatches"><span class="swatch" style="background:#F0EEE9"></span><span class="swatch" style="background:#B09068"></span><span class="swatch" style="background:#2B2723"></span></span></div>
-            <h3 class="card-title">白紗漸層 A</h3>
-            <p class="card-en">Silk Gradient Editorial</p>
-            <p class="card-desc">極致白紗柔焦漸層過渡與偏右構圖，乾淨俐落的精品卡片排版。</p>
+        <article class="look-card">
+          <a class="stage st-fade" href="../w/card07a/">
+            <img src="../assets/web/gallery-2.jpg" alt="白紗柔焦背景" loading="lazy" />
+            <div class="st-fade-txt">Alex &amp; Emma</div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">白紗柔焦漸層 A</h3>
+              <p class="card-id">版型代碼：card07a</p>
+              <p class="card-desc">暖灰白漸層過渡到滿版婚紗照，讓名字與日期乾淨落在左側。</p>
+            </div>
+            <a class="preview-link" href="../w/card07a/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card07a/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card07b</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B09068"></span><span class="swatch" style="background:#2B2723"></span></span></div>
-            <h3 class="card-title">雙幕交互對調 B</h3>
-            <p class="card-en">Interactive Split Swap</p>
-            <p class="card-desc">滑鼠移動時文字白底區與滿版照片優雅左右換位，互動驚喜感十足。</p>
+        <article class="look-card">
+          <a class="stage st-split" href="../w/card07b/">
+            <div class="st-split-txt">Alex &amp; Emma</div>
+            <img src="../assets/web/gallery-3.jpg" alt="燭光婚宴桌景" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">雙幕左右換位 B</h3>
+              <p class="card-id">版型代碼：card07b</p>
+              <p class="card-desc">移動游標或滑動手機時，文字區塊與滿版攝影圖會左右交換位置。</p>
+            </div>
+            <a class="preview-link" href="../w/card07b/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card07b/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card09</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#2B2723"></span></span></div>
-            <h3 class="card-title">三聯畫框寫真</h3>
-            <p class="card-en">Triptych Gallery</p>
-            <p class="card-desc">三道修長直幅攝影欄並排律動，可同時展示多組造型與婚紗細節。</p>
+        <article class="look-card">
+          <a class="stage st-trio" href="../w/card09/">
+            <img src="../assets/web/gallery-1.jpg" alt="" loading="lazy" />
+            <img src="../assets/web/gallery-2.jpg" alt="" loading="lazy" />
+            <img src="../assets/web/gallery-4.jpg" alt="" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">三聯畫框寫真</h3>
+              <p class="card-id">版型代碼：card09</p>
+              <p class="card-desc">三道細長直幅畫框並排展開，可同時放置白紗、晚禮服與靜物寫真。</p>
+            </div>
+            <a class="preview-link" href="../w/card09/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card09/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card11a</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#BFA878"></span><span class="swatch" style="background:#2B2723"></span></span></div>
-            <h3 class="card-title">黑膠唱片封面流</h3>
-            <p class="card-en">Vinyl Coverflow</p>
-            <p class="card-desc">3D 立體景深黑膠封套橫向切換動效，像翻閱你們的愛情音樂專輯。</p>
+        <article class="look-card">
+          <a class="stage st-coverflow" href="../w/card11a/">
+            <div class="st-cf-side"><img src="../assets/web/gallery-1.jpg" alt="" loading="lazy" /></div>
+            <div class="st-cf-mid"><img src="../assets/web/gallery-2.jpg" alt="" loading="lazy" /></div>
+            <div class="st-cf-side"><img src="../assets/web/gallery-3.jpg" alt="" loading="lazy" /></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">黑膠封面流</h3>
+              <p class="card-id">版型代碼：card11a</p>
+              <p class="card-desc">立體景深唱片封套橫向滑動切換，適合喜歡黑膠或音樂主題的新人。</p>
+            </div>
+            <a class="preview-link" href="../w/card11a/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card11a/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card11b</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#1D1C1A"></span><span class="swatch" style="background:#BFA878"></span></span></div>
-            <h3 class="card-title">旋轉黑膠轉盤</h3>
-            <p class="card-en">Rotatable Vinyl Side</p>
-            <p class="card-desc">手指／滑鼠可直接撥轉右側半圓黑膠唱片軸心並點擊照片放大賞析。</p>
+        <article class="look-card">
+          <a class="stage st-vinyl-side" href="../w/card11b/">
+            <div class="st-title-gold">Alex &amp; Emma<span>可撥轉黑膠</span></div>
+            <div class="st-disc"><div class="st-disc-lbl"><img src="../assets/web/gallery-1.jpg" alt="" loading="lazy" /></div></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">側邊旋轉黑膠</h3>
+              <p class="card-id">版型代碼：card11b</p>
+              <p class="card-desc">手指拖曳即可轉動右側半圓黑膠軌道上的五張照片，點擊可直接放大。</p>
+            </div>
+            <a class="preview-link" href="../w/card11b/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card11b/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card11c</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#1D1C1A"></span><span class="swatch" style="background:#BFA878"></span></span></div>
-            <h3 class="card-title">穹頂黑膠拱門</h3>
-            <p class="card-en">Vinyl Overhead Dome</p>
-            <p class="card-desc">正上方對稱旋轉唱片穹頂構圖，古典與復古唱片浪漫兼具。</p>
+        <article class="look-card">
+          <a class="stage st-vinyl-dome" href="../w/card11c/">
+            <div class="st-disc-top"><div class="st-disc-lbl"><img src="../assets/web/gallery-2.jpg" alt="" loading="lazy" /></div></div>
+            <div class="st-title-gold">Alex &amp; Emma<span>正上方半圓唱片</span></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">穹頂黑膠拱門</h3>
+              <p class="card-id">版型代碼：card11c</p>
+              <p class="card-desc">將可手轉的黑膠唱片置於卡片正上方形成圓拱，下方對稱排列日期與場地。</p>
+            </div>
+            <a class="preview-link" href="../w/card11c/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card11c/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card11d</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#4A4238"></span></span></div>
-            <h3 class="card-title">穹頂摩天輪相框</h3>
-            <p class="card-en">Ferris Wheel Dome</p>
-            <p class="card-desc">金屬輪框、細鋼索輻條與懸垂婚紗座艙相框，可拖曳旋轉的遊樂園詩篇。</p>
+        <article class="look-card">
+          <a class="stage st-ferris-dome" href="../w/card11d/">
+            <div class="st-wheel-top"><div class="st-cabin"><img src="../assets/web/gallery-3.jpg" alt="" loading="lazy" /></div></div>
+            <div class="st-title-gold">Alex &amp; Emma<span>正上方摩天輪</span></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">穹頂摩天輪</h3>
+              <p class="card-id">版型代碼：card11d</p>
+              <p class="card-desc">金屬輪框與輻條懸掛著垂墜相框，轉動時每個相框仍保持水平。</p>
+            </div>
+            <a class="preview-link" href="../w/card11d/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card11d/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card11e</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#4A4238"></span></span></div>
-            <h3 class="card-title">側弦摩天輪</h3>
-            <p class="card-en">Ferris Wheel Half-Arch</p>
-            <p class="card-desc">右緣露出的金色機械巨輪弧線搭配左側編輯排版，留白比例恰到好處。</p>
+        <article class="look-card">
+          <a class="stage st-ferris-half" href="../w/card11e/">
+            <div class="st-title-gold">Alex &amp; Emma<span>側弦摩天輪</span></div>
+            <div class="st-wheel-right"><div class="st-cabin-side"><img src="../assets/web/gallery-4.jpg" alt="" loading="lazy" /></div></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">側弦摩天輪</h3>
+              <p class="card-id">版型代碼：card11e</p>
+              <p class="card-desc">將金色摩天輪安放在畫面右側邊緣，左側保留清楚的文字閱讀動線。</p>
+            </div>
+            <a class="preview-link" href="../w/card11e/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card11e/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card13</span><span class="swatches"><span class="swatch" style="background:#FFFEFA"></span><span class="swatch" style="background:#C4A87C"></span><span class="swatch" style="background:#2B2723"></span></span></div>
-            <h3 class="card-title">手寫拍立得疊影</h3>
-            <p class="card-en">Handwritten Polaroid Deck</p>
-            <p class="card-desc">帶手寫年份日期的立體拍立得疊卡，可互動翻閱每張回憶快照。</p>
+        <article class="look-card">
+          <a class="stage st-polaroid" href="../w/card13/">
+            <div class="st-pol-card"><img src="../assets/web/hero-family-portrait.jpg" alt="拍立得相片" loading="lazy" /></div>
+            <div class="st-title-gold">Alex &amp; Emma<span>12 · 12 · 2026</span></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">手寫拍立得疊影</h3>
+              <p class="card-id">版型代碼：card13</p>
+              <p class="card-desc">手寫年份標籤與實體拍立得疊卡，可點選或滑動切換每一張婚紗底片。</p>
+            </div>
+            <a class="preview-link" href="../w/card13/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card13/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card14</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8A070"></span><span class="swatch" style="background:#2B2723"></span></span></div>
-            <h3 class="card-title">35mm 復古底片膠卷</h3>
-            <p class="card-en">Lightroom Filmstrip</p>
-            <p class="card-desc">齒孔膠卷軌道隨視覺移動滑動，清爽米白底襯托婚紗紀實影像。</p>
+        <article class="look-card">
+          <a class="stage st-film" href="../w/card14/">
+            <div class="st-film-strip">
+              <img src="../assets/web/gallery-1.jpg" alt="" loading="lazy" />
+              <img src="../assets/web/gallery-2.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="st-title-gold">Alex &amp; Emma<span>35mm 淺色底片</span></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">淺色復古底片</h3>
+              <p class="card-id">版型代碼：card14</p>
+              <p class="card-desc">齒孔膠卷軌道搭配清爽米白畫布，捲動時畫面會帶著底片同步移動。</p>
+            </div>
+            <a class="preview-link" href="../w/card14/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card14/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card14-dark</span><span class="swatches"><span class="swatch" style="background:#0E0E0E"></span><span class="swatch" style="background:#BFA878"></span><span class="swatch" style="background:#F5F2EA"></span></span></div>
-            <h3 class="card-title">暗房銀鹽底片</h3>
-            <p class="card-en">Darkroom Filmstrip</p>
-            <p class="card-desc">深曜石暗房氛圍加上燙金細節，全站座位圖與 RSVP 自動適配深色質感。</p>
+        <article class="look-card">
+          <a class="stage st-film is-dark" href="../w/card14-dark/">
+            <div class="st-film-strip">
+              <img src="../assets/web/gallery-3.jpg" alt="" loading="lazy" />
+              <img src="../assets/web/gallery-4.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="st-title-gold" style="color:#F5F2EA;">Alex &amp; Emma<span style="color:#BFA878;">暗房底片深色版</span></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">暗房銀鹽底片</h3>
+              <p class="card-id">版型代碼：card14-dark</p>
+              <p class="card-desc">深炭黑背景與黃銅金線條，二十九桌平面圖與表單亦自動採用暗色底稿。</p>
+            </div>
+            <a class="preview-link" href="../w/card14-dark/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card14-dark/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card15</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#2B2723"></span></span></div>
-            <h3 class="card-title">金色L角框幻燈片</h3>
-            <p class="card-en">Corner Bracket Carousel</p>
-            <p class="card-desc">精簡俐落的四角金色定位線搭配自動淡入切換的精品寫真畫框。</p>
+        <article class="look-card">
+          <a class="stage st-corner" href="../w/card15/">
+            <div class="st-title-gold">Alex &amp; Emma<span>金色L角框</span></div>
+            <div class="st-corner-box"><img src="../assets/web/editorial-studio.jpg" alt="" loading="lazy" /></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">金色角框幻燈片</h3>
+              <p class="card-id">版型代碼：card15</p>
+              <p class="card-desc">四角金色取景線條包圍畫框，平穩輪播精選婚紗照片。</p>
+            </div>
+            <a class="preview-link" href="../w/card15/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card15/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card16</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#FFFFFF"></span><span class="swatch" style="background:#B8893F"></span></span></div>
-            <h3 class="card-title">雙幕獨立滑動窗</h3>
-            <p class="card-en">Dual Curtain Split</p>
-            <p class="card-desc">左右兩幅照片各自交錯滑動，中央留駐經典垂直喜帖宣言帶。</p>
+        <article class="look-card">
+          <a class="stage st-curtain" href="../w/card16/">
+            <img src="../assets/web/gallery-1.jpg" alt="" loading="lazy" />
+            <div class="st-curtain-mid">Alex<br>&amp;<br>Emma</div>
+            <img src="../assets/web/gallery-2.jpg" alt="" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">雙幕獨立滑動窗</h3>
+              <p class="card-id">版型代碼：card16</p>
+              <p class="card-desc">左右兩道照片各自交錯滑動，中央留下一條垂直白色喜帖標題帶。</p>
+            </div>
+            <a class="preview-link" href="../w/card16/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card16/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="code-badge">card17</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#2B2723"></span></span></div>
-            <h3 class="card-title">對角幾何斜切交換</h3>
-            <p class="card-en">Diagonal Plane Swap</p>
-            <p class="card-desc">極具現代建築線條感的對角分割構圖，滑過時畫面與文案靈動切換。</p>
+        <article class="look-card">
+          <a class="stage st-diag" href="../w/card17/">
+            <div class="st-diag-img"><img src="../assets/web/gallery-3.jpg" alt="" loading="lazy" /></div>
+            <div class="st-diag-txt">Alex &amp; Emma</div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">對角幾何斜切</h3>
+              <p class="card-id">版型代碼：card17</p>
+              <p class="card-desc">右上左下斜角切面搭配游標互動對調，呈現俐落的現代線條感。</p>
+            </div>
+            <a class="preview-link" href="../w/card17/">開啟實機預覽</a>
           </div>
-          <a class="preview-btn" href="../w/card17/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Scrapbook Collection (1 template) -->
+    <section class="group-block" data-category="scrapbook" id="scrapbook">
+      <div class="group-head">
+        <h2 class="group-title">手作拼貼系列（一款）</h2>
+        <span class="group-note">酒紅手工紙與羊皮紙雙紋理、貼紙拍立得與完整交通亮點專區</span>
+      </div>
+      <div class="lookbook-grid">
+        <article class="look-card">
+          <a class="stage st-scrapbook" href="../w/josh-mina/" aria-label="預覽勃艮第手工紙拼貼">
+            <div class="st-scrap-card"><span>台北萬豪酒店<br>2026.12.12</span></div>
+            <div class="st-scrap-pol"><img src="../assets/web/hero-family-portrait.jpg" alt="家庭拍立得合影" loading="lazy" /></div>
+          </a>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">勃艮第手工紙與羊皮紙拼貼</h3>
+              <p class="card-id">版型代碼：scrapbook</p>
+              <p class="card-desc">結合實體信封、押花郵票與手寫字體，內含婚宴亮點、二十九桌平面圖與捷運停車指南。</p>
+            </div>
+            <a class="preview-link" href="../w/josh-mina/">開啟實機預覽</a>
+          </div>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="catalog-footer">
-    JM Wedding Studio · Unified 6-Tab Google Sheet CMS · 21 Commercial Wedding Templates
+  <section class="workflow-section">
+    <div class="wrap">
+      <h2 class="group-title">實際交付與管理方式</h2>
+      <div class="workflow-grid">
+        <div class="step-box">
+          <div class="step-num">01</div>
+          <h3>挑選版型代碼</h3>
+          <p>客戶從二十一款中挑定風格（如 minimal、nature、card11b 或 scrapbook）。</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">02</div>
+          <h3>填寫同一份試算表</h3>
+          <p>複製 Google 試算表範本，填入新人名字、婚紗照連結、流程時間與賓客桌次名單。</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">03</div>
+          <h3>產生專屬網址與縮圖</h3>
+          <p>執行建站腳本產出獨立路由與 LINE 預覽縮圖，賓客點開即可看喜帖與查座位。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="studio-footer">
+    JM Wedding Studio · 全系列共用六分頁 Google 試算表後台
   </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-filter]');
+      const blocks = document.querySelectorAll('[data-category]');
+
+      function applyFilter(cat, updateUrl) {
+        const valid = (cat === 'editorial' || cat === 'cards' || cat === 'scrapbook') ? cat : 'all';
+        buttons.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-filter') === valid));
+        blocks.forEach(sec => {
+          const match = valid === 'all' || sec.getAttribute('data-category') === valid;
+          sec.classList.toggle('is-hidden', !match);
+        });
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          if (valid === 'all') url.searchParams.delete('cat');
+          else url.searchParams.set('cat', valid);
+          window.history.replaceState(null, '', url.toString());
+        }
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-filter'), true));
+      });
+
+      const initial = new URLSearchParams(window.location.search).get('cat') || 'all';
+      applyFilter(initial, false);
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#F3EFE6" />
+  <title>林承翰 ＆ 陳語晴婚禮邀請｜Alex &amp; Emma</title>
+  <meta name="description" content="2026 年 12 月 12 日 · 台北萬豪酒店五樓萬豪一廳" />
+  <meta property="og:title" content="林承翰 ＆ 陳語晴婚禮邀請｜Alex &amp; Emma" />
+  <meta property="og:description" content="2026 年 12 月 12 日 · 台北萬豪酒店五樓萬豪一廳" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/gallery-2.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <style>
+    :root {
+      --bg: #F3EFE6;
+      --sand: #E8E1D3;
+      --sage: #566850;
+      --moss: #263024;
+      --bark: #5E564B;
+      --border: rgba(38, 48, 36, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--moss);
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      line-height: 1.75;
+      overflow-x: clip;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    .lang-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 900;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(243, 239, 230, 0.92);
+      border: 1px solid var(--border);
+      color: var(--moss);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .lang-btn:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 44px);
+    }
+
+    /* Orangery Arch Hero */
+    .orangery-hero {
+      padding: 76px 0 clamp(44px, 6vw, 72px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-spread {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .arch-window {
+      max-width: 440px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--sage);
+      border-radius: 240px 240px 6px 6px;
+      background: #FAF7F0;
+    }
+
+    .arch-window img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 230px 230px 4px 4px;
+    }
+
+    .hero-note {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .olive-svg {
+      width: 108px;
+      height: 28px;
+      color: var(--sage);
+    }
+
+    .hero-couple {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: clamp(2.5rem, 6.5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--moss);
+    }
+
+    .hero-couple-zh {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.25rem;
+      color: var(--bark);
+    }
+
+    .hero-venue-text {
+      font-size: 15px;
+      color: var(--bark);
+      margin-top: 6px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 12px;
+      padding: 14px 22px;
+      background: var(--sand);
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit b {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--moss);
+      margin-right: 3px;
+    }
+
+    .cd-unit small {
+      font-size: 12.5px;
+      color: var(--bark);
+    }
+
+    @media (min-width: 860px) {
+      .hero-spread {
+        grid-template-columns: 5fr 6fr;
+        gap: 56px;
+      }
+
+      .hero-note {
+        text-align: left;
+        align-items: flex-start;
+      }
+
+      .countdown {
+        justify-content: flex-start;
+      }
+    }
+
+    /* Sections */
+    .garden-sec {
+      padding: clamp(44px, 6vw, 72px) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 600;
+      margin-bottom: 22px;
+      color: var(--moss);
+      text-wrap: balance;
+    }
+
+    .letter-card {
+      background: #FAF7F0;
+      border: 1px solid var(--border);
+      padding: clamp(24px, 4vw, 40px);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 16px;
+      line-height: 2;
+      max-width: 68ch;
+      text-indent: 2em;
+    }
+
+    .sched-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 700px) {
+      .sched-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .sched-card {
+      background: #FAF7F0;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sage);
+      padding: 20px;
+    }
+
+    .sched-time {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--sage);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .sched-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .sched-sub {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.98rem;
+      font-style: italic;
+      color: var(--bark);
+    }
+
+    .venue-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      background: var(--sand);
+      padding: 24px;
+      border-radius: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .venue-strip {
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
+      }
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sage-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border: 1px solid var(--sage);
+      background: var(--sage);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sage-btn.is-ghost {
+      background: transparent;
+      color: var(--moss);
+      border-color: var(--moss);
+    }
+
+    .sage-btn:hover { opacity: 0.9; }
+    .sage-btn:focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+
+    /* Staggered Botanical Gallery */
+    .botanical-album {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .botanical-album {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: start;
+      }
+
+      .botanical-album figure:nth-child(even) {
+        margin-top: 24px;
+      }
+    }
+
+    .botanical-album img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* Highlights */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .highlights-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .highlight-card {
+      background: #FAF7F0;
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .highlight-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .highlight-desc { font-size: 14.5px; color: var(--bark); }
+
+    .highlight-btn {
+      align-self: flex-start;
+      padding: 8px 14px;
+      min-height: 40px;
+      border: 1px solid var(--sage);
+      background: transparent;
+      color: var(--sage);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .highlight-btn:hover { background: var(--sage); color: #FFFFFF; }
+    .highlight-btn:focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+
+    /* Sage & Cotton Floorplan */
+    body[data-theme="nature"] .ecms-seating-shell {
+      --ecms-surface: #FAF7F0;
+      --ecms-border: rgba(38, 48, 36, 0.2);
+      --ecms-ink: #263024;
+      --ecms-muted: #5E564B;
+      --ecms-accent: #566850;
+      --ecms-accent-contrast: #FFFFFF;
+      --ecms-radius: 4px;
+      --fp-canvas: #FAF7F0;
+      --fp-foyer: #ECE6D8;
+      --fp-stroke: #42523E;
+      --fp-stage: #3A4737;
+      --fp-stage-text: #F7F4EC;
+      --fp-aisle: #566850;
+      --fp-aisle-text: #FAF7F0;
+      --fp-table: #EAE3D3;
+      --fp-table-stroke: #6F7A68;
+      --fp-table-text: #263024;
+      --fp-main: #B8A474;
+      --fp-main-stroke: #42523E;
+      --fp-active: #566850;
+      --fp-active-ring: #263024;
+      --fp-active-text: #FFFFFF;
+      --fp-fac-bg: #E2DAC8;
+      --fp-fac-stroke: #697461;
+      --fp-fac-text: #263024;
+      --fp-exit-bg: #DDE3DC;
+      --fp-exit-stroke: #566850;
+      --fp-exit-text: #263024;
+    }
+
+    /* Sand RSVP Box */
+    .rsvp-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #FAF7F0;
+      border: 1px solid var(--border);
+      padding: clamp(24px, 4vw, 38px);
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13.5px;
+      color: var(--bark);
+      margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--moss);
+      font-family: inherit;
+      font-size: 16px;
+      border-radius: 3px;
+    }
+
+    .form-field input:focus-visible,
+    .form-field select:focus-visible,
+    .form-field textarea:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 1px;
+    }
+
+    .rsvp-submit {
+      min-height: 46px;
+      padding: 12px 24px;
+      border: none;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 15px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .site-footer {
+      padding: 36px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--bark);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body data-theme="nature">
+  <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+
+  <div class="wrap">
+    <header class="orangery-hero" id="hero">
+      <div class="hero-spread">
+        <div class="arch-window">
+          <img data-photo-slot="3" src="../../assets/web/gallery-2.jpg" width="900" height="1200" alt="陽光花房中手牽手散步的兩人" fetchpriority="high" />
+        </div>
+        <div class="hero-note">
+          <svg class="olive-svg" viewBox="0 0 120 30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M8 15 L112 15" />
+            <path d="M36 15 Q40 7 49 8" /><path d="M52 15 Q56 7 65 8" /><path d="M68 15 Q72 7 81 8" />
+            <path d="M36 15 Q40 23 49 22" /><path d="M52 15 Q56 23 65 22" /><path d="M68 15 Q72 23 81 22" />
+          </svg>
+          <h1 class="hero-couple" data-bind="couple">Alex &amp; Emma</h1>
+          <p class="hero-couple-zh" data-bind="coupleZh">林承翰 ＆ 陳語晴</p>
+          <p class="hero-venue-text">
+            <span data-bind="dateDisplay">2026 年 12 月 12 日（六）</span> · <span data-bind="venueFull">台北萬豪酒店 五樓 萬豪一廳</span>
+          </p>
+          <div class="countdown" id="countdown" aria-live="polite"></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="garden-sec" id="story">
+        <h2 class="sec-title">邀請小語</h2>
+        <div class="letter-card">
+          <p data-bind="story"></p>
+        </div>
+      </section>
+
+      <section class="garden-sec" id="details">
+        <h2 class="sec-title">當日安排與交通</h2>
+        <div class="sched-cards" data-bind="schedule" data-schedule-mode="cards"></div>
+        <div class="venue-strip">
+          <div>
+            <p style="font-weight:600;font-size:1.1rem;" data-bind="venueFull">台北萬豪酒店 · 五樓 萬豪一廳</p>
+            <p style="font-size:15px;color:var(--bark);margin:4px 0 8px;" data-bind="venueAddress"></p>
+            <p style="font-size:14.5px;color:var(--bark);" data-bind="venueTransport"></p>
+            <p style="font-size:14.5px;color:var(--bark);margin-top:6px;">服裝參考：<span data-bind="dressCode"></span></p>
+          </div>
+          <div class="action-row">
+            <a class="sage-btn" id="openMaps" target="_blank" rel="noopener noreferrer" data-i18n="openMaps">Google 地圖路線</a>
+            <button class="sage-btn is-ghost" id="addToCalendar" type="button" data-i18n="addToCalendar">加入行事曆</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="garden-sec" id="gallery">
+        <h2 class="sec-title">婚紗與生活底片</h2>
+        <div class="botanical-album">
+          <figure><img data-photo-slot="2" data-lightbox src="../../assets/web/gallery-1.jpg" width="900" height="1200" alt="絲帶與對戒" loading="lazy" /></figure>
+          <figure><img data-photo-slot="4" data-lightbox src="../../assets/web/gallery-3.jpg" width="900" height="1200" alt="長桌花藝與燭光" loading="lazy" /></figure>
+          <figure><img data-photo-slot="5" data-lightbox src="../../assets/web/gallery-4.jpg" width="900" height="1200" alt="婚禮蛋糕與香檳塔" loading="lazy" /></figure>
+          <figure><img data-photo-slot="1" data-lightbox src="../../assets/web/editorial-studio.jpg" width="900" height="1200" alt="陽光窗景下的兩人" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="garden-sec" id="highlights">
+        <h2 class="sec-title">會場互動區域</h2>
+        <div class="highlights-grid" data-bind="highlights"></div>
+      </section>
+
+      <section class="garden-sec" id="seating">
+        <h2 class="sec-title">座位查詢與平面圖</h2>
+        <div data-editorial-seating></div>
+      </section>
+
+      <section class="garden-sec" id="rsvp" style="border-bottom:none;">
+        <h2 class="sec-title" style="text-align:center;">出席人數回覆</h2>
+        <form class="rsvp-card" id="rsvpForm" novalidate>
+          <div class="form-field">
+            <label for="rsvp-name" data-i18n="nameLabel">姓名</label>
+            <input id="rsvp-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="form-field">
+            <label for="guestsSelect" data-i18n="guestsLabel">出席人數</label>
+            <select id="guestsSelect" name="guests"></select>
+          </div>
+          <div class="form-field">
+            <label for="rsvp-note" data-i18n="noteLabel">備註或飲食需求</label>
+            <textarea id="rsvp-note" name="note" rows="3" placeholder="如：全素、不吃牛或需要兒童座椅…"></textarea>
+          </div>
+          <button type="submit" class="rsvp-submit" data-i18n="sendBtn">送出回覆</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span data-bind="footer"></span>
+  </footer>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-cms.js"></script>
+</body>
+</html>
