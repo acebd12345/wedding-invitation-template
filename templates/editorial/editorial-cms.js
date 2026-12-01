@@ -7,11 +7,11 @@
   'use strict';
 
   const EDITORIAL_THEMES = [
-    { slug: 'cinematic', label: '寬銀幕劇照誌' },
-    { slug: 'minimal', label: '美術館白卡' },
-    { slug: 'nature', label: '溫室植物手札' },
-    { slug: 'romantic', label: '法式絲緞書簡' },
-    { slug: 'vintage', label: '午夜燙金節目單' }
+    { slug: 'cinematic', label: '夜幕分鏡' },
+    { slug: 'minimal', label: '極簡相框' },
+    { slug: 'nature', label: '霧面花園' },
+    { slug: 'romantic', label: '柔焦絲緞' },
+    { slug: 'vintage', label: '午夜絲絨' }
   ];
   const VALID_SET = new Set(EDITORIAL_THEMES.map(x => x.slug));
 
@@ -210,7 +210,11 @@
     guests: DEFAULT_GUESTS.slice(),
     selectedTableId: null,
     searchQuery: '',
-    countdownTimer: null
+    countdownTimer: null,
+    mapExpanded: false,
+    slideTimer: null,
+    rsvpAttending: true,
+    rsvpGuests: 1
   };
 
   function escapeHtml(str) {
@@ -414,12 +418,18 @@
       }).join('');
       hlEl.querySelectorAll('[data-jump-fac]').forEach(btn => {
         btn.addEventListener('click', () => {
+          setMapExpanded(true);
           const seatingSec = document.getElementById('seating');
           if (seatingSec) seatingSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
           selectFacility(btn.getAttribute('data-jump-fac'));
         });
       });
     });
+
+    // Render calendar, mobile gallery, seating visibility & tap RSVP
+    renderWeddingCalendar();
+    initMobileGallery();
+    syncMobileRsvpMax();
 
     // i18n labels
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -458,11 +468,19 @@
     if (seatSec) seatSec.classList.toggle('ecms-hidden', !parseBool(s.show_seating_section, true));
     const rsvpSec = document.getElementById('rsvp');
     if (rsvpSec) rsvpSec.classList.toggle('ecms-hidden', !parseBool(s.show_rsvp_section, true));
+    const toggleRow = document.getElementById('editorial-map-toggle-row');
+    const toggleBtn = document.getElementById('editorial-toggle-map');
     const mapBox = document.getElementById('map-scroll-box');
     const footBar = document.getElementById('seating-footer-bar');
     const showMap = parseBool(s.show_floorplan_map, true);
-    if (mapBox) mapBox.classList.toggle('ecms-hidden', !showMap);
-    if (footBar) footBar.classList.toggle('ecms-hidden', !showMap);
+    const mapVisible = showMap && state.mapExpanded;
+    if (toggleRow) toggleRow.classList.toggle('ecms-hidden', !showMap);
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', mapVisible ? 'true' : 'false');
+      toggleBtn.textContent = mapVisible ? '收起 29 桌平面圖' : '展開 29 桌平面圖';
+    }
+    if (mapBox) mapBox.classList.toggle('ecms-hidden', !mapVisible);
+    if (footBar) footBar.classList.toggle('ecms-hidden', !mapVisible);
 
     const svgTitle = document.getElementById('svg-map-title');
     if (svgTitle && s.seating_map_title) svgTitle.textContent = s.seating_map_title;
@@ -505,7 +523,103 @@
     state.countdownTimer = setInterval(tick, 1000);
   }
 
-  // ==================== THEME-ADAPTIVE 29-TABLE SEATING ====================
+  function initHeroSlideshow() {
+    if (state.slideTimer) clearInterval(state.slideTimer);
+    const wraps = document.querySelectorAll('[data-hero-slideshow]');
+    if (!wraps.length) return;
+    const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wraps.forEach(wrap => {
+      const slides = Array.from(wrap.querySelectorAll('.slide'));
+      if (slides.length <= 1) return;
+      let idx = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      if (reduceMotion) return;
+      state.slideTimer = setInterval(() => {
+        slides[idx].classList.remove('is-active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('is-active');
+      }, 4800);
+    });
+  }
+
+  function renderWeddingCalendar() {
+    const hosts = document.querySelectorAll('[data-wedding-calendar]');
+    if (!hosts.length) return;
+    const dt = new Date(state.settings.wedding_datetime || '2026-12-12T17:30:00+08:00');
+    const year = Number.isNaN(dt.getTime()) ? 2026 : dt.getFullYear();
+    const monthIdx = Number.isNaN(dt.getTime()) ? 11 : dt.getMonth();
+    const targetDay = Number.isNaN(dt.getTime()) ? 12 : dt.getDate();
+    const firstDow = new Date(year, monthIdx, 1).getDay();
+    const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+    const monthStr = String(monthIdx + 1).padStart(2, '0');
+    const dows = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    let cells = dows.map(d => '<span class="ecms-cal-dow">' + d + '</span>').join('');
+    for (let i = 0; i < firstDow; i++) {
+      cells += '<span class="ecms-cal-day is-empty" aria-hidden="true"></span>';
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cls = d === targetDay ? 'ecms-cal-day is-wedding' : 'ecms-cal-day';
+      const aria = d === targetDay ? ' aria-current="date"' : '';
+      cells += '<span class="' + cls + '"' + aria + '>' + d + '</span>';
+    }
+    const label = state.lang === 'zh' ? '晚宴日 · 17:30 入席' : 'Wedding Day · 17:30';
+    hosts.forEach(host => {
+      host.innerHTML =
+        '<div class="ecms-cal-card">' +
+          '<div class="ecms-cal-top">' +
+            '<span class="ecms-cal-ym">' + year + ' · ' + monthStr + '</span>' +
+            '<span class="ecms-cal-badge">' + label + '</span>' +
+          '</div>' +
+          '<div class="ecms-cal-grid">' + cells + '</div>' +
+          '<div id="countdown" class="ecms-countdown-row"></div>' +
+        '</div>';
+    });
+  }
+
+  function initMobileGallery() {
+    document.querySelectorAll('[data-mobile-gallery]').forEach(gallery => {
+      const track = gallery.querySelector('.ecms-carousel-track');
+      const counter = gallery.querySelector('[data-gallery-counter]');
+      const slides = track ? Array.from(track.querySelectorAll('.ecms-carousel-slide')) : [];
+      if (!track || !counter || !slides.length) return;
+      const updateCounter = () => {
+        const w = slides[0].offsetWidth + 12;
+        const idx = w > 0 ? Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / w))) : 0;
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+      };
+      updateCounter();
+      if (!track.dataset.boundCounter) {
+        track.dataset.boundCounter = '1';
+        track.addEventListener('scroll', updateCounter, { passive: true });
+      }
+    });
+  }
+
+  function syncMobileRsvpMax() {
+    const stepVal = document.getElementById('rsvpGuestCountDisplay');
+    const stepInput = document.getElementById('rsvpGuestInput');
+    const maxG = Math.max(1, Math.min(10, Number(state.settings.rsvp_max_guests) || 4));
+    if (state.rsvpGuests > maxG) state.rsvpGuests = maxG;
+    if (stepVal) stepVal.textContent = state.rsvpGuests === maxG ? (state.rsvpGuests + ' 位以上') : (state.rsvpGuests + ' 位');
+    if (stepInput) stepInput.value = state.rsvpAttending ? String(state.rsvpGuests) : '0';
+  }
+
+  function setMapExpanded(expanded) {
+    state.mapExpanded = Boolean(expanded);
+    const s = state.settings;
+    const toggleBtn = document.getElementById('editorial-toggle-map');
+    const mapBox = document.getElementById('map-scroll-box');
+    const footBar = document.getElementById('seating-footer-bar');
+    const showMap = parseBool(s.show_floorplan_map, true);
+    const mapVisible = showMap && state.mapExpanded;
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', mapVisible ? 'true' : 'false');
+      toggleBtn.textContent = mapVisible ? '收起 29 桌平面圖' : '展開 29 桌平面圖';
+    }
+    if (mapBox) mapBox.classList.toggle('ecms-hidden', !mapVisible);
+    if (footBar) footBar.classList.toggle('ecms-hidden', !mapVisible);
+  }
+
   function mountSeatingWidget() {
     const host = document.querySelector('[data-editorial-seating]');
     if (!host || host.querySelector('.ecms-seating-shell')) return;
@@ -526,7 +640,10 @@
           '</div>' +
           '<button type="button" id="fac-close-btn" class="ecms-close-btn">關閉</button>' +
         '</div>' +
-        '<div id="map-scroll-box" class="ecms-map-wrap">' +
+        '<div id="editorial-map-toggle-row" class="ecms-map-toggle-row">' +
+          '<button type="button" id="editorial-toggle-map" class="ecms-toggle-map-btn" aria-expanded="false">展開 29 桌平面圖</button>' +
+        '</div>' +
+        '<div id="map-scroll-box" class="ecms-map-wrap ecms-hidden">' +
           '<div class="ecms-map-inner">' +
             '<svg id="floorplan-svg" viewBox="0 0 600 660" role="img" aria-label="宴會廳 29 桌直線紅毯互動平面圖">' +
               '<text id="svg-map-title" x="300" y="15" text-anchor="middle" fill="var(--fp-stroke)" font-size="11" font-weight="600" letter-spacing="1">' +
@@ -584,7 +701,7 @@
             '</svg>' +
           '</div>' +
         '</div>' +
-        '<div id="seating-footer-bar" class="ecms-seating-footer">' +
+        '<div id="seating-footer-bar" class="ecms-seating-footer ecms-hidden">' +
           '<span id="txt-seating-footer-hint">' + escapeHtml(state.settings.seating_footer_hint) + '</span>' +
           '<span id="txt-seating-footer-summary">' + escapeHtml(state.settings.seating_footer_summary) + '</span>' +
         '</div>' +
@@ -593,6 +710,10 @@
     const input = document.getElementById('seat-search-input');
     const searchBtn = document.getElementById('seat-search-btn');
     const clearBtn = document.getElementById('seat-clear-btn');
+    const toggleMapBtn = document.getElementById('editorial-toggle-map');
+    if (toggleMapBtn) {
+      toggleMapBtn.addEventListener('click', () => setMapExpanded(!state.mapExpanded));
+    }
     const runSearch = () => {
       state.searchQuery = input ? input.value : '';
       if (clearBtn) clearBtn.classList.toggle('ecms-hidden', !state.searchQuery.trim());
@@ -715,6 +836,7 @@
 
       const primary = matches[0];
       state.selectedTableId = String(primary.table);
+      setMapExpanded(true);
       renderFloorPlanTables();
       const mates = state.guests.filter(g => String(g.table) === String(primary.table));
       const label = primary.table === '主桌' ? '主桌' : '第 ' + escapeHtml(primary.table) + ' 桌';
@@ -898,6 +1020,89 @@
       });
     });
 
+    // Mobile 1-Thumb Tap RSVP mounting
+    const rsvpHost = document.querySelector('[data-mobile-rsvp]');
+    if (rsvpHost && !rsvpHost.querySelector('#rsvpForm')) {
+      rsvpHost.innerHTML =
+        '<div class="ecms-rsvp-card">' +
+          '<form id="rsvpForm" class="ecms-rsvp-form">' +
+            '<div class="ecms-seg-row" role="group" aria-label="出席意願">' +
+              '<button type="button" class="ecms-seg-btn is-active" data-attend="yes">準時出席</button>' +
+              '<button type="button" class="ecms-seg-btn" data-attend="no">禮到人不到</button>' +
+            '</div>' +
+            '<input type="hidden" id="rsvpAttendInput" name="attendance" value="準時出席" />' +
+            '<input type="hidden" id="rsvpGuestInput" name="guests" value="1" />' +
+            '<div class="ecms-field">' +
+              '<label for="rsvpNameInput">您的姓名</label>' +
+              '<input id="rsvpNameInput" name="name" type="text" required placeholder="請輸入賓客姓名" autocomplete="name" />' +
+            '</div>' +
+            '<div class="ecms-field" id="rsvpStepperWrap">' +
+              '<label>同行人數（含本人）</label>' +
+              '<div class="ecms-stepper">' +
+                '<button type="button" class="ecms-step-btn" id="rsvpStepMinus" aria-label="減少人數">−</button>' +
+                '<span class="ecms-step-val" id="rsvpGuestCountDisplay">1 位</span>' +
+                '<button type="button" class="ecms-step-btn" id="rsvpStepPlus" aria-label="增加人數">＋</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ecms-field" id="rsvpDietWrap">' +
+              '<label>飲食備註（可點選或輸入）</label>' +
+              '<div class="ecms-diet-chips" style="margin-bottom:8px;">' +
+                '<button type="button" class="ecms-diet-chip" data-diet="全素">全素</button>' +
+                '<button type="button" class="ecms-diet-chip" data-diet="蛋奶素">蛋奶素</button>' +
+                '<button type="button" class="ecms-diet-chip" data-diet="兒童餐">兒童餐</button>' +
+                '<button type="button" class="ecms-diet-chip" data-diet="不吃牛">不吃牛</button>' +
+              '</div>' +
+              '<input id="rsvpNotesInput" name="notes" type="text" placeholder="過敏食材或兒童座椅需求" />' +
+            '</div>' +
+            '<button type="submit" class="ecms-rsvp-submit" data-i18n="sendBtn">送出回覆</button>' +
+          '</form>' +
+        '</div>';
+
+      const attendInput = document.getElementById('rsvpAttendInput');
+      const stepperWrap = document.getElementById('rsvpStepperWrap');
+      const dietWrap = document.getElementById('rsvpDietWrap');
+      rsvpHost.querySelectorAll('[data-attend]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isYes = btn.getAttribute('data-attend') === 'yes';
+          state.rsvpAttending = isYes;
+          rsvpHost.querySelectorAll('[data-attend]').forEach(b => b.classList.toggle('is-active', b === btn));
+          if (attendInput) attendInput.value = isYes ? '準時出席' : '禮到人不到';
+          if (stepperWrap) stepperWrap.classList.toggle('ecms-hidden', !isYes);
+          if (dietWrap) dietWrap.classList.toggle('ecms-hidden', !isYes);
+          syncMobileRsvpMax();
+        });
+      });
+
+      const minusBtn = document.getElementById('rsvpStepMinus');
+      const plusBtn = document.getElementById('rsvpStepPlus');
+      if (minusBtn) minusBtn.addEventListener('click', () => {
+        if (state.rsvpGuests > 1) state.rsvpGuests -= 1;
+        syncMobileRsvpMax();
+      });
+      if (plusBtn) plusBtn.addEventListener('click', () => {
+        const maxG = Math.max(1, Math.min(10, Number(state.settings.rsvp_max_guests) || 4));
+        if (state.rsvpGuests < maxG) state.rsvpGuests += 1;
+        syncMobileRsvpMax();
+      });
+
+      const notesInput = document.getElementById('rsvpNotesInput');
+      rsvpHost.querySelectorAll('[data-diet]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const isActive = chip.classList.toggle('is-active');
+          const picked = Array.from(rsvpHost.querySelectorAll('[data-diet].is-active')).map(c => c.getAttribute('data-diet'));
+          if (notesInput) {
+            notesInput.value = picked.join('、');
+          } else if (isActive) {
+            chip.classList.add('is-active');
+          }
+        });
+      });
+      syncMobileRsvpMax();
+    }
+
+    // Hero slideshow start
+    initHeroSlideshow();
+
     // RSVP form
     const rsvpForm = document.getElementById('rsvpForm');
     if (rsvpForm) {
@@ -923,24 +1128,34 @@
       });
     }
 
-    // Demo-only switcher bar (strictly hidden unless SHOW_DEMO_SWITCHER === true)
-    if (CFG.SHOW_DEMO_SWITCHER === true && !document.getElementById('ecms-demo-bar')) {
+    // Bottom Scroll-Activated Action Bar (strictly hidden on Hero screen!)
+    if (!document.getElementById('ecms-bottom-bar')) {
       const curTheme = String(CFG.THEME || document.body.getAttribute('data-theme') || '').trim();
+      const showDemo = CFG.SHOW_DEMO_SWITCHER === true;
       const bar = document.createElement('nav');
-      bar.id = 'ecms-demo-bar';
-      bar.className = 'ecms-demo-bar';
-      bar.setAttribute('aria-label', '展示版型切換');
+      bar.id = 'ecms-bottom-bar';
+      bar.className = 'ecms-bottom-bar';
+      bar.setAttribute('aria-label', '快捷導覽');
       bar.innerHTML =
-        '<button type="button" class="ecms-demo-toggle" id="ecms-demo-toggle" aria-expanded="false">版型預覽切換</button>' +
-        '<div class="ecms-demo-menu">' +
-          '<a class="ecms-demo-pill" href="../../catalog/">全部 21 款</a>' +
-          EDITORIAL_THEMES.map(item =>
-            '<a class="ecms-demo-pill' + (item.slug === curTheme ? ' is-active' : '') + '" href="../' + item.slug + '/">' +
-              escapeHtml(item.label) +
-            '</a>'
-          ).join('') +
+        (showDemo
+          ? '<div class="ecms-demo-drawer">' +
+              '<a class="ecms-demo-pill" href="../../catalog/">全部 21 款</a>' +
+              EDITORIAL_THEMES.map(item =>
+                '<a class="ecms-demo-pill' + (item.slug === curTheme ? ' is-active' : '') + '" href="../' + item.slug + '/">' +
+                  escapeHtml(item.label) +
+                '</a>'
+              ).join('') +
+            '</div>'
+          : '') +
+        '<div class="ecms-bottom-pill">' +
+          '<a class="ecms-bot-link" href="#seating">查座位</a>' +
+          '<a class="ecms-bot-link is-primary" href="#rsvp">出席回覆</a>' +
+          (showDemo
+            ? '<button type="button" class="ecms-demo-toggle" id="ecms-demo-toggle" aria-expanded="false">換版型</button>'
+            : '') +
         '</div>';
       document.body.appendChild(bar);
+
       const toggle = document.getElementById('ecms-demo-toggle');
       if (toggle) {
         toggle.addEventListener('click', () => {
@@ -948,6 +1163,14 @@
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
       }
+
+      const heroEl = document.querySelector('.m-hero');
+      const syncBottomBar = () => {
+        const threshold = heroEl ? Math.max(240, heroEl.offsetHeight * 0.55) : 320;
+        bar.classList.toggle('is-visible', window.scrollY > threshold);
+      };
+      syncBottomBar();
+      window.addEventListener('scroll', syncBottomBar, { passive: true });
     }
   }
 

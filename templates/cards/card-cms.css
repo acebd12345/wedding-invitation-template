@@ -6,31 +6,32 @@
 /* Showcase Demo Bar (shown ONLY when SHOW_DEMO_SWITCHER === true) */
 .ccms-demo-bar {
   position: fixed;
-  top: 16px;
-  left: 16px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: 14px;
   z-index: 950;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
+  gap: 4px;
+  padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(18, 17, 15, 0.72);
+  background: rgba(18, 17, 15, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #f8f5ef;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   line-height: 1.2;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
-  max-width: calc(100vw - 32px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+  max-width: calc(100vw - 28px);
 }
 
 .ccms-demo-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px 10px;
+  min-height: 30px;
+  padding: 4px 9px;
   border-radius: 999px;
   color: #f8f5ef;
   text-decoration: none;
@@ -49,13 +50,29 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 170px;
+  max-width: 140px;
 }
 
 .ccms-demo-sep {
   width: 1px;
   height: 14px;
   background: rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 520px) {
+  .ccms-demo-bar {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: 12px;
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+  .ccms-demo-label {
+    max-width: 90px;
+    padding: 0 4px;
+  }
+  .ccms-demo-link {
+    padding: 4px 7px;
+  }
 }
 
 /* Theme-Adaptive Interactive 29-Table Seating Section */
@@ -124,8 +141,37 @@ body[data-card-dark="true"] .ccms-seating-sec {
 }
 
 .ccms-seating-inner {
-  max-width: 780px;
+  max-width: 520px;
   margin: 0 auto;
+}
+
+.ccms-map-toggle-row {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: center;
+  background: var(--ccms-surface);
+  border-bottom: 1px solid var(--ccms-border);
+}
+
+.ccms-toggle-map-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--ccms-border);
+  background: transparent;
+  color: var(--ccms-ink);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ccms-toggle-map-btn:hover,
+.ccms-toggle-map-btn:focus-visible {
+  outline: none;
+  border-color: var(--ccms-accent);
+  color: var(--ccms-accent);
 }
 
 .ccms-seating-sheet {

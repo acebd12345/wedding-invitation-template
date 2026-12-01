@@ -99,7 +99,8 @@
     tables: TABLE_COORDS.map(t => Object.assign({}, t)),
     guests: DEFAULT_GUESTS.slice(),
     selectedTableId: null,
-    searchQuery: ''
+    searchQuery: '',
+    mapExpanded: false
   };
 
   function escapeHtml(str) {
@@ -352,7 +353,10 @@
               '<button type="button" id="ccms-fac-close" class="ccms-close-btn">關閉</button>' +
             '</div>' +
           '</div>' +
-          '<div id="ccms-map-wrap" class="ccms-map-wrap">' +
+          '<div class="ccms-map-toggle-row" id="ccms-map-toggle-row">' +
+            '<button type="button" id="ccms-toggle-map" class="ccms-toggle-map-btn" aria-expanded="false">展開 29 桌平面圖</button>' +
+          '</div>' +
+          '<div id="ccms-map-wrap" class="ccms-map-wrap ccms-hidden">' +
             '<div class="ccms-map-inner">' +
               '<svg id="ccms-floorplan-svg" viewBox="0 0 600 660" role="img" aria-label="宴會廳 29 桌直線紅毯互動平面圖">' +
                 '<defs>' +
@@ -442,6 +446,15 @@
     sec.querySelectorAll('.ccms-fac-node').forEach(node => {
       node.addEventListener('click', () => selectFacility(node.getAttribute('data-fac')));
     });
+    const toggleBtn = document.getElementById('ccms-toggle-map');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => setMapExpanded(!state.mapExpanded));
+    }
+  }
+
+  function setMapExpanded(expanded) {
+    state.mapExpanded = Boolean(expanded);
+    applySeatingVisibility();
   }
 
   function renderFloorPlanTables() {
@@ -524,6 +537,7 @@
 
       const primary = matches[0];
       state.selectedTableId = String(primary.table);
+      setMapExpanded(true);
       renderFloorPlanTables();
       const mates = state.guests.filter(g => String(g.table) === String(primary.table));
       const label = primary.table === '主桌' ? '主桌' : '第 ' + escapeHtml(primary.table) + ' 桌';
@@ -649,13 +663,21 @@
 
   function applySeatingVisibility() {
     const sec = document.getElementById('seating');
+    const toggleRow = document.getElementById('ccms-map-toggle-row');
+    const toggleBtn = document.getElementById('ccms-toggle-map');
     const mapWrap = document.getElementById('ccms-map-wrap');
     const foot = document.getElementById('ccms-seating-footer');
     const showSeating = parseBool(state.settings.show_seating_section, true);
     const showMap = parseBool(state.settings.show_floorplan_map, true);
+    const mapVisible = showMap && state.mapExpanded;
     if (sec) sec.classList.toggle('ccms-hidden', !showSeating);
-    if (mapWrap) mapWrap.classList.toggle('ccms-hidden', !showMap);
-    if (foot) foot.classList.toggle('ccms-hidden', !showMap);
+    if (toggleRow) toggleRow.classList.toggle('ccms-hidden', !showMap);
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', mapVisible ? 'true' : 'false');
+      toggleBtn.textContent = mapVisible ? '收起 29 桌平面圖' : '展開 29 桌平面圖';
+    }
+    if (mapWrap) mapWrap.classList.toggle('ccms-hidden', !mapVisible);
+    if (foot) foot.classList.toggle('ccms-hidden', !mapVisible);
 
     const tEl = document.getElementById('ccms-map-title');
     if (tEl && state.settings.seating_map_title) tEl.textContent = state.settings.seating_map_title;
@@ -678,7 +700,7 @@
     bar.className = 'ccms-demo-bar';
     bar.setAttribute('aria-label', '版型展示切換');
     bar.innerHTML =
-      '<a class="ccms-demo-link" href="../../catalog/">← 全部 21 款</a>' +
+      '<a class="ccms-demo-link" href="../../catalog/">全部 21 款</a>' +
       '<span class="ccms-demo-sep"></span>' +
       '<a class="ccms-demo-link" href="../' + escapeHtml(prev.slug) + '/" aria-label="上一款">◀</a>' +
       '<span class="ccms-demo-label">' + escapeHtml(cur.title) + '</span>' +
