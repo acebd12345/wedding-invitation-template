@@ -706,10 +706,13 @@
     }
   ];
 
+  const CFG = (typeof window !== 'undefined' && window.WEDDING_CONFIG) ? window.WEDDING_CONFIG : {};
+  const ASSET_BASE = String(CFG.ASSET_BASE || './assets/web/').replace(/\/?$/, '/');
+
   const FLOWER_ICON_MAP = {
-    crimson: './assets/web/flower-crimson-daisy.webp',
-    golden: './assets/web/flower-golden-blossom.webp',
-    cream: './assets/web/flower-cream-blossom.webp'
+    crimson: ASSET_BASE + 'flower-crimson-daisy.webp',
+    golden: ASSET_BASE + 'flower-golden-blossom.webp',
+    cream: ASSET_BASE + 'flower-cream-blossom.webp'
   };
 
   // ==================== 2. APP STATE ====================
@@ -752,7 +755,7 @@
   function normalizeImageUrl(rawUrl, fallbackUrl) {
     const url = String(rawUrl || '').trim();
     if (!url) return fallbackUrl || '';
-    if (/^\.\/assets\//i.test(url)) return url;
+    if (/^(\.\/|\.\.\/)+assets\//i.test(url)) return url;
 
     const driveFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
     if (driveFile) {
@@ -769,7 +772,7 @@
     const s = String(val || '').trim();
     if (!s) return fallbackPath;
     if (/^(burgundy|cream)-[1-4]$/i.test(s)) {
-      return './assets/web/' + s.toLowerCase() + '.jpg';
+      return ASSET_BASE + s.toLowerCase() + '.jpg';
     }
     return normalizeImageUrl(s, fallbackPath);
   }
@@ -879,8 +882,8 @@
 
     const appEl = document.getElementById('wedding-app');
     if (appEl) {
-      const bTex = resolveTextureUrl(s.burgundy_texture, './assets/web/burgundy-4.jpg');
-      const cTex = resolveTextureUrl(s.cream_texture, './assets/web/cream-3.jpg');
+      const bTex = resolveTextureUrl(s.burgundy_texture, ASSET_BASE + 'burgundy-4.jpg');
+      const cTex = resolveTextureUrl(s.cream_texture, ASSET_BASE + 'cream-3.jpg');
       appEl.style.setProperty('--tex-burgundy', 'url("' + bTex + '")');
       appEl.style.setProperty('--tex-cream', 'url("' + cTex + '")');
     }
@@ -939,7 +942,7 @@
     if (calEl) calEl.href = calHref;
 
     // Photos with automatic fallback to built-in portrait if remote image fails
-    const defaultPhoto = './assets/web/hero-family-portrait.jpg';
+    const defaultPhoto = ASSET_BASE + 'hero-family-portrait.jpg';
     const photoMap = {
       hero: normalizeImageUrl(s.photo_hero, defaultPhoto),
       scrapbook_left: normalizeImageUrl(s.photo_scrapbook_left, defaultPhoto),
@@ -948,7 +951,7 @@
     document.querySelectorAll('img[data-photo]').forEach(img => {
       const slot = img.getAttribute('data-photo');
       img.onerror = function () {
-        if (!img.src.endsWith('/assets/web/hero-family-portrait.jpg')) {
+        if (!img.src.endsWith('/hero-family-portrait.jpg')) {
           img.src = defaultPhoto;
         }
       };
@@ -1428,30 +1431,46 @@
     renderSeatResult();
   }
 
+  function applyJsonPayload(data) {
+    if (!data || typeof data !== 'object') return;
+    if (data.facilities) {
+      facilityInfo = Object.assign({}, DEFAULT_FACILITIES, data.facilities);
+    }
+    if (Array.isArray(data.tables)) {
+      const customById = {};
+      data.tables.forEach(t => { if (t && t.id) customById[String(t.id)] = t; });
+      tableConfig = TABLE_COORDS.map(base => {
+        const over = customById[base.id];
+        return over
+          ? Object.assign({}, base, { customGroup: over.group || base.defaultGroup, customArea: over.area || '' })
+          : Object.assign({}, base);
+      });
+    }
+    if (Array.isArray(data.guests)) guests = data.guests;
+    if (data.settings) applySettings(data.settings);
+    if (Array.isArray(data.schedule) && data.schedule.length > 0) renderSchedule(data.schedule);
+    if (Array.isArray(data.highlights) && data.highlights.length > 0) renderHighlights(data.highlights);
+    renderFloorPlanTables();
+    renderSeatResult();
+  }
+
+  async function loadFromDataUrl(dataUrl) {
+    try {
+      const resp = await fetch(dataUrl, { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      applyJsonPayload(data);
+    } catch (err) {
+      showStatusNotice('無法載入預設快照資料，目前顯示範本內容。');
+    }
+  }
+
   async function loadFromGasApi(apiUrl) {
     try {
       const resp = await fetch(apiUrl, { cache: 'no-store' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const data = await resp.json();
-      if (data.facilities) {
-        facilityInfo = Object.assign({}, DEFAULT_FACILITIES, data.facilities);
-      }
-      if (Array.isArray(data.tables)) {
-        const customById = {};
-        data.tables.forEach(t => { if (t && t.id) customById[String(t.id)] = t; });
-        tableConfig = TABLE_COORDS.map(base => {
-          const over = customById[base.id];
-          return over
-            ? Object.assign({}, base, { customGroup: over.group || base.defaultGroup, customArea: over.area || '' })
-            : Object.assign({}, base);
-        });
-      }
-      if (Array.isArray(data.guests)) guests = data.guests;
-      applySettings(data.settings || {});
-      if (Array.isArray(data.schedule) && data.schedule.length > 0) renderSchedule(data.schedule);
-      if (Array.isArray(data.highlights) && data.highlights.length > 0) renderHighlights(data.highlights);
-      renderFloorPlanTables();
-      renderSeatResult();
+      applyJsonPayload(data);
     } catch (err) {
       showStatusNotice('無法連線至 Google Apps Script API，目前顯示預設內容。');
     }
@@ -1498,14 +1517,16 @@
     if (searchBtn) searchBtn.addEventListener('click', runSearch);
     if (clearBtn) clearBtn.addEventListener('click', clearSeatSelection);
 
-    // Resolve live Google Sheet or optional GAS API endpoint
+    // Resolve live Google Sheet, snapshot JSON, or optional GAS API endpoint
     const params = new URLSearchParams(window.location.search);
-    const cfg = window.WEDDING_CONFIG || {};
-    const apiUrl = String(params.get('api') || cfg.GAS_API_URL || '').trim();
-    const sheetId = extractSheetId(params.get('sheet') || cfg.SHEET_ID || '');
+    const dataUrl = String(CFG.DATA_URL || '').trim();
+    const apiUrl = String(params.get('api') || CFG.GAS_API_URL || '').trim();
+    const sheetId = extractSheetId(params.get('sheet') || CFG.SHEET_ID || '');
 
     if (sheetId) {
       loadFromGoogleSheet(sheetId);
+    } else if (dataUrl) {
+      loadFromDataUrl(dataUrl);
     } else if (/^https:\/\//i.test(apiUrl)) {
       loadFromGasApi(apiUrl);
     }

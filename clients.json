@@ -1,0 +1,17 @@
+{
+  "studioBrand": "JM Wedding Studio",
+  "baseUrl": "https://acebd12345.github.io/wedding-invitation-template",
+  "clients": [
+    {
+      "slug": "josh-mina",
+      "coupleName": "Josh & Mina",
+      "sheetId": "",
+      "mode": "snapshot",
+      "status": "active",
+      "expiresAt": "",
+      "ogTitle": "Josh & Mina Wedding Invitation",
+      "ogDescription": "2026年12月12日 · 台北萬豪酒店 5F 萬豪一廳｜線上喜帖與 29 桌互動座位查詢",
+      "ogImage": ""
+    }
+  ]
+}
