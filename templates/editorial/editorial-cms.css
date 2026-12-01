@@ -1,4 +1,8 @@
 /* Shared Mobile-First Editorial Engine (Collection 2: 5 Themes) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 .ecms-hidden {
   display: none !important;
 }
@@ -27,7 +31,7 @@ body {
   background: var(--paper, #f7f4ee);
   color: var(--ink, #1c1917);
   overflow-x: clip;
-  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  padding-bottom: calc(108px + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 521px) {
