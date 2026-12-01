@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Alex &amp; Emma's Wedding · Bee With Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fdf9f0;--bg-mid:#faf5e8;--bg-deep:#f7f0dd;
+  --ink-deep:#3d2a15;--ink:#5a4426;--ink-soft:#7a6535;--ink-mute:#a08555;
+  --line:#e7d8a8;--line-soft:#efe5c5;
+  --gold:#c8852c;--gold-soft:#d2b070;--gold-deep:#c9a040;--gold-pale:#f0e2b8;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+@keyframes fadeU{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeD{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes wordIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@keyframes honeyFlow{from{transform:translateX(0)}to{transform:translateX(-240px)}}
+@keyframes hintBob{0%,100%{transform:translate(-50%,0);opacity:.45}50%{transform:translate(-50%,6px);opacity:.85}}
+@keyframes hexSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes hexPulse{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.18) rotate(30deg)}100%{transform:scale(1) rotate(60deg)}}
+@keyframes ripple{from{transform:scale(0);opacity:.7}to{transform:scale(28);opacity:0}}
+
+
+/* ============ HERO — TEXT LEFT / CLUSTER RIGHT (desktop), stacked (mobile) ============ */
+.hero{
+  position:relative;min-height:100vh;min-height:100dvh;width:100%;
+  background:radial-gradient(ellipse at 75% 12%,rgba(218,180,90,.10) 0%,transparent 55%),
+             radial-gradient(ellipse at 18% 88%,rgba(190,140,50,.08) 0%,transparent 50%),
+             linear-gradient(170deg,var(--bg) 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:90px 40px 100px;
+  overflow:hidden;
+}
+.deco-hex{position:absolute;z-index:1;pointer-events:none;opacity:.18}
+.dh1{top:120px;right:8%;width:36px;height:36px}
+.dh2{bottom:140px;left:6%;width:28px;height:28px;opacity:.14}
+.dh3{top:30%;left:10%;width:20px;height:20px;opacity:.12}
+.dh4{bottom:32%;right:10%;width:32px;height:32px;opacity:.14}
+.dh5{top:60%;right:22%;width:18px;height:18px;opacity:.10}
+.dh6{bottom:55%;left:24%;width:16px;height:16px;opacity:.10}
+.hero-trail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,90%);height:min(620px,70vh);z-index:0;pointer-events:none;opacity:.10}
+.hero-trail path{stroke:var(--gold);stroke-width:1.2;stroke-dasharray:2 7;fill:none}
+.bee{position:absolute;left:0;top:0;width:26px;height:22px;z-index:5;opacity:.9;pointer-events:none;will-change:transform}
+.bee svg{display:block;width:100%;height:100%;overflow:visible}
+.bee .wing{transform-origin:50% 90%;animation:wing .18s linear infinite}
+
+.hero-content{
+  position:relative;z-index:3;
+  display:flex;flex-direction:column;align-items:center;
+  width:100%;max-width:1200px;
+  gap:40px;
+}
+.hero-text-col{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  animation:fadeU 1.2s ease .2s both;
+}
+.hero-cluster-col{
+  display:flex;justify-content:center;align-items:center;width:100%;
+}
+
+.top-label{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-weight:300;margin-bottom:24px;display:inline-flex;align-items:center;gap:12px;animation:fadeD 1s ease .35s both}
+.top-label::before,.top-label::after{content:'';width:22px;height:.5px;background:var(--gold-soft)}
+
+.cluster{position:relative;width:clamp(320px,46vw,560px);height:clamp(280px,42vw,460px);animation:scaleIn 1.2s ease .5s both;user-select:none}
+.hex{position:absolute;cursor:pointer;transition:top .9s cubic-bezier(.4,0,.2,1),left .9s cubic-bezier(.4,0,.2,1),width .9s cubic-bezier(.4,0,.2,1),height .9s cubic-bezier(.4,0,.2,1),filter .5s ease}
+.hex .hex-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:filter .45s ease}
+.hex .frame-outer{stroke:#c9a040;stroke-width:1.1;vector-effect:non-scaling-stroke;fill:none;transition:stroke .45s ease,stroke-width .45s ease}
+.hex .frame-inner{stroke:#d8c080;stroke-width:.6;vector-effect:non-scaling-stroke;fill:none;opacity:0;transition:opacity .55s ease}
+.hex .hex-photo-wrap{position:absolute;top:6%;left:6%;width:88%;height:88%;overflow:hidden;clip-path:polygon(50% 2%,93% 25%,93% 75%,50% 98%,7% 75%,7% 25%)}
+.hex .hex-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .5s ease}
+.hex.is-primary{z-index:2}
+.hex.is-primary .frame-inner{opacity:1}
+.hex.is-primary .frame-outer{stroke-width:1.6}
+.hex.lifting{z-index:5}
+.hex.visited .frame-outer{stroke:#c8852c;stroke-width:1.8}
+.hex.visited .hex-frame{filter:drop-shadow(0 0 8px rgba(200,133,44,0.55))}
+.hex.visited .hex-photo-wrap img{filter:brightness(1.08) saturate(1.08)}
+
+.slogan{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(48px,6.5vw,86px);color:var(--ink-deep);line-height:1;letter-spacing:1px;margin-bottom:18px;display:flex;justify-content:center;align-items:baseline;gap:14px;flex-wrap:wrap}
+.slogan span{display:inline-block;animation:wordIn .9s ease both}
+.slogan .w1{color:var(--gold);animation-delay:.9s}
+.slogan .w2{color:var(--ink-deep);animation-delay:1.05s}
+.slogan .w3{color:var(--ink-deep);animation-delay:1.2s}
+
+.subnames{font-family:'Italiana',serif;font-size:clamp(14px,1.3vw,16px);letter-spacing:9px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:24px;animation:fadeU 1s ease 1.35s both}
+.subnames .amp{color:var(--gold);margin:0 8px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500}
+
+.honey-sep{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;animation:fadeU 1s ease 1.5s both}
+.honey-sep .hex-dot{width:7px;height:7px;background:var(--gold);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
+.honey-sep .line{width:42px;height:.5px;background:var(--gold-soft)}
+
+.date-row{display:inline-flex;align-items:center;gap:0;margin-bottom:14px;animation:fadeU 1s ease 1.65s both}
+.dc{text-align:center;padding:0 22px;position:relative;font-family:'Italiana',serif;font-size:clamp(26px,3vw,38px);color:var(--ink-deep);letter-spacing:2px;line-height:1}
+.dc+.dc::before{content:'';position:absolute;left:0;top:15%;height:70%;width:1px;background:var(--line)}
+
+.details{text-align:center;animation:fadeU 1s ease 1.8s both}
+.details p{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--ink-mute);font-weight:300;line-height:2.2}
+.accent{color:var(--gold);margin-top:10px;font-size:9px;letter-spacing:5px;text-transform:uppercase;font-weight:300;animation:fadeU 1s ease 1.95s both}
+
+.honey-drip{position:absolute;bottom:-2px;left:0;width:100%;height:70px;z-index:2;pointer-events:none;overflow:hidden;animation:fadeU 1.4s ease 2.0s both}
+.honey-drip svg{display:block;width:200%;height:100%}
+.honey-drip .wave{will-change:transform}
+.honey-drip .wave-back{animation:honeyFlow 14s linear infinite;opacity:.55}
+.honey-drip .wave-front{animation:honeyFlow 9s linear infinite}
+
+.scroll-hint{position:absolute;left:50%;bottom:84px;transform:translate(-50%,0);z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'Italiana',serif;font-size:9px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;animation:hintBob 2.4s ease-in-out infinite;transition:opacity .5s ease;pointer-events:none}
+.scroll-hint .arrow{font-size:14px}
+
+/* MOBILE order: photo cluster TOP, text BOTTOM (matches the card layout) */
+.hero-cluster-col{order:1}
+.hero-text-col{order:2}
+
+/* DESKTOP: 2-column hero — text LEFT, cluster RIGHT */
+@media (min-width: 940px){
+  .hero-content{flex-direction:row;align-items:center;justify-content:space-between;gap:60px}
+  .hero-text-col{flex:1;align-items:flex-start;text-align:left;max-width:520px;order:1}
+  .hero-cluster-col{flex:1;max-width:600px;order:2}
+  .top-label{margin-bottom:26px}
+  .slogan{justify-content:flex-start;text-align:left}
+  .subnames{align-self:flex-start}
+  .honey-sep{align-self:flex-start}
+  .date-row{align-self:flex-start}
+  .details{text-align:left;align-self:flex-start}
+  .accent{align-self:flex-start}
+  .cluster{margin:0}
+}
+
+/* ============ CONTENT ============ */
+.content{position:relative}
+
+section.sec{position:relative;padding:clamp(56px,7vw,86px) 24px;animation:fadeU 1s ease both}
+section.sec.alt{background:linear-gradient(180deg,rgba(247,230,184,0.34) 0%,rgba(247,230,184,0.14) 50%,rgba(247,230,184,0.34) 100%)}
+.sec-inner{max-width:660px;margin:0 auto;position:relative;z-index:2}
+
+/* end-of-section divider — line · hex · line */
+.sec-divider{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:42px auto 0;max-width:200px;
+  opacity:0;transition:opacity 1s ease .5s;
+}
+.sec.in-view .sec-divider{opacity:1}
+.sec-divider .ln{flex:1;height:.5px;background:linear-gradient(to var(--dir,right),transparent,var(--gold-soft))}
+.sec-divider .ln.r{--dir:left}
+.sec-divider .hex-orn{
+  width:10px;height:10px;
+  background:var(--gold);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  position:relative;
+}
+.sec-divider .hex-orn::after{
+  content:'';position:absolute;inset:2px;
+  background:var(--bg);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+.sec.alt .sec-divider .hex-orn::after{background:var(--bg-mid)}
+
+.sec .float-hex{position:absolute;opacity:.10;pointer-events:none}
+.sec .fh1{top:40px;right:6%;width:32px;height:32px}
+.sec .fh2{bottom:50px;left:6%;width:24px;height:24px;opacity:.07}
+
+.sec-head{text-align:center;margin-bottom:50px}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:'Italiana',serif;font-size:11px;letter-spacing:7px;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+.sec-eyebrow::before,.sec-eyebrow::after{content:'';width:18px;height:.5px;background:var(--gold-soft)}
+.sec-eyebrow .hex-mini{width:6px;height:6px;background:var(--gold);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(34px,5vw,54px);color:var(--ink-deep);line-height:1.1;letter-spacing:1px;margin-bottom:10px}
+.sec-title em{font-style:italic;color:var(--gold);font-weight:500;position:relative;display:inline-block}
+.sec-title em::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left center;transition:transform 1s cubic-bezier(.4,0,.2,1) .4s}
+.sec.in-view .sec-title em::after{transform:scaleX(1)}
+.sec-sub{font-family:'Italiana',serif;font-size:13px;letter-spacing:9px;color:var(--ink-soft);text-transform:none}
+
+/* INTRO */
+.intro-body{position:relative;max-width:540px;margin:0 auto;text-align:center;padding:18px 30px}
+.intro-body::before,.intro-body::after{font-family:'Cormorant Garamond',serif;font-size:60px;color:var(--gold-soft);position:absolute;line-height:1;opacity:.7;transform:scale(0);transform-origin:center;transition:transform .8s cubic-bezier(.34,1.56,.64,1) .3s}
+.intro-body::before{content:'“';top:-12px;left:-4px}
+.intro-body::after{content:'”';bottom:-46px;right:-4px}
+.sec.in-view .intro-body::before,.sec.in-view .intro-body::after{transform:scale(1)}
+.intro-body p{font-size:15px;color:var(--ink);line-height:2.1;margin-bottom:16px}
+.intro-body p:last-of-type{margin-bottom:0}
+.intro-sign{margin-top:46px;display:flex;align-items:center;justify-content:center;gap:16px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--gold);letter-spacing:2px}
+.intro-sign::before,.intro-sign::after{content:'';width:36px;height:.5px;background:var(--gold-soft);transform:scaleX(0);transform-origin:left center;transition:transform .8s cubic-bezier(.4,0,.2,1) .5s}
+.intro-sign::after{transform-origin:right center}
+.sec.in-view .intro-sign::before,.sec.in-view .intro-sign::after{transform:scaleX(1)}
+
+/* ============ SCHEDULE — clean centered cards ============ */
+.schedule-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:18px;max-width:840px;margin:0 auto;padding:0;
+}
+.ts-item{
+  position:relative;cursor:pointer;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  gap:6px;padding:24px 16px 20px;
+  background:#fffdf6;
+  border:1px solid var(--line-soft);
+  border-radius:2px;
+  text-align:center;
+  transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s ease,border-color .35s ease;
+}
+.ts-item .marker{display:none}
+
+/* themed line-art icon at top of each schedule card (rotates on hover, color shift) */
+.sched-icon{
+  width:30px;height:30px;
+  margin-bottom:8px;
+  color:var(--gold-soft);
+  display:flex;align-items:center;justify-content:center;
+  transition:color .35s ease,transform .55s cubic-bezier(.4,0,.2,1);
+}
+.sched-icon svg{width:100%;height:100%;display:block}
+
+.ts-item:hover,.ts-item.clicked{
+  transform:translateY(-3px);
+  box-shadow:0 10px 26px rgba(58,32,8,0.08),0 1px 3px rgba(58,32,8,0.04);
+  border-color:var(--gold-soft);
+}
+.ts-item:hover .sched-icon,.ts-item.clicked .sched-icon{color:var(--gold);transform:rotate(8deg) scale(1.1)}
+
+.ts-time{
+  font-family:'Italiana',serif;font-size:12px;color:var(--gold);
+  letter-spacing:2px;white-space:nowrap;transition:color .3s ease;
+}
+.ts-content{transition:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ts-label{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:26px;color:var(--ink-deep);line-height:1.15;
+  transition:color .3s ease;
+}
+.ts-en{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-soft);margin-top:2px}
+.ts-item:hover .ts-label,.ts-item.clicked .ts-label{color:var(--gold)}
+
+.ts-item .ripple{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--gold);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);pointer-events:none;opacity:.7;animation:ripple .7s ease-out forwards}
+
+/* ============ RSVP — consolidated form ============ */
+.rsvp-card{position:relative;max-width:520px;margin:0 auto;background:#fffdf6;padding:48px 38px 40px;box-shadow:0 16px 48px rgba(58,32,8,0.07),0 2px 6px rgba(58,32,8,0.04);border:1px solid var(--line-soft)}
+.rsvp-card .corner{position:absolute;width:16px;height:16px;background:var(--bg);border:1px solid var(--gold);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);transform:scale(0);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.rsvp-card .corner.tl{top:-8px;left:-8px}.rsvp-card .corner.tr{top:-8px;right:-8px}.rsvp-card .corner.bl{bottom:-8px;left:-8px}.rsvp-card .corner.br{bottom:-8px;right:-8px}
+.sec.in-view .rsvp-card .corner.tl{transition-delay:.3s;transform:scale(1)}
+.sec.in-view .rsvp-card .corner.tr{transition-delay:.4s;transform:scale(1)}
+.sec.in-view .rsvp-card .corner.bl{transition-delay:.5s;transform:scale(1)}
+.sec.in-view .rsvp-card .corner.br{transition-delay:.6s;transform:scale(1)}
+.rsvp-card-head{text-align:center;margin-bottom:28px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--gold);letter-spacing:2px;display:flex;align-items:center;justify-content:center;gap:12px}
+.rsvp-card-head::before,.rsvp-card-head::after{content:'';width:28px;height:.5px;background:var(--gold-soft)}
+
+.form{display:flex;flex-direction:column;gap:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px;transition:color .3s ease}
+.field label::before{content:'';width:4px;height:4px;background:var(--gold);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);transition:transform .5s cubic-bezier(.4,0,.2,1),background .3s ease}
+.field label .opt{color:var(--gold-soft);margin-left:auto;letter-spacing:0;text-transform:none;font-size:9px;font-style:italic;font-family:'Cormorant Garamond',serif}
+.field input,.field select,.field textarea{padding:10px 2px;border:none;border-bottom:1px solid var(--line);background:transparent;font-family:inherit;color:var(--ink-deep);outline:none;transition:border-color .25s ease;font-size:16px;font-weight:300;width:100%;resize:vertical}
+.field textarea{min-height:60px;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--gold)}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-mute);opacity:.55}
+.field:focus-within label{color:var(--gold)}
+.field:focus-within label::before{transform:rotate(60deg);background:var(--ink-deep)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23c8852c' fill='none' stroke-width='1'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:14px}
+
+.contact-group{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:end}
+.contact-group .field{gap:6px}
+.contact-group .field input{margin:0}
+
+.submit{margin-top:18px;min-height:54px;padding:14px;border:none;cursor:pointer;background:transparent;color:var(--ink-deep);border:1px solid var(--gold);font-family:'Italiana',serif;font-size:12px;letter-spacing:6px;text-transform:uppercase;transition:background .3s ease,color .3s ease,letter-spacing .3s ease,transform .15s ease;display:flex;align-items:center;justify-content:center;gap:14px}
+.submit .mini-hex{width:8px;height:8px;background:var(--gold);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);opacity:.55;transition:background .3s ease,opacity .3s ease,transform .5s cubic-bezier(.4,0,.2,1)}
+.submit:hover,.submit:focus{background:var(--gold);color:#fff;outline:none;letter-spacing:7px}
+.submit:hover .mini-hex,.submit:focus .mini-hex{background:#fff;opacity:.9}
+.submit:hover .mini-hex{animation:hexSpin 1.4s linear infinite}
+.submit:active{transform:translateY(1px) scale(.99)}
+
+/* ============ VENDORS — clean card grid ============ */
+.vendor-honeycomb{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px;
+  max-width:720px;margin:0 auto;
+}
+.vendor-cell{
+  position:relative;
+  background:#fffdf6;
+  padding:26px 20px 22px;
+  cursor:pointer;
+  overflow:hidden;
+  border:1px solid var(--line-soft);
+  transition:background .35s ease,transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s ease,border-color .35s ease;
+}
+/* gold accent top line (animated on hover) */
+.vendor-cell::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gold);
+  transform:scaleX(.18);transform-origin:left center;
+  transition:transform .55s cubic-bezier(.4,0,.2,1);
+}
+.vendor-cell:hover::before{transform:scaleX(1)}
+/* tiny hex accent in top-right corner */
+.vendor-cell::after{
+  content:'';position:absolute;top:14px;right:14px;
+  width:7px;height:7px;background:var(--gold-soft);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  opacity:.5;transition:opacity .3s ease,transform .5s cubic-bezier(.4,0,.2,1);
+}
+.vendor-cell:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 38px rgba(58,32,8,0.10),0 2px 6px rgba(58,32,8,0.04);
+  border-color:var(--gold-soft);
+}
+.vendor-cell:hover::after{opacity:1;transform:rotate(60deg)}
+.vendor-cell .v-inner{display:flex;flex-direction:column;gap:10px;text-align:left}
+.vendor-cell .v-icon{
+  width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  background:rgba(212,176,120,0.06);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  transition:transform .6s cubic-bezier(.4,0,.2,1),background .35s ease,color .35s ease;
+}
+.vendor-cell:hover .v-icon{transform:rotate(60deg);background:var(--gold);color:#fff}
+.vendor-cell .v-icon svg{width:16px;height:16px;display:block}
+.vendor-cell .v-role{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-soft)}
+.vendor-cell .v-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--ink-deep);line-height:1.25;letter-spacing:.5px}
+.vendor-cell .v-name a{color:var(--ink-deep);transition:color .25s ease;border-bottom:1px solid transparent}
+.vendor-cell:hover .v-name a{color:var(--gold);border-bottom-color:var(--gold-soft)}
+.vendor-cell .v-name .open-tag{font-style:italic;color:var(--gold-soft);font-family:'Cormorant Garamond',serif;font-size:16px}
+.vendor-cell.clicked .v-icon{animation:hexPulse .7s cubic-bezier(.4,0,.2,1)}
+.vendor-cell .ripple{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--gold);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);pointer-events:none;opacity:.6;z-index:4;animation:ripple .7s ease-out forwards}
+
+/* FOOTER */
+footer{padding:50px 24px 64px;text-align:center;background:linear-gradient(180deg,transparent 0%,rgba(247,230,184,0.18) 100%);border-top:1px solid var(--line-soft)}
+.footer-bee-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px}
+.footer-bee-row .ln{width:60px;height:.5px;background:var(--gold-soft)}
+.footer-bee-row svg{width:24px;height:20px}
+.footer-sign{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:24px;color:var(--ink-deep);letter-spacing:3px;margin-bottom:8px}
+.footer-sign .amp{color:var(--gold);font-size:20px}
+.footer-cr{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--ink-mute);margin-top:14px}
+
+/* Scroll-triggered fade in */
+.fade-in{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.25,.46,.45,.94)}
+.fade-in.in-view{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.08s}.stagger-2{transition-delay:.18s}.stagger-3{transition-delay:.28s}.stagger-4{transition-delay:.38s}.stagger-5{transition-delay:.48s}.stagger-6{transition-delay:.58s}
+
+/* ============ MOBILE ============ */
+@media (max-width: 940px){
+  .hero{padding:78px 18px 90px}
+  .cluster{width:96vw;max-width:520px;height:auto;aspect-ratio:1.2/1;margin-bottom:24px}
+  .slogan{font-size:46px;gap:8px;justify-content:center}
+  .subnames{font-size:12px;letter-spacing:5px;align-self:center}
+  .honey-sep{align-self:center}
+  .date-row{align-self:center;margin-bottom:12px}
+  .dc{padding:0 14px;font-size:28px}
+  .details{align-self:center;text-align:center}
+  .accent{align-self:center}
+  .scroll-hint{bottom:90px}
+
+  section.sec{padding:60px 18px}
+  .sec-head{margin-bottom:38px}
+  .sec-title{font-size:34px}
+  .sec-sub{font-size:12px;letter-spacing:7px}
+
+  /* === SCHEDULE mobile — 2-col, smaller padding === */
+  .schedule-grid{
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    max-width:360px;
+  }
+  .ts-item{padding:20px 12px 16px}
+  .ts-label{font-size:22px}
+  .ts-time{font-size:11px}
+  .sched-icon{width:26px;height:26px}
+
+  /* RSVP mobile */
+  .rsvp-card{padding:36px 22px 32px}
+  .row2{grid-template-columns:1fr;gap:22px}
+  .contact-group{grid-template-columns:120px 1fr;gap:12px}
+
+  /* VENDORS mobile — clean 2-col card grid */
+  .vendor-honeycomb{
+    grid-template-columns:1fr 1fr;
+    gap:12px;max-width:380px;
+  }
+  .vendor-cell{padding:22px 16px 18px}
+  .vendor-cell .v-name{font-size:16px}
+  .vendor-cell .v-icon{width:30px;height:30px}
+  .vendor-cell .v-icon svg{width:14px;height:14px}
+
+  .intro-body{padding:14px 22px}
+  .intro-body::before,.intro-body::after{font-size:44px}
+}
+</style>
+  <meta name="description" content="線上婚禮喜帖與互動座位查詢" />
+  <meta property="og:title" content="Wedding Invitation" />
+  <meta property="og:description" content="線上婚禮喜帖與互動座位查詢" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/hero-family-portrait.jpg" />
+  <link rel="stylesheet" href="../../templates/cards/card-cms.css" />
+</head>
+<body>
+
+
+<header class="hero" id="hero">
+  <div class="deco-hex dh1"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width=".8" fill="none"/></svg></div>
+  <div class="deco-hex dh2"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width=".8" fill="none"/></svg></div>
+  <div class="deco-hex dh3"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width=".8" fill="none"/></svg></div>
+  <div class="deco-hex dh4"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width=".8" fill="none"/></svg></div>
+  <div class="deco-hex dh5"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width=".8" fill="none"/></svg></div>
+  <div class="deco-hex dh6"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width=".8" fill="none"/></svg></div>
+
+  <svg class="hero-trail" viewBox="0 0 480 380" preserveAspectRatio="none">
+    <path d="M 240 190 C 240 130 200 110 168 110 C 136 110 96 130 96 190 C 96 250 136 270 168 270 C 200 270 240 250 240 190 C 240 130 280 110 312 110 C 344 110 384 130 384 190 C 384 250 344 270 312 270 C 280 270 240 250 240 190 Z"/>
+  </svg>
+
+  <div class="bee" id="bee" aria-hidden="true">
+    <svg viewBox="-2 -2 32 26">
+      <ellipse class="wing" cx="11" cy="6" rx="5.5" ry="4" fill="rgba(255,255,255,0.78)" stroke="#a08555" stroke-width="0.4"/>
+      <ellipse class="wing" cx="16" cy="5" rx="4.8" ry="3.5" fill="rgba(255,255,255,0.65)" stroke="#a08555" stroke-width="0.4"/>
+      <ellipse cx="14" cy="14" rx="9.5" ry="6.5" fill="#f3c44a" stroke="#3d2a15" stroke-width="0.7"/>
+      <path d="M10,8.6 Q10,14 10,19.4" stroke="#3d2a15" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M14.5,8.2 Q14.5,14 14.5,19.8" stroke="#3d2a15" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M19,9 Q19,14 19,19" stroke="#3d2a15" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <circle cx="22.5" cy="12" r="3.2" fill="#3d2a15"/>
+      <path d="M22,9 Q24.5,5 25.5,3" stroke="#3d2a15" stroke-width="0.7" fill="none"/>
+      <circle cx="25.5" cy="3" r="0.9" fill="#3d2a15"/>
+      <circle cx="23.4" cy="11.3" r="0.5" fill="#fff" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <!-- LEFT: text -->
+    <div class="hero-text-col">
+      <div class="top-label">The Wedding Invitation</div>
+      <h1 class="slogan">
+        <span class="w1">Bee</span><span class="w2">With</span><span class="w3">Me</span>
+      </h1>
+      <div class="subnames">ALEX <span class="amp">&amp;</span> EMMA</div>
+      <div class="honey-sep"><span class="line"></span><span class="hex-dot"></span><span class="line"></span></div>
+      <div class="date-row"><span class="dc">2026</span><span class="dc">12</span><span class="dc">12</span></div>
+      <div class="details">
+        <p>Saturday <span style="color:var(--gold)">·</span> 5:30 PM</p>
+        <p>Taipei Marriott Hotel, Taipei</p>
+      </div>
+      <div class="accent">Reception to follow</div>
+    </div>
+
+    <!-- RIGHT: hex cluster -->
+    <div class="hero-cluster-col">
+      <div class="cluster" id="cluster">
+        <div class="hex" data-hex="0"><svg class="hex-frame" viewBox="0 0 100 115" preserveAspectRatio="none"><polygon class="frame-outer" points="50,2 95,27 95,88 50,113 5,88 5,27"/><polygon class="frame-inner" points="50,8 90,30 90,85 50,107 10,85 10,30"/></svg><div class="hex-photo-wrap"><img data-card-photo="0" src="../../assets/web/gallery-2.jpg" alt=""></div></div>
+        <div class="hex" data-hex="1"><svg class="hex-frame" viewBox="0 0 100 115" preserveAspectRatio="none"><polygon class="frame-outer" points="50,2 95,27 95,88 50,113 5,88 5,27"/><polygon class="frame-inner" points="50,8 90,30 90,85 50,107 10,85 10,30"/></svg><div class="hex-photo-wrap"><img data-card-photo="1" src="../../assets/web/gallery-1.jpg" alt=""></div></div>
+        <div class="hex" data-hex="2"><svg class="hex-frame" viewBox="0 0 100 115" preserveAspectRatio="none"><polygon class="frame-outer" points="50,2 95,27 95,88 50,113 5,88 5,27"/><polygon class="frame-inner" points="50,8 90,30 90,85 50,107 10,85 10,30"/></svg><div class="hex-photo-wrap"><img data-card-photo="2" src="../../assets/web/gallery-3.jpg" alt=""></div></div>
+        <div class="hex" data-hex="3"><svg class="hex-frame" viewBox="0 0 100 115" preserveAspectRatio="none"><polygon class="frame-outer" points="50,2 95,27 95,88 50,113 5,88 5,27"/><polygon class="frame-inner" points="50,8 90,30 90,85 50,107 10,85 10,30"/></svg><div class="hex-photo-wrap"><img data-card-photo="3" src="../../assets/web/gallery-4.jpg" alt=""></div></div>
+        <div class="hex" data-hex="4"><svg class="hex-frame" viewBox="0 0 100 115" preserveAspectRatio="none"><polygon class="frame-outer" points="50,2 95,27 95,88 50,113 5,88 5,27"/><polygon class="frame-inner" points="50,8 90,30 90,85 50,107 10,85 10,30"/></svg><div class="hex-photo-wrap"><img data-card-photo="4" src="../../assets/web/hero-family-portrait.jpg" alt=""></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="honey-drip">
+    <svg viewBox="0 0 480 64" preserveAspectRatio="none">
+      <path class="wave wave-back" d="M0,32 Q60,12 120,28 T240,28 T360,28 T480,28 L480,64 L0,64 Z" fill="#f7e6b8"/>
+      <path class="wave wave-front" d="M0,40 Q60,22 120,38 T240,38 T360,38 T480,38 L480,64 L0,64 Z" fill="#e5c97a"/>
+    </svg>
+  </div>
+
+  <div class="scroll-hint" id="hint"><span>continue</span><span class="arrow">↓</span></div>
+</header>
+
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="sec">
+    <div class="float-hex fh1"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="float-hex fh2"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow"><span class="hex-mini"></span>A Note From Us<span class="hex-mini"></span></div>
+        <h2 class="sec-title">An <em>Invitation</em> From the Heart</h2>
+        <div class="sec-sub">— 邀請文 —</div>
+      </div>
+      <div class="intro-body">
+        <p>各位親友，我們決定要辦婚禮了。</p>
+        <p>關於婚禮，我們一直在思考如何邀請才最得體。那些許久未見的老同學、老朋友、老同事，以及生命中曾溫暖交集的每位朋友，因不想貿然打擾會造成您的困擾，故先以公開問卷的方式調查人數。</p>
+        <p>期待在未來的那天，您是專為我們而來。</p>
+      </div>
+      <div class="intro-sign">Alex &amp; Emma</div>
+      <div class="sec-divider"><span class="ln"></span><span class="hex-orn"></span><span class="ln r"></span></div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="sec alt" id="schedule">
+    <div class="float-hex fh1"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow"><span class="hex-mini"></span>The Day's Flow<span class="hex-mini"></span></div>
+        <h2 class="sec-title">A <em>Honey-sweet</em> Schedule</h2>
+        <div class="sec-sub">— 婚禮流程 —</div>
+      </div>
+      <div class="schedule-grid">
+        <div class="ts-item fade-in stagger-1">
+          <div class="sched-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 L26 6 L17 17 L15 17 L6 6 Z"/><line x1="16" y1="17" x2="16" y2="26"/><line x1="11" y1="26" x2="21" y2="26"/><circle cx="22" cy="9" r="1" fill="currentColor"/></svg></div>
+          <div class="ts-time">11:30 / 17:30</div>
+          <div class="ts-content"><div class="ts-label">雞尾酒</div><div class="ts-en">Cocktail</div></div>
+        </div>
+        <div class="ts-item alt fade-in stagger-2">
+          <div class="sched-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 L8 28 M24 4 L24 28 M8 4 Q16 1 24 4 M8 28 L24 28 M14 12 L18 12 M14 18 L18 18"/></svg></div>
+          <div class="ts-time">11:35 / 17:35</div>
+          <div class="ts-content"><div class="ts-label">入席</div><div class="ts-en">Enter</div></div>
+        </div>
+        <div class="ts-item fade-in stagger-3">
+          <div class="sched-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="7"/><path d="M16 9 L16 23 M9 16 L23 16" opacity="0.4"/></svg></div>
+          <div class="ts-time">12:00 / 18:00</div>
+          <div class="ts-content"><div class="ts-label">宴會</div><div class="ts-en">Banquet</div></div>
+        </div>
+        <div class="ts-item alt fade-in stagger-4">
+          <div class="sched-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27 Q4 18 4 12 Q4 6 9 6 Q14 6 16 11 Q18 6 23 6 Q28 6 28 12 Q28 18 16 27"/><path d="M6 4 L8 6 M26 4 L24 6" opacity="0.5"/></svg></div>
+          <div class="ts-time">14:00 / 20:00</div>
+          <div class="ts-content"><div class="ts-label">送客</div><div class="ts-en">Send-off</div></div>
+        </div>
+      </div>
+      <div class="sec-divider"><span class="ln"></span><span class="hex-orn"></span><span class="ln r"></span></div>
+    </div>
+  </section>
+
+  <!-- RSVP — consolidated form -->
+  <section class="sec" id="rsvp">
+    <div class="float-hex fh1"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="float-hex fh2"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow"><span class="hex-mini"></span>Reply With a Yes<span class="hex-mini"></span></div>
+        <h2 class="sec-title">Save Us a <em>Seat</em></h2>
+        <div class="sec-sub">— 意願調查 —</div>
+      </div>
+      <form class="rsvp-card form" id="rsvpForm" novalidate>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="rsvp-card-head">please reply</div>
+
+        <div class="row2">
+          <div class="field"><label>姓名 Name</label><input name="name" type="text" required></div>
+          <div class="field"><label>Email</label><input name="email" type="email" required></div>
+        </div>
+
+        <div class="contact-group">
+          <div class="field">
+            <label>聯絡方式</label>
+            <select name="contact_platform">
+              <option>Line</option>
+              <option>Instagram</option>
+              <option>Facebook</option>
+              <option>Phone</option>
+              <option>其他 Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ID / 號碼<span class="opt">handle</span></label>
+            <input name="contact_handle" type="text" placeholder="@yourhandle / 09xx-xxx-xxx">
+          </div>
+        </div>
+
+        <div class="field"><label>跟新人的關係</label><input name="relation" type="text" placeholder="家人 / 朋友 / 同事 / 同學"></div>
+
+        <div class="row2">
+          <div class="field">
+            <label>意願 Attending</label>
+            <select name="attending" required><option value="">請選擇</option><option>是，我有意願</option><option>很可惜無法</option></select>
+          </div>
+          <div class="field">
+            <label>同行人數</label>
+            <select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          </div>
+        </div>
+
+        <button class="submit" type="submit"><span class="mini-hex"></span>提交 RSVP<span class="mini-hex"></span></button>
+      </form>
+      <div class="sec-divider"><span class="ln"></span><span class="hex-orn"></span><span class="ln r"></span></div>
+    </div>
+  </section>
+
+  <!-- VENDORS — honeycomb grid -->
+  <section class="sec alt" id="vendors">
+    <div class="float-hex fh1"><svg viewBox="0 0 30 30"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" stroke="#c9a040" stroke-width="0.8" fill="none"/></svg></div>
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow"><span class="hex-mini"></span>Our Honey Makers<span class="hex-mini"></span></div>
+        <h2 class="sec-title">The <em>Wedding</em> Team</h2>
+        <div class="sec-sub">— 婚禮團隊 —</div>
+      </div>
+      <div class="vendor-honeycomb">
+        <div class="vendor-cell fade-in stagger-1">
+          <div class="hex-border"></div>
+          <div class="v-inner">
+            <div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6 L9 4 L15 4 L16 6"/></svg></div>
+            <div class="v-role">攝影 Photo</div>
+            <div class="v-name"><a href="#vendors" target="_blank">Studio Lumière</a></div>
+          </div>
+        </div>
+        <div class="vendor-cell fade-in stagger-2">
+          <div class="hex-border"></div>
+          <div class="v-inner">
+            <div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="5"/><path d="M7 18 Q12 16 17 18"/></svg></div>
+            <div class="v-role">新秘 Makeup</div>
+            <div class="v-name"><a href="#vendors" target="_blank">Atelier Rose</a></div>
+          </div>
+        </div>
+        <div class="vendor-cell fade-in stagger-3">
+          <div class="hex-border"></div>
+          <div class="v-inner">
+            <div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="13" rx="3"/><path d="M6 11 V13 Q6 18 12 18 Q18 18 18 13 V11 M12 18 V22 M9 22 H15"/></svg></div>
+            <div class="v-role">主持 MC</div>
+            <div class="v-name"><span class="open-tag">歡迎自薦</span></div>
+          </div>
+        </div>
+        <div class="vendor-cell fade-in stagger-4">
+          <div class="hex-border"></div>
+          <div class="v-inner">
+            <div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 L9 7 L6 7 L8 14 L4 21 L20 21 L16 14 L18 7 L15 7 Z"/></svg></div>
+            <div class="v-role">婚紗 Gown</div>
+            <div class="v-name"><span class="open-tag">歡迎自薦</span></div>
+          </div>
+        </div>
+        <div class="vendor-cell fade-in stagger-5">
+          <div class="hex-border"></div>
+          <div class="v-inner">
+            <div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="11" r="4"/><path d="M12 7 V3 M12 15 V19 M8 11 H4 M16 11 H20"/></svg></div>
+            <div class="v-role">婚佈 Florals</div>
+            <div class="v-name"><span class="open-tag">歡迎自薦</span></div>
+          </div>
+        </div>
+        <div class="vendor-cell fade-in stagger-6">
+          <div class="hex-border"></div>
+          <div class="v-inner">
+            <div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8 V12 L15 14"/></svg></div>
+            <div class="v-role">其他</div>
+            <div class="v-name"><span class="open-tag">歡迎自薦</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-bee-row">
+      <span class="ln"></span>
+      <svg viewBox="-2 -2 32 26" aria-hidden="true">
+        <ellipse cx="11" cy="6" rx="5.5" ry="4" fill="rgba(255,255,255,0.78)" stroke="#a08555" stroke-width="0.4"/>
+        <ellipse cx="16" cy="5" rx="4.8" ry="3.5" fill="rgba(255,255,255,0.65)" stroke="#a08555" stroke-width="0.4"/>
+        <ellipse cx="14" cy="14" rx="9.5" ry="6.5" fill="#f3c44a" stroke="#3d2a15" stroke-width="0.7"/>
+        <path d="M10,8.6 Q10,14 10,19.4" stroke="#3d2a15" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M14.5,8.2 Q14.5,14 14.5,19.8" stroke="#3d2a15" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M19,9 Q19,14 19,19" stroke="#3d2a15" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="22.5" cy="12" r="3.2" fill="#3d2a15"/>
+      </svg>
+      <span class="ln"></span>
+    </div>
+    <div class="footer-sign">Alex <span class="amp">&amp;</span> Emma</div>
+    <div class="footer-cr">© 2026 · All Rights Reserved</div>
+  </footer>
+</main>
+
+<script>
+/* HEX CLUSTER — 3 auto-rotating layouts */
+(function(){
+  const cluster = document.getElementById('cluster');
+  const hexes = Array.from(cluster.querySelectorAll('.hex'));
+  const layouts = [
+    {slots:[{x:28.75,y:43.3,w:42.5,h:56.7},{x:0,y:16.7,w:26.25,h:35},{x:73.75,y:16.7,w:26.25,h:35},{x:25,y:0,w:20,h:26.7},{x:55,y:0,w:20,h:26.7}]},
+    {slots:[{x:28.75,y:20,w:42.5,h:56.7},{x:0,y:0,w:26.25,h:35},{x:73.75,y:0,w:26.25,h:35},{x:25,y:75,w:18.75,h:25},{x:56.25,y:75,w:18.75,h:25}]},
+    {slots:[{x:28.75,y:21.7,w:42.5,h:56.7},{x:0,y:0,w:26.25,h:35},{x:72.5,y:65,w:26.25,h:35},{x:78.75,y:8.3,w:20,h:26.7},{x:23.75,y:76.7,w:17.5,h:23.3}]}
+  ];
+  let layoutIdx=0,assignments=[0,1,2,3,4];
+  function applyLayout(idx,assign){
+    const lay=layouts[idx];
+    hexes.forEach((hex,i)=>{const s=lay.slots[assign[i]];hex.style.left=s.x+'%';hex.style.top=s.y+'%';hex.style.width=s.w+'%';hex.style.height=s.h+'%';hex.dataset.slot=String(assign[i]);hex.classList.toggle('is-primary',assign[i]===0);});
+  }
+  applyLayout(layoutIdx,assignments);
+  function nextLayout(){layoutIdx=(layoutIdx+1)%layouts.length;applyLayout(layoutIdx,assignments);}
+  let isHovered=false;
+  cluster.addEventListener('mouseenter',()=>isHovered=true);
+  cluster.addEventListener('mouseleave',()=>isHovered=false);
+  function scheduleAuto(){setTimeout(()=>{if(!isHovered)nextLayout();scheduleAuto();},9000);}
+  scheduleAuto();
+  cluster.addEventListener('click',(e)=>{if(e.target.closest('.hex'))return;nextLayout();});
+  function promote(hex){
+    const mySlot=parseInt(hex.dataset.slot,10);if(mySlot===0)return;
+    const myHexIdx=parseInt(hex.dataset.hex,10);
+    const primaryHex=hexes.find(h=>parseInt(h.dataset.slot,10)===0);
+    if(!primaryHex||primaryHex===hex)return;
+    const primaryHexIdx=parseInt(primaryHex.dataset.hex,10);
+    const tmp=assignments[myHexIdx];assignments[myHexIdx]=assignments[primaryHexIdx];assignments[primaryHexIdx]=tmp;
+    hex.classList.add('lifting');applyLayout(layoutIdx,assignments);
+    setTimeout(()=>hex.classList.remove('lifting'),950);
+  }
+  hexes.forEach(hex=>{hex.addEventListener('mouseenter',()=>promote(hex));hex.addEventListener('click',(e)=>{e.stopPropagation();promote(hex);});});
+})();
+
+/* BEE — follows cursor over hero */
+(function(){
+  const hero=document.getElementById('hero');const bee=document.getElementById('bee');if(!hero||!bee)return;
+  function orbitParams(){const w=hero.clientWidth,h=hero.clientHeight;return{cx:w*0.5,cy:h*0.42,A:Math.min(w*0.34,360),B:Math.min(h*0.22,160)};}
+  function orbit(time,p){const s=Math.sin(time),c=Math.cos(time);const wobx=12*Math.sin(time*1.7+0.5);const woby=9*Math.sin(time*2.3+1.2);return{x:p.cx+p.A*s+wobx,y:p.cy+p.B*s*c+woby};}
+  function followEnv(c){return 1+0.4*Math.sin(c*0.45);}
+  function idleEnv(c){const slow=0.65+0.35*Math.sin(c*0.42);const dart=Math.max(0,Math.sin(c*0.27+1.1)-0.55)*2.6;return slow+dart;}
+  let t=-1.2,clock=0;const init=orbitParams();
+  let beeX=init.cx,beeY=init.cy,prevX=beeX,prevY=beeY,beeAngle=0;
+  let mouseX=null,mouseY=null;
+  const hexElems=document.querySelectorAll('.cluster .hex');
+  const BASE_LERP_FOLLOW=0.014,BASE_LERP_IDLE=0.010,ANGLE_LERP=0.09;
+  hero.addEventListener('mousemove',(e)=>{const r=hero.getBoundingClientRect();mouseX=e.clientX-r.left;mouseY=e.clientY-r.top;});
+  hero.addEventListener('mouseleave',()=>{mouseX=null;mouseY=null;});
+  hero.addEventListener('touchmove',(e)=>{const r=hero.getBoundingClientRect();const tch=e.touches[0];if(tch){mouseX=tch.clientX-r.left;mouseY=tch.clientY-r.top;}},{passive:true});
+  hero.addEventListener('touchend',()=>{mouseX=null;mouseY=null;});
+  let last=performance.now();
+  function frame(now){
+    const dt=Math.min(0.05,(now-last)/1000);last=now;clock+=dt;
+    const following=(mouseX!==null);
+    const env=following?followEnv(clock):idleEnv(clock);
+    t+=dt*0.32*(following?1:env);
+    const p=orbitParams();let tx,ty;
+    if(following){tx=mouseX;ty=mouseY;}else{const o=orbit(t,p);tx=o.x;ty=o.y;}
+    const baseLerp=following?BASE_LERP_FOLLOW:BASE_LERP_IDLE;
+    const lerp=baseLerp*env;const k=1-Math.pow(1-lerp,dt*60);
+    beeX+=(tx-beeX)*k;beeY+=(ty-beeY)*k;
+    const vx=beeX-prevX,vy=beeY-prevY;
+    if(vx*vx+vy*vy>0.04){const target=Math.atan2(vy,vx);let d=target-beeAngle;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;beeAngle+=d*ANGLE_LERP;}
+    prevX=beeX;prevY=beeY;
+    const bob=Math.sin(now*0.006)*0.7;
+    bee.style.transform='translate('+(beeX-13).toFixed(2)+'px, '+(beeY-11+bob).toFixed(2)+'px) rotate('+beeAngle.toFixed(3)+'rad)';
+    const heroR=hero.getBoundingClientRect();
+    hexElems.forEach((h)=>{const r=h.getBoundingClientRect();const hcx=r.left-heroR.left+r.width/2;const hcy=r.top-heroR.top+r.height/2;const dx=beeX-hcx,dy=beeY-hcy;const trig=Math.min(r.width,r.height)/2+4;const inside=(dx*dx+dy*dy)<(trig*trig);if(inside){h.dataset.lastNear=String(now);if(!h.classList.contains('visited'))h.classList.add('visited');}else if(h.dataset.lastNear){if(now-parseFloat(h.dataset.lastNear)>700){h.classList.remove('visited');delete h.dataset.lastNear;}}});
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* fade hint */
+(function(){
+  const hint=document.getElementById('hint');let faded=false;
+  window.addEventListener('scroll',()=>{if(!faded&&window.scrollY>60){faded=true;hint.style.opacity='0';setTimeout(()=>hint.style.display='none',600);}},{passive:true});
+})();
+
+/* Scroll-triggered fade-in */
+(function(){
+  const targets=document.querySelectorAll('.fade-in, section.sec');
+  if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('in-view'));return;}
+  const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  targets.forEach(el=>io.observe(el));
+})();
+
+/* Click ripple + pulse */
+(function(){
+  const items=document.querySelectorAll('.ts-item, .vendor-cell');
+  items.forEach(el=>{
+    el.addEventListener('click',(e)=>{
+      if(e.target.closest('a'))return;
+      el.classList.remove('clicked');void el.offsetWidth;el.classList.add('clicked');
+      setTimeout(()=>el.classList.remove('clicked'),750);
+      const rect=el.getBoundingClientRect();
+      const ripple=document.createElement('span');ripple.className='ripple';
+      ripple.style.left=(e.clientX-rect.left)+'px';ripple.style.top=(e.clientY-rect.top)+'px';
+      el.appendChild(ripple);
+      setTimeout(()=>ripple.remove(),720);
+    });
+  });
+})();
+</script>
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/cards/card-cms.js"></script>
+</body>
+</html>

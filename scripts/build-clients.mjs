@@ -17,6 +17,11 @@ const outDir = path.join(rootDir, '_site');
 const strictFetch = process.env.STRICT_SHEET_FETCH === '1';
 
 const EDITORIAL_THEMES = new Set(['cinematic', 'minimal', 'nature', 'romantic', 'vintage']);
+const CARD_TEMPLATES = new Set([
+  'card06', 'card07a', 'card07b', 'card09',
+  'card11a', 'card11b', 'card11c', 'card11d', 'card11e',
+  'card13', 'card14', 'card14-dark', 'card15', 'card16', 'card17'
+]);
 
 function computeBuildHash(files) {
   const hash = crypto.createHash('sha256');
@@ -261,6 +266,23 @@ function buildEditorialHtml({ editorialHtml, template, client, baseUrl, resolved
   return applyMetaTags(html, { pageUrl: `${baseUrl}/w/${client.slug}/`, resolvedMeta });
 }
 
+function buildCardHtml({ cardHtml, client, baseUrl, resolvedMeta, configObj, buildHash }) {
+  let html = cardHtml;
+  html = html.replace(
+    'href="../../templates/cards/card-cms.css"',
+    `href="../../templates/cards/card-cms.css?v=${buildHash}"`
+  );
+  html = html.replace(
+    'src="../../templates/cards/card-cms.js"',
+    `src="../../templates/cards/card-cms.js?v=${buildHash}"`
+  );
+
+  const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
+  html = html.replace('<script>window.WEDDING_CONFIG = {};</script>', configInline);
+
+  return applyMetaTags(html, { pageUrl: `${baseUrl}/w/${client.slug}/`, resolvedMeta });
+}
+
 async function main() {
   const buildHash = computeBuildHash([
     'styles.css',
@@ -271,7 +293,9 @@ async function main() {
     'templates/editorial/themes/minimal.css',
     'templates/editorial/themes/nature.css',
     'templates/editorial/themes/romantic.css',
-    'templates/editorial/themes/vintage.css'
+    'templates/editorial/themes/vintage.css',
+    'templates/cards/card-cms.css',
+    'templates/cards/card-cms.js'
   ]);
 
   const registry = JSON.parse(fs.readFileSync(path.join(rootDir, 'clients.json'), 'utf8'));
@@ -290,6 +314,10 @@ async function main() {
     .replace('src="./app.js"', `src="./app.js?v=${buildHash}"`);
   fs.writeFileSync(path.join(outDir, 'index.html'), rootIndexHtml, 'utf8');
 
+  // 21-template catalog showroom at /catalog/
+  fs.mkdirSync(path.join(outDir, 'catalog'), { recursive: true });
+  fs.copyFileSync(path.join(rootDir, 'catalog.html'), path.join(outDir, 'catalog/index.html'));
+
   for (const file of ['styles.css', 'app.js', 'config.js']) {
     fs.copyFileSync(path.join(rootDir, file), path.join(outDir, file));
   }
@@ -301,6 +329,11 @@ async function main() {
   fs.copyFileSync(path.join(rootDir, 'templates/editorial/base.css'), path.join(outDir, 'templates/editorial/base.css'));
   fs.copyFileSync(path.join(rootDir, 'templates/editorial/editorial-app.js'), path.join(outDir, 'templates/editorial/editorial-app.js'));
   fs.cpSync(path.join(rootDir, 'templates/editorial/themes'), path.join(outDir, 'templates/editorial/themes'), { recursive: true });
+
+  // Copy interactive card CMS assets (skip raw template HTML copies in _site/templates/cards/)
+  fs.mkdirSync(path.join(outDir, 'templates/cards'), { recursive: true });
+  fs.copyFileSync(path.join(rootDir, 'templates/cards/card-cms.css'), path.join(outDir, 'templates/cards/card-cms.css'));
+  fs.copyFileSync(path.join(rootDir, 'templates/cards/card-cms.js'), path.join(outDir, 'templates/cards/card-cms.js'));
 
   const today = new Date().toISOString().slice(0, 10);
   const summary = [];
@@ -351,6 +384,7 @@ async function main() {
 
     const chosenTemplate = String(client.template || sheetSettings.template || 'scrapbook').trim().toLowerCase();
     const isEditorial = EDITORIAL_THEMES.has(chosenTemplate);
+    const isCard = CARD_TEMPLATES.has(chosenTemplate);
 
     if (mode === 'snapshot') {
       fs.writeFileSync(path.join(clientDir, 'data.json'), JSON.stringify(snapshotData, null, 2), 'utf8');
@@ -369,7 +403,8 @@ async function main() {
     const configObj = {
       ASSET_BASE: '../../assets/web/',
       THEME_BASE: '../../templates/editorial/themes/',
-      THEME: isEditorial ? chosenTemplate : 'scrapbook',
+      THEME: isEditorial ? chosenTemplate : (isCard ? chosenTemplate : 'scrapbook'),
+      TEMPLATE_ID: chosenTemplate,
       SHOW_DEMO_SWITCHER: Boolean(client.showDemoSwitcher),
       CACHE_BUST: buildHash,
       CLIENT_SLUG: slug,
@@ -377,24 +412,37 @@ async function main() {
       DATA_URL: mode === 'snapshot' ? './data.json' : ''
     };
 
-    const clientHtml = isEditorial
-      ? buildEditorialHtml({
-          editorialHtml: editorialTemplateHtml,
-          template: chosenTemplate,
-          client,
-          baseUrl,
-          resolvedMeta,
-          configObj,
-          buildHash
-        })
-      : buildScrapbookHtml({
-          templateHtml: scrapbookTemplateHtml,
-          client,
-          baseUrl,
-          resolvedMeta,
-          configObj,
-          buildHash
-        });
+    let clientHtml;
+    if (isEditorial) {
+      clientHtml = buildEditorialHtml({
+        editorialHtml: editorialTemplateHtml,
+        template: chosenTemplate,
+        client,
+        baseUrl,
+        resolvedMeta,
+        configObj,
+        buildHash
+      });
+    } else if (isCard) {
+      const cardHtml = fs.readFileSync(path.join(rootDir, `templates/cards/${chosenTemplate}.html`), 'utf8');
+      clientHtml = buildCardHtml({
+        cardHtml,
+        client,
+        baseUrl,
+        resolvedMeta,
+        configObj,
+        buildHash
+      });
+    } else {
+      clientHtml = buildScrapbookHtml({
+        templateHtml: scrapbookTemplateHtml,
+        client,
+        baseUrl,
+        resolvedMeta,
+        configObj,
+        buildHash
+      });
+    }
 
     fs.writeFileSync(path.join(clientDir, 'index.html'), clientHtml, 'utf8');
     summary.push({ slug, template: chosenTemplate, mode, status: 'active', guests: guestsCount, url: `${baseUrl}/w/${slug}/` });

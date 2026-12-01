@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>21 款商業婚禮網站版型總覽 · JM Wedding Studio</title>
+  <meta name="description" content="一份 Google 試算表共用 21 款婚禮網站版型，含手繪復古拼貼、全螢幕編輯誌與 15 款互動視覺喜帖，全系列內建 29 桌互動座位圖與賓客 RSVP 表單。" />
+  <meta property="og:title" content="21 款商業婚禮網站版型總覽" />
+  <meta property="og:description" content="1 份 Google 試算表驅動 21 款可商用婚禮網站版型｜即時互動座位圖、RSVP 與 LINE 分享專屬網址" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/hero-family-portrait.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F1;
+      --surface: #FFFDF8;
+      --ink: #1F1B18;
+      --muted: #6E655D;
+      --gold: #A67B38;
+      --burgundy: #730F0F;
+      --border: rgba(31, 27, 24, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter Tight', 'Noto Sans TC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+    }
+
+    /* Hero */
+    .catalog-hero {
+      padding: clamp(48px, 8vw, 88px) 0 clamp(32px, 5vw, 52px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      max-width: 680px;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .value-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--ink);
+      padding-top: 8px;
+    }
+
+    .value-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .value-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Quick Filter Bar */
+    .filter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 20px 0 8px;
+    }
+
+    .filter-link {
+      padding: 7px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-link:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Sections */
+    .collection {
+      padding: clamp(36px, 6vw, 56px) 0 16px;
+    }
+
+    .col-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .col-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .col-count {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 34px rgba(31, 27, 24, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      background: rgba(166, 123, 56, 0.12);
+      color: #6B4D1E;
+      border: 1px solid rgba(166, 123, 56, 0.28);
+    }
+
+    .swatches {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .card-en {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 10px;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12.5px;
+      letter-spacing: 0.18em;
+      font-weight: 500;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .preview-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .catalog-footer {
+      margin-top: 56px;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="catalog-hero">
+    <div class="container">
+      <p class="eyebrow">JM Wedding Studio · 21 Commercial Templates</p>
+      <h1 class="hero-title">全系列 21 款可商用婚禮網站版型展示館</h1>
+      <p class="hero-sub">
+        同一套 Google 試算表後台即刻切換 21 種風格。每款皆支援新人照片抽換、活動流程、Formspree 出席回覆、29 桌互動座位平面圖與獨立 LINE 預覽網址。
+      </p>
+      <div class="value-strip">
+        <span class="value-item"><span class="value-dot"></span>一份試算表共用全部 21 款版型</span>
+        <span class="value-item"><span class="value-dot"></span>內建 29 桌互動座位搜尋 &amp; 平面圖</span>
+        <span class="value-item"><span class="value-dot"></span>獨立客戶專屬網址 <code>/w/&lt;slug&gt;/</code></span>
+        <span class="value-item"><span class="value-dot"></span>客製化 LINE OG 分享縮圖與標題</span>
+      </div>
+      <nav class="filter-nav" aria-label="版型分類">
+        <a class="filter-link" href="#col-scrapbook">復古手工紙拼貼（1 款）</a>
+        <a class="filter-link" href="#col-editorial">全螢幕婚紗編輯誌（5 款）</a>
+        <a class="filter-link" href="#col-cards">高互動視覺特效喜帖（15 款）</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Collection 1: Scrapbook -->
+    <section class="collection" id="col-scrapbook">
+      <div class="col-header">
+        <h2 class="col-title">Collection 1 · 復古手工紙拼貼喜帖</h2>
+        <span class="col-count">1 Template</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="code-badge">scrapbook</span>
+              <span class="swatches"><span class="swatch" style="background:#730F0F"></span><span class="swatch" style="background:#E5D4BB"></span><span class="swatch" style="background:#C89D4C"></span></span>
+            </div>
+            <h3 class="card-title">勃艮第手工紙 ＆ 羊皮紙拼貼</h3>
+            <p class="card-en">Vintage Paper Collage</p>
+            <p class="card-desc">拍立得拍貼、蕾絲信封、押花郵票與手寫體排版的經典實體喜帖質感，完整收錄亮點設施與交通指引。</p>
+          </div>
+          <a class="preview-btn" href="../w/josh-mina/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Collection 2: Editorial -->
+    <section class="collection" id="col-editorial">
+      <div class="col-header">
+        <h2 class="col-title">Collection 2 · 全螢幕婚紗編輯誌</h2>
+        <span class="col-count">5 Themes</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="code-badge">cinematic</span>
+              <span class="swatches"><span class="swatch" style="background:#FAF7F0"></span><span class="swatch" style="background:#111111"></span><span class="swatch" style="background:#B5462A"></span></span>
+            </div>
+            <h3 class="card-title">電影雜誌象牙紅</h3>
+            <p class="card-en">Cinematic Ivory &amp; Coral</p>
+            <p class="card-desc">Vogue 封面感全螢幕主視覺、即時間距倒數、橫滑相簿燈箱與燒陶紅細膩留白。</p>
+          </div>
+          <a class="preview-btn" href="../w/cinematic-demo/?theme=cinematic"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="code-badge">minimal</span>
+              <span class="swatches"><span class="swatch" style="background:#1A1A1C"></span><span class="swatch" style="background:#F5F1EA"></span><span class="swatch" style="background:#C9A961"></span></span>
+            </div>
+            <h3 class="card-title">深夜極簡黑白金</h3>
+            <p class="card-en">Editorial Noir</p>
+            <p class="card-desc">沉穩炭黑畫布搭配黃銅金細線與黑白雜誌濾鏡相簿，呈現精品時尚誌夜晚氛圍。</p>
+          </div>
+          <a class="preview-btn" href="../w/cinematic-demo/?theme=minimal"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="code-badge">nature</span>
+              <span class="swatches"><span class="swatch" style="background:#F4EFE6"></span><span class="swatch" style="background:#7B7D5C"></span><span class="swatch" style="background:#3A3530"></span></span>
+            </div>
+            <h3 class="card-title">燕麥森系橄欖綠</h3>
+            <p class="card-en">Botanical Cream</p>
+            <p class="card-desc">自然亞麻紋理搭配橄欖枝分隔裝飾與襯線字體，最適合戶外莊園與森林系婚禮。</p>
+          </div>
+          <a class="preview-btn" href="../w/cinematic-demo/?theme=nature"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="code-badge">romantic</span>
+              <span class="swatches"><span class="swatch" style="background:#F2E8E2"></span><span class="swatch" style="background:#9B6B6B"></span><span class="swatch" style="background:#4A3640"></span></span>
+            </div>
+            <h3 class="card-title">香檳玫瑰古典詩意</h3>
+            <p class="card-en">Dusty Rose</p>
+            <p class="card-desc">柔和乾燥玫瑰霧粉色調與花飾徽章，展現法式浪漫與溫柔抒情節奏。</p>
+          </div>
+          <a class="preview-btn" href="../w/cinematic-demo/?theme=romantic"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="code-badge">vintage</span>
+              <span class="swatches"><span class="swatch" style="background:#0E1F2C"></span><span class="swatch" style="background:#D4AF37"></span><span class="swatch" style="background:#F0E6D2"></span></span>
+            </div>
+            <h3 class="card-title">午夜藏青金箔爵士</h3>
+            <p class="card-en">Deco Midnight</p>
+            <p class="card-desc">大亨小傳 Art Deco 幾何金線框飾與午夜深藍底色，奢華晚宴婚禮首選。</p>
+          </div>
+          <a class="preview-btn" href="../w/cinematic-demo/?theme=vintage"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Collection 3: Bespoke Interactive Card Sites -->
+    <section class="collection" id="col-cards">
+      <div class="col-header">
+        <h2 class="col-title">Collection 3 · 高互動視覺特效喜帖網站</h2>
+        <span class="col-count">15 Interactive Cards</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card06</span><span class="swatches"><span class="swatch" style="background:#FDF9F0"></span><span class="swatch" style="background:#C8852C"></span><span class="swatch" style="background:#3D2A15"></span></span></div>
+            <h3 class="card-title">蜂巢蜜語</h3>
+            <p class="card-en">Bee With Me · Honeycomb</p>
+            <p class="card-desc">蜜蜂跟隨游標 8 字飛行互動、六邊形蜂巢照片群與暖金色調。</p>
+          </div>
+          <a class="preview-btn" href="../w/card06/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card07a</span><span class="swatches"><span class="swatch" style="background:#F0EEE9"></span><span class="swatch" style="background:#B09068"></span><span class="swatch" style="background:#2B2723"></span></span></div>
+            <h3 class="card-title">白紗漸層 A</h3>
+            <p class="card-en">Silk Gradient Editorial</p>
+            <p class="card-desc">極致白紗柔焦漸層過渡與偏右構圖，乾淨俐落的精品卡片排版。</p>
+          </div>
+          <a class="preview-btn" href="../w/card07a/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card07b</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B09068"></span><span class="swatch" style="background:#2B2723"></span></span></div>
+            <h3 class="card-title">雙幕交互對調 B</h3>
+            <p class="card-en">Interactive Split Swap</p>
+            <p class="card-desc">滑鼠移動時文字白底區與滿版照片優雅左右換位，互動驚喜感十足。</p>
+          </div>
+          <a class="preview-btn" href="../w/card07b/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card09</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#2B2723"></span></span></div>
+            <h3 class="card-title">三聯畫框寫真</h3>
+            <p class="card-en">Triptych Gallery</p>
+            <p class="card-desc">三道修長直幅攝影欄並排律動，可同時展示多組造型與婚紗細節。</p>
+          </div>
+          <a class="preview-btn" href="../w/card09/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card11a</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#BFA878"></span><span class="swatch" style="background:#2B2723"></span></span></div>
+            <h3 class="card-title">黑膠唱片封面流</h3>
+            <p class="card-en">Vinyl Coverflow</p>
+            <p class="card-desc">3D 立體景深黑膠封套橫向切換動效，像翻閱你們的愛情音樂專輯。</p>
+          </div>
+          <a class="preview-btn" href="../w/card11a/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card11b</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#1D1C1A"></span><span class="swatch" style="background:#BFA878"></span></span></div>
+            <h3 class="card-title">旋轉黑膠轉盤</h3>
+            <p class="card-en">Rotatable Vinyl Side</p>
+            <p class="card-desc">手指／滑鼠可直接撥轉右側半圓黑膠唱片軸心並點擊照片放大賞析。</p>
+          </div>
+          <a class="preview-btn" href="../w/card11b/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card11c</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#1D1C1A"></span><span class="swatch" style="background:#BFA878"></span></span></div>
+            <h3 class="card-title">穹頂黑膠拱門</h3>
+            <p class="card-en">Vinyl Overhead Dome</p>
+            <p class="card-desc">正上方對稱旋轉唱片穹頂構圖，古典與復古唱片浪漫兼具。</p>
+          </div>
+          <a class="preview-btn" href="../w/card11c/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card11d</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#4A4238"></span></span></div>
+            <h3 class="card-title">穹頂摩天輪相框</h3>
+            <p class="card-en">Ferris Wheel Dome</p>
+            <p class="card-desc">金屬輪框、細鋼索輻條與懸垂婚紗座艙相框，可拖曳旋轉的遊樂園詩篇。</p>
+          </div>
+          <a class="preview-btn" href="../w/card11d/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card11e</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#4A4238"></span></span></div>
+            <h3 class="card-title">側弦摩天輪</h3>
+            <p class="card-en">Ferris Wheel Half-Arch</p>
+            <p class="card-desc">右緣露出的金色機械巨輪弧線搭配左側編輯排版，留白比例恰到好處。</p>
+          </div>
+          <a class="preview-btn" href="../w/card11e/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card13</span><span class="swatches"><span class="swatch" style="background:#FFFEFA"></span><span class="swatch" style="background:#C4A87C"></span><span class="swatch" style="background:#2B2723"></span></span></div>
+            <h3 class="card-title">手寫拍立得疊影</h3>
+            <p class="card-en">Handwritten Polaroid Deck</p>
+            <p class="card-desc">帶手寫年份日期的立體拍立得疊卡，可互動翻閱每張回憶快照。</p>
+          </div>
+          <a class="preview-btn" href="../w/card13/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card14</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8A070"></span><span class="swatch" style="background:#2B2723"></span></span></div>
+            <h3 class="card-title">35mm 復古底片膠卷</h3>
+            <p class="card-en">Lightroom Filmstrip</p>
+            <p class="card-desc">齒孔膠卷軌道隨視覺移動滑動，清爽米白底襯托婚紗紀實影像。</p>
+          </div>
+          <a class="preview-btn" href="../w/card14/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card14-dark</span><span class="swatches"><span class="swatch" style="background:#0E0E0E"></span><span class="swatch" style="background:#BFA878"></span><span class="swatch" style="background:#F5F2EA"></span></span></div>
+            <h3 class="card-title">暗房銀鹽底片</h3>
+            <p class="card-en">Darkroom Filmstrip</p>
+            <p class="card-desc">深曜石暗房氛圍加上燙金細節，全站座位圖與 RSVP 自動適配深色質感。</p>
+          </div>
+          <a class="preview-btn" href="../w/card14-dark/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card15</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#2B2723"></span></span></div>
+            <h3 class="card-title">金色L角框幻燈片</h3>
+            <p class="card-en">Corner Bracket Carousel</p>
+            <p class="card-desc">精簡俐落的四角金色定位線搭配自動淡入切換的精品寫真畫框。</p>
+          </div>
+          <a class="preview-btn" href="../w/card15/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card16</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#FFFFFF"></span><span class="swatch" style="background:#B8893F"></span></span></div>
+            <h3 class="card-title">雙幕獨立滑動窗</h3>
+            <p class="card-en">Dual Curtain Split</p>
+            <p class="card-desc">左右兩幅照片各自交錯滑動，中央留駐經典垂直喜帖宣言帶。</p>
+          </div>
+          <a class="preview-btn" href="../w/card16/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="code-badge">card17</span><span class="swatches"><span class="swatch" style="background:#FAF9F7"></span><span class="swatch" style="background:#B8893F"></span><span class="swatch" style="background:#2B2723"></span></span></div>
+            <h3 class="card-title">對角幾何斜切交換</h3>
+            <p class="card-en">Diagonal Plane Swap</p>
+            <p class="card-desc">極具現代建築線條感的對角分割構圖，滑過時畫面與文案靈動切換。</p>
+          </div>
+          <a class="preview-btn" href="../w/card17/"><span>互動預覽</span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="catalog-footer">
+    JM Wedding Studio · Unified 6-Tab Google Sheet CMS · 21 Commercial Wedding Templates
+  </footer>
+</body>
+</html>

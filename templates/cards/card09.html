@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Alex &amp; Emma's Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#faf9f7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* HERO — card scaled to viewport */
+.hero{
+  position:relative;
+  width:100%;
+  display:flex;align-items:center;justify-content:center;
+  background:#faf9f7;
+  overflow:hidden;
+}
+.card-stage{
+  width:480px;
+  height:680px;
+  position:relative;
+  transform-origin:center center;
+}
+
+/* Card's own CSS (scoped to .card-stage) */
+
+
+
+
+.card-stage .card{width:480px;height:680px;background:#faf9f7;position:relative;overflow:hidden;
+  box-shadow:0 8px 60px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.04);
+  animation:cardIn 1.4s ease both}
+
+@keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeU{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeD{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* === #1 directional slide-in entrance for the three cells === */
+@keyframes slideInL{from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:translateX(0)}}
+@keyframes slideInT{from{opacity:0;transform:translateY(-30px)} to{opacity:1;transform:translateY(0)}}
+@keyframes slideInR{from{opacity:0;transform:translateX(30px)}  to{opacity:1;transform:translateX(0)}}
+
+.card-stage .content{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;padding:46px 36px}
+
+/* header */
+.card-stage .mono{font-family:'Spectral',serif;font-size:20px;letter-spacing:8px;color:#1a1a1a;margin-bottom:6px;animation:fadeD 1s ease 0.3s both}
+.card-stage .mono .slash{color:#c8aa78;margin:0 2px}
+.card-stage .label{font-size:7px;letter-spacing:4px;text-transform:uppercase;color:#bbb;font-weight:200;margin-bottom:18px;animation:fadeD 1s ease 0.4s both}
+
+/* triptych */
+.card-stage .photos-row{display:flex;justify-content:center;gap:14px;margin-bottom:22px}
+
+/* outer wrapper handles entrance animation; inner cell handles hover transforms */
+.card-stage .cell-wrap{display:block}
+.card-stage .cell-wrap.cell-a{animation:slideInL .9s ease .55s both}
+.card-stage .cell-wrap.cell-b{animation:slideInT .9s ease .70s both}
+.card-stage .cell-wrap.cell-c{animation:slideInR .9s ease .85s both}
+
+.card-stage .photo-cell{
+  width:124px;height:240px;
+  overflow:hidden;
+  border:1px solid #e0ddd8;
+  position:relative;
+  background:#f5f3ee;
+  transition:transform .35s cubic-bezier(.4,0,.2,1), opacity .35s ease;
+  will-change:transform,opacity;
+  cursor:pointer;
+}
+/* === #7 hover focus: row hovered → dim all; hovered cell → bright + scale === */
+.card-stage .photos-row:hover .photo-cell{opacity:.45}
+.card-stage .cell-wrap:hover .photo-cell{opacity:1;transform:scale(1.06);z-index:2}
+
+/* === #5 zigzag photo transitions: JS sets transform/opacity inline === */
+.card-stage .photo-cell img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;
+  transition:transform .8s cubic-bezier(.4,0,.2,1), opacity .55s ease;
+  will-change:transform,opacity;
+  user-select:none;-webkit-user-drag:none;
+}
+
+/* names + below */
+.card-stage .names{font-family:'Spectral',serif;font-size:22px;letter-spacing:5px;color:#1a1a1a;text-align:center;animation:fadeU 1s ease 0.95s both}
+.card-stage .names .amp{color:#c8aa78;margin:0 6px;font-size:18px}
+.card-stage .invite{font-size:7px;letter-spacing:4px;text-transform:uppercase;color:#aaa;font-weight:200;margin:6px 0 16px;animation:fadeU 1s ease 1.05s both}
+.card-stage .date-row{display:flex;align-items:center;gap:0;margin-bottom:12px;animation:fadeU 1s ease 1.15s both}
+.card-stage .dc{text-align:center;padding:2px 14px;font-family:'Spectral',serif;font-size:18px;color:#1a1a1a;position:relative}
+.card-stage .dc+.dc::before{content:'';position:absolute;left:0;top:10%;height:80%;width:1px;background:#d4d0cb}
+.card-stage .details{text-align:center;animation:fadeU 1s ease 1.25s both}
+.card-stage .details p{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:#aaa;font-weight:200;line-height:2}
+.card-stage .accent{color:#c8aa78;margin-top:6px;font-size:7px;letter-spacing:4px;text-transform:uppercase;font-weight:200;animation:fadeU 1s ease 1.35s both}
+
+
+/* Content section styles */
+
+@keyframes fadeU{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ripple{from{transform:scale(0);opacity:.7}to{transform:scale(28);opacity:0}}
+
+/* CONTENT SECTIONS */
+.content{position:relative;background:#faf9f7;color:#1a1a1a}
+section.sec{position:relative;padding:clamp(56px,7vw,86px) 24px;animation:fadeU 1s ease both}
+section.sec.alt{background:#f5f3ee}
+.sec-inner{max-width:660px;margin:0 auto;position:relative;z-index:2}
+
+.sec-head{text-align:center;margin-bottom:50px}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:300;font-size:11px;letter-spacing:7px;color:#c8aa78;text-transform:uppercase;margin-bottom:18px}
+.sec-eyebrow::before,.sec-eyebrow::after{content:'';width:22px;height:1px;background:#c8aa78}
+.sec-title{font-family:'Spectral',serif;font-weight:400;font-size:clamp(34px,5vw,54px);color:#1a1a1a;line-height:1.15;letter-spacing:3px;margin-bottom:10px}
+.sec-title em{font-family:'Spectral',serif;font-style:italic;color:#c8aa78;font-weight:400;position:relative;display:inline-block;letter-spacing:1px}
+.sec-title em::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:1px;background:#c8aa78;transform:scaleX(0);transform-origin:left center;transition:transform 1s cubic-bezier(.4,0,.2,1) .4s}
+.sec.in-view .sec-title em::after{transform:scaleX(1)}
+.sec-sub{font-family:'Spectral',serif;font-style:italic;font-size:14px;letter-spacing:7px;color:#888}
+
+.sec-divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:42px auto 0;max-width:200px;opacity:0;transition:opacity 1s ease .5s}
+.sec.in-view .sec-divider{opacity:1}
+.sec-divider .ln{flex:1;height:1px;background:linear-gradient(to var(--dir,right),transparent,#c8aa78)}
+.sec-divider .ln.r{--dir:left}
+.sec-divider .dot-c{width:6px;height:6px;background:#c8aa78;border-radius:50%}
+
+.intro-body{position:relative;max-width:540px;margin:0 auto;text-align:center;padding:18px 30px;color:#1a1a1a}
+.intro-body p{font-size:15px;line-height:2.1;margin-bottom:16px}
+.intro-body p:last-of-type{margin-bottom:0}
+.intro-sign{margin-top:46px;display:flex;align-items:center;justify-content:center;gap:16px;font-family:'Spectral',serif;font-style:italic;font-size:22px;color:#c8aa78;letter-spacing:2px}
+.intro-sign::before,.intro-sign::after{content:'';width:36px;height:1px;background:#c8aa78}
+
+.schedule-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:840px;margin:0 auto}
+.ts-item{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:24px 16px 20px;background:#fffdf6;border:1px solid #e3dfd9;text-align:center;transition:transform .35s,box-shadow .35s,border-color .35s}
+.sched-icon{width:30px;height:30px;margin-bottom:8px;color:#c8aa78;opacity:.65;display:flex;align-items:center;justify-content:center;transition:opacity .35s,transform .55s}
+.sched-icon svg{width:100%;height:100%;display:block}
+.ts-item:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,0.08);border-color:#c8aa78}
+.ts-item:hover .sched-icon{opacity:1;transform:rotate(8deg) scale(1.1)}
+.ts-time{font-family:'Spectral',serif;font-style:italic;font-size:13px;color:#c8aa78;letter-spacing:1.5px}
+.ts-label{font-family:'Spectral',serif;font-style:italic;font-size:24px;color:#1a1a1a;line-height:1.15;letter-spacing:2px;transition:color .3s}
+.ts-en{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#aaa;margin-top:2px}
+.ts-item:hover .ts-label{color:#c8aa78}
+
+.rsvp-card{position:relative;max-width:520px;margin:0 auto;background:#fffdf6;padding:48px 38px 40px;box-shadow:0 16px 48px rgba(0,0,0,0.07);border:1px solid #e3dfd9}
+.rsvp-card-head{text-align:center;margin-bottom:28px;font-family:'Spectral',serif;font-style:italic;font-size:18px;color:#c8aa78;letter-spacing:2px;display:flex;align-items:center;justify-content:center;gap:12px}
+.rsvp-card-head::before,.rsvp-card-head::after{content:'';width:28px;height:1px;background:#c8aa78}
+
+.form{display:flex;flex-direction:column;gap:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#888;transition:color .3s}
+.field label .opt{color:#c8aa78;margin-left:8px;letter-spacing:0;text-transform:none;font-size:11px;font-family:'Spectral',serif;font-style:italic;opacity:.8}
+.field input,.field select{padding:10px 2px;border:none;border-bottom:1px solid #d4d0cb;background:transparent;font-family:inherit;color:#1a1a1a;outline:none;transition:border-color .25s;font-size:16px;font-weight:300;width:100%}
+.field input:focus,.field select:focus{border-bottom-color:#c8aa78}
+.field:focus-within label{color:#c8aa78}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23c8aa78' fill='none' stroke-width='1'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:14px}
+.contact-group{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:end}
+.submit{margin-top:18px;min-height:54px;padding:14px;border:none;cursor:pointer;background:transparent;color:#1a1a1a;border:1px solid #c8aa78;font-family:'Spectral',serif;font-style:italic;font-size:14px;letter-spacing:5px;text-transform:uppercase;transition:background .3s,color .3s,letter-spacing .3s;display:flex;align-items:center;justify-content:center}
+.submit:hover,.submit:focus{background:#c8aa78;color:#fff;outline:none;letter-spacing:6px}
+
+.vendor-honeycomb{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:720px;margin:0 auto}
+.vendor-cell{position:relative;background:#fffdf6;padding:30px 22px 22px;cursor:pointer;overflow:hidden;border:1px solid #e3dfd9;transition:background .35s,transform .35s,box-shadow .35s,border-color .35s}
+.vendor-cell::before{content:'';position:absolute;top:14px;left:22px;width:24px;height:1px;background:#c8aa78;transition:width .55s}
+.vendor-cell:hover::before{width:80px}
+.vendor-cell:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(0,0,0,0.10);border-color:#c8aa78}
+.vendor-cell .v-inner{display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:8px}
+.vendor-cell .v-icon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#c8aa78;border:1px solid #c8aa78;transition:transform .6s,background .35s,color .35s}
+.vendor-cell:hover .v-icon{transform:rotate(8deg);background:#c8aa78;color:#fff}
+.vendor-cell .v-icon svg{width:16px;height:16px;display:block}
+.vendor-cell .v-role{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#888}
+.vendor-cell .v-name{font-family:'Spectral',serif;font-style:italic;font-size:18px;color:#1a1a1a;line-height:1.25}
+.vendor-cell .v-name a{color:#1a1a1a;transition:color .25s;border-bottom:1px solid transparent}
+.vendor-cell:hover .v-name a{color:#c8aa78;border-bottom-color:#c8aa78}
+.vendor-cell .v-name .open-tag{color:#aaa;font-family:'Spectral',serif;font-style:italic;font-size:16px}
+
+footer{padding:50px 24px 64px;text-align:center;background:#f5f3ee;border-top:1px solid #e3dfd9}
+.footer-bee-row{display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.footer-bee-row .ln{width:160px;height:1px;background:#c8aa78}
+.footer-sign{font-family:'Spectral',serif;font-size:24px;color:#1a1a1a;letter-spacing:5px;margin-bottom:8px}
+.footer-sign .amp{color:#c8aa78;font-style:italic;margin:0 8px;font-size:.7em}
+.footer-cr{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#aaa;margin-top:14px}
+
+.fade-in{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.25,.46,.45,.94)}
+.fade-in.in-view{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.08s}.stagger-2{transition-delay:.18s}.stagger-3{transition-delay:.28s}.stagger-4{transition-delay:.38s}.stagger-5{transition-delay:.48s}.stagger-6{transition-delay:.58s}
+
+@media (max-width: 940px){
+  section.sec{padding:60px 18px}
+  .sec-head{margin-bottom:38px}
+  .sec-title{font-size:32px;letter-spacing:2px}
+  .sec-sub{font-size:12px;letter-spacing:5px}
+  .schedule-grid{grid-template-columns:1fr 1fr;gap:12px;max-width:360px}
+  .ts-item{padding:22px 12px 16px}
+  .ts-label{font-size:22px}
+  .ts-time{font-size:11px}
+  .sched-icon{width:26px;height:26px}
+  .rsvp-card{padding:36px 22px 32px}
+  .row2{grid-template-columns:1fr;gap:22px}
+  .contact-group{grid-template-columns:120px 1fr;gap:12px}
+  .vendor-honeycomb{grid-template-columns:1fr 1fr;gap:12px;max-width:380px}
+  .vendor-cell{padding:26px 16px 18px}
+  .vendor-cell .v-name{font-size:16px}
+  .vendor-cell .v-icon{width:30px;height:30px}
+  .vendor-cell .v-icon svg{width:14px;height:14px}
+  .intro-body{padding:14px 22px}
+}
+
+
+/* DESKTOP HERO — redesigned 2-column */
+.hero-desktop{position:relative;width:100%;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 80% 12%,#c8aa781a 0%,transparent 50%),radial-gradient(ellipse at 12% 92%,#c8aa7814 0%,transparent 45%),linear-gradient(170deg,#faf9f7 0%,#f5f3ee 100%);display:flex;align-items:center;justify-content:center;padding:60px 50px;overflow:hidden}
+.dh-grid{position:relative;display:grid;grid-template-columns:0.95fr 1.05fr;align-items:center;gap:60px;width:100%;max-width:1280px;z-index:2}
+
+.dh-text{display:flex;flex-direction:column;align-items:flex-start;gap:18px;animation:fadeU 1.1s ease .2s both}
+.dh-eyebrow{display:flex;align-items:center;gap:14px;font-family:'Sora',sans-serif;font-weight:300;font-size:11px;letter-spacing:8px;color:#c8aa78;text-transform:uppercase;margin-bottom:6px}
+.dh-eyebrow-ln{width:30px;height:1px;background:#c8aa78}
+.dh-name{font-family:'Spectral',serif;font-weight:400;font-size:clamp(56px,7.2vw,108px);line-height:.95;letter-spacing:5px;color:#1a1a1a;display:flex;flex-direction:column}
+.dh-name span{display:block}
+.dh-name .dh-amp{font-family:'Spectral',serif;font-style:italic;color:#c8aa78;font-size:.45em;margin:.06em 0 .04em .08em;letter-spacing:0}
+.dh-slogan{font-family:'Spectral',serif;font-style:italic;font-size:clamp(18px,1.8vw,24px);color:#1a1a1a;opacity:.85;letter-spacing:1px;margin-top:8px}
+.dh-divider{display:flex;align-items:center;gap:14px;margin:10px 0;width:100%;max-width:380px}
+.dh-divider span{flex:1;height:1px;background:#d4d0cb}
+.dh-divider i{width:6px;height:6px;background:#c8aa78;border-radius:50%;display:block}
+.dh-date{display:flex;align-items:center;gap:0;margin-top:6px}
+.dh-date .dc{padding:0 22px;text-align:center;position:relative}
+.dh-date .dc:not(:first-child)::before{content:'';position:absolute;left:0;top:12%;height:76%;width:1px;background:#d4d0cb}
+.dh-date .dc:first-child{padding-left:0}
+.dh-date .dc-num{font-family:'Spectral',serif;font-size:42px;color:#1a1a1a;letter-spacing:2px;line-height:1}
+.dh-date .dc-en{font-family:'Sora',sans-serif;font-size:9px;letter-spacing:5px;color:#c8aa78;margin-top:6px;text-transform:uppercase}
+.dh-venue{font-family:'Sora',sans-serif;font-size:11px;letter-spacing:4px;color:#1a1a1a;opacity:.75;margin-top:12px;text-transform:uppercase}
+.dh-accent{font-family:'Spectral',serif;font-style:italic;font-size:14px;color:#c8aa78;letter-spacing:5px;margin-top:6px;text-transform:uppercase}
+.dh-cta{margin-top:20px;display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border:1px solid #c8aa78;color:#1a1a1a;font-family:'Spectral',serif;font-style:italic;font-size:14px;letter-spacing:5px;text-transform:uppercase;transition:background .35s,color .35s,letter-spacing .35s;text-decoration:none}
+.dh-cta svg{width:16px;height:16px;transition:transform .35s}
+.dh-cta:hover{background:#c8aa78;color:#fff;letter-spacing:6px}
+.dh-cta:hover svg{transform:translateX(4px)}
+
+.dh-vis-wrap{position:relative;width:100%;height:min(86dvh,720px);max-height:86dvh;display:flex;align-items:center;justify-content:center;animation:fadeU 1.2s ease .35s both}
+
+.dh-scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-size:9px;letter-spacing:6px;color:#c8aa78;text-transform:uppercase;opacity:.7;animation:fadeU 1s ease 1.4s both}
+.dh-scroll-bar{display:block;width:1px;height:42px;background:linear-gradient(to bottom,#c8aa78 30%,transparent 100%);animation:dhHint 2.2s ease infinite}
+@keyframes dhHint{0%{transform:translateY(-6px);opacity:.4}50%{opacity:1}100%{transform:translateY(6px);opacity:.4}}
+
+
+.dh-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:520px;padding:30px 10px;height:fit-content}
+.dh-col{display:flex;flex-direction:column;gap:14px}
+.dh-col.offset{padding-top:46px}
+.dh-col img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;box-shadow:0 12px 36px rgba(0,0,0,.10)}
+.dh-mosaic .dh-col img:nth-child(2){aspect-ratio:1/1}
+.dh-mosaic .dh-col.offset img:nth-child(3){aspect-ratio:1/1}
+
+
+/* Hide desktop hero on mobile; hide mobile hero on desktop */
+@media (max-width: 940px){
+  .hero-desktop{display:none}
+}
+@media (min-width: 941px){
+  .hero.hero-mobile{display:none}
+}
+
+</style>
+  <meta name="description" content="線上婚禮喜帖與互動座位查詢" />
+  <meta property="og:title" content="Wedding Invitation" />
+  <meta property="og:description" content="線上婚禮喜帖與互動座位查詢" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/hero-family-portrait.jpg" />
+  <link rel="stylesheet" href="../../templates/cards/card-cms.css" />
+</head>
+<body>
+
+
+<header class="hero-desktop" id="heroDesktop">
+  <div class="dh-grid">
+    <div class="dh-text">
+      <div class="dh-eyebrow"><span class="dh-eyebrow-ln"></span><span>WITH JOY</span><span class="dh-eyebrow-ln"></span></div>
+      <h1 class="dh-name"><span>ALEX</span><span class="dh-amp">&amp;</span><span>EMMA</span></h1>
+      <div class="dh-slogan">Two stories, one chapter</div>
+      <div class="dh-divider"><span></span><i></i><span></span></div>
+      <div class="dh-date">
+        <div class="dc"><div class="dc-num">12</div><div class="dc-en">DEC</div></div>
+        <div class="dc"><div class="dc-num">12</div><div class="dc-en">SAT</div></div>
+        <div class="dc"><div class="dc-num">25</div><div class="dc-en">2026</div></div>
+      </div>
+      <div class="dh-venue">5:30 PM &nbsp;·&nbsp; Taipei Marriott Hotel &nbsp;·&nbsp; Taipei</div>
+      <div class="dh-accent">Reception to follow</div>
+      <a href="#rsvp" class="dh-cta"><span>Reply With a Yes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></a>
+    </div>
+    <div class="dh-vis-wrap">
+      
+<div class="dh-visual dh-mosaic">
+  <div class="dh-col">
+    <img data-card-photo="0" src="../../assets/web/gallery-2.jpg" style="object-position:center 25%">
+    <img data-card-photo="1" src="../../assets/web/gallery-1.jpg" style="object-position:center 25%">
+  </div>
+  <div class="dh-col offset">
+    <img data-card-photo="2" src="../../assets/web/gallery-3.jpg" style="object-position:center 35%">
+    <img data-card-photo="3" src="../../assets/web/gallery-4.jpg" style="object-position:center 25%">
+    <img data-card-photo="4" src="../../assets/web/hero-family-portrait.jpg" style="object-position:left 30%">
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="dh-scroll-hint" aria-hidden="true">
+    <span>SCROLL</span><span class="dh-scroll-bar"></span>
+  </div>
+</header>
+
+<header class="hero hero-mobile" id="heroMobile">
+  <div class="card-stage" id="cardStage">
+    <div class="card">
+  <div class="content">
+    <div class="mono">R <span class="slash">/</span> Y</div>
+    <div class="label">Together with their families</div>
+
+    <div class="photos-row">
+      <div class="cell-wrap cell-a">
+        <div class="photo-cell">
+          <img data-card-photo="0" src="../../assets/web/gallery-2.jpg" style="object-position:center 20%">
+          <img data-card-photo="2" src="../../assets/web/gallery-3.jpg" style="object-position:center 35%">
+          <img data-card-photo="1" src="../../assets/web/gallery-1.jpg" style="object-position:center 25%">
+          <img data-card-photo="3" src="../../assets/web/gallery-4.jpg" style="object-position:center 25%">
+          <img data-card-photo="4" src="../../assets/web/hero-family-portrait.jpg" style="object-position:left 30%">
+        </div>
+      </div>
+      <div class="cell-wrap cell-b">
+        <div class="photo-cell">
+          <img data-card-photo="0" src="../../assets/web/gallery-2.jpg" style="object-position:center 20%">
+          <img data-card-photo="2" src="../../assets/web/gallery-3.jpg" style="object-position:center 35%">
+          <img data-card-photo="1" src="../../assets/web/gallery-1.jpg" style="object-position:center 25%">
+          <img data-card-photo="3" src="../../assets/web/gallery-4.jpg" style="object-position:center 25%">
+          <img data-card-photo="4" src="../../assets/web/hero-family-portrait.jpg" style="object-position:left 30%">
+        </div>
+      </div>
+      <div class="cell-wrap cell-c">
+        <div class="photo-cell">
+          <img data-card-photo="0" src="../../assets/web/gallery-2.jpg" style="object-position:center 20%">
+          <img data-card-photo="2" src="../../assets/web/gallery-3.jpg" style="object-position:center 35%">
+          <img data-card-photo="1" src="../../assets/web/gallery-1.jpg" style="object-position:center 25%">
+          <img data-card-photo="3" src="../../assets/web/gallery-4.jpg" style="object-position:center 25%">
+          <img data-card-photo="4" src="../../assets/web/hero-family-portrait.jpg" style="object-position:left 30%">
+        </div>
+      </div>
+    </div>
+
+    <div class="names">ALEX <span class="amp">&amp;</span> EMMA</div>
+    <div class="invite">Invite you to their wedding</div>
+    <div class="date-row"><div class="dc">12</div><div class="dc">20</div><div class="dc">25</div></div>
+    <div class="details">
+      <p>Saturday · At 5:30 PM</p>
+      <p>TAIPEI MARRIOTT HOTEL, TAIPEI</p>
+    </div>
+    <div class="accent">Reception to follow</div>
+  </div>
+</div>
+  </div>
+</header>
+
+
+<main class="content">
+
+  <section class="sec">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">A Note From Us</div>
+        <h2 class="sec-title">An <em>invitation</em> from the heart</h2>
+        <div class="sec-sub">— 邀請文 —</div>
+      </div>
+      <div class="intro-body">
+        <p>各位親友，我們決定要辦婚禮了。</p>
+        <p>關於婚禮，我們一直在思考如何邀請才最得體。那些許久未見的老同學、老朋友、老同事，以及生命中曾溫暖交集的每位朋友，因不想貿然打擾會造成您的困擾，故先以公開問卷的方式調查人數。</p>
+        <p>期待在未來的那天，您是專為我們而來。</p>
+      </div>
+      <div class="intro-sign">Alex &amp; Emma</div>
+      <div class="sec-divider"><span class="ln"></span><span class="dot-c"></span><span class="ln r"></span></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="schedule">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">The Day's Flow</div>
+        <h2 class="sec-title">A <em>lovely</em> schedule</h2>
+        <div class="sec-sub">— 婚禮流程 —</div>
+      </div>
+      <div class="schedule-grid">
+        <div class="ts-item fade-in stagger-1"><div class="sched-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 L26 6 L17 17 L15 17 L6 6 Z"/><line x1="16" y1="17" x2="16" y2="26"/><line x1="11" y1="26" x2="21" y2="26"/></svg></div><div class="ts-time">11:30 / 17:30</div><div class="ts-content"><div class="ts-label">雞尾酒</div><div class="ts-en">Cocktail</div></div></div>
+        <div class="ts-item fade-in stagger-2"><div class="sched-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 L8 28 M24 4 L24 28 M8 4 Q16 1 24 4 M8 28 L24 28"/></svg></div><div class="ts-time">11:35 / 17:35</div><div class="ts-content"><div class="ts-label">入席</div><div class="ts-en">Enter</div></div></div>
+        <div class="ts-item fade-in stagger-3"><div class="sched-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="7"/></svg></div><div class="ts-time">12:00 / 18:00</div><div class="ts-content"><div class="ts-label">宴會</div><div class="ts-en">Banquet</div></div></div>
+        <div class="ts-item fade-in stagger-4"><div class="sched-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27 Q4 18 4 12 Q4 6 9 6 Q14 6 16 11 Q18 6 23 6 Q28 6 28 12 Q28 18 16 27"/></svg></div><div class="ts-time">14:00 / 20:00</div><div class="ts-content"><div class="ts-label">送客</div><div class="ts-en">Send-off</div></div></div>
+      </div>
+      <div class="sec-divider"><span class="ln"></span><span class="dot-c"></span><span class="ln r"></span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="rsvp">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Reply With a Yes</div>
+        <h2 class="sec-title">Save us a <em>seat</em></h2>
+        <div class="sec-sub">— 意願調查 —</div>
+      </div>
+      <form class="rsvp-card form" id="rsvpForm" novalidate>
+        <div class="rsvp-card-head">please reply</div>
+        <div class="row2">
+          <div class="field"><label>姓名 Name</label><input name="name" type="text" required></div>
+          <div class="field"><label>Email</label><input name="email" type="email" required></div>
+        </div>
+        <div class="contact-group">
+          <div class="field"><label>聯絡方式</label><select name="contact_platform"><option>Line</option><option>Instagram</option><option>Facebook</option><option>Phone</option><option>其他</option></select></div>
+          <div class="field"><label>ID / 號碼<span class="opt">handle</span></label><input name="contact_handle" type="text" placeholder="@yourhandle / 09xx-xxx-xxx"></div>
+        </div>
+        <div class="field"><label>跟新人的關係</label><input name="relation" type="text" placeholder="家人 / 朋友 / 同事 / 同學"></div>
+        <div class="row2">
+          <div class="field"><label>意願 Attending</label><select name="attending" required><option value="">請選擇</option><option>是，我有意願</option><option>很可惜無法</option></select></div>
+          <div class="field"><label>同行人數</label><select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        </div>
+        <button class="submit" type="submit">提交 RSVP</button>
+      </form>
+      <div class="sec-divider"><span class="ln"></span><span class="dot-c"></span><span class="ln r"></span></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="vendors">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Our Wedding Team</div>
+        <h2 class="sec-title">The <em>wedding</em> team</h2>
+        <div class="sec-sub">— 婚禮團隊 —</div>
+      </div>
+      <div class="vendor-honeycomb">
+        <div class="vendor-cell fade-in stagger-1"><div class="v-inner"><div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/></svg></div><div class="v-role">攝影 Photo</div><div class="v-name"><a href="#vendors" target="_blank">Studio Lumière</a></div></div></div>
+        <div class="vendor-cell fade-in stagger-2"><div class="v-inner"><div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="5"/><path d="M7 18 Q12 16 17 18"/></svg></div><div class="v-role">新秘 Makeup</div><div class="v-name"><a href="#vendors" target="_blank">Atelier Rose</a></div></div></div>
+        <div class="vendor-cell fade-in stagger-3"><div class="v-inner"><div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="13" rx="3"/><path d="M6 11 V13 Q6 18 12 18 Q18 18 18 13 V11 M12 18 V22 M9 22 H15"/></svg></div><div class="v-role">主持 MC</div><div class="v-name"><span class="open-tag">歡迎自薦</span></div></div></div>
+        <div class="vendor-cell fade-in stagger-4"><div class="v-inner"><div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 L9 7 L6 7 L8 14 L4 21 L20 21 L16 14 L18 7 L15 7 Z"/></svg></div><div class="v-role">婚紗 Gown</div><div class="v-name"><span class="open-tag">歡迎自薦</span></div></div></div>
+        <div class="vendor-cell fade-in stagger-5"><div class="v-inner"><div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="11" r="4"/><path d="M12 7 V3 M12 15 V19 M8 11 H4 M16 11 H20"/></svg></div><div class="v-role">婚佈 Florals</div><div class="v-name"><span class="open-tag">歡迎自薦</span></div></div></div>
+        <div class="vendor-cell fade-in stagger-6"><div class="v-inner"><div class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8 V12 L15 14"/></svg></div><div class="v-role">其他</div><div class="v-name"><span class="open-tag">歡迎自薦</span></div></div></div>
+      </div>
+      <div class="sec-divider"><span class="ln"></span><span class="dot-c"></span><span class="ln r"></span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-bee-row"><span class="ln"></span></div>
+    <div class="footer-sign">Alex <span class="amp">&amp;</span> Emma</div>
+    <div class="footer-cr">© 2026 · All Rights Reserved</div>
+  </footer>
+</main>
+
+
+<script>
+/* Card's own scripts */
+
+/* === #5 zigzag photo carousel ===
+   Each cell carousels through all 5 photos with a different start index
+   AND start delay (so the three cells never sync up). Direction alternates:
+   cell-a slides UP, cell-b slides DOWN, cell-c slides UP. */
+function initCell(selector, startIdx, startDelay, direction){
+  const imgs = document.querySelectorAll(selector + ' img');
+  const N = imgs.length;
+  if (!N) return;
+
+  let c = startIdx % N;
+
+  function applyPositions(){
+    imgs.forEach((img, i) => {
+      let off = i - c;
+      if (off >  N/2) off -= N;
+      if (off < -N/2) off += N;
+      if (off === 0) {
+        img.style.transform = 'translateY(0)';
+        img.style.opacity   = '1';
+      } else if (off === -1) {
+        // just-exited frame slides off in the +direction
+        img.style.transform = `translateY(${-100 * direction}%)`;
+        img.style.opacity   = '0';
+      } else {
+        // upcoming (or far) frame parked off-stage on the opposite side
+        img.style.transform = `translateY(${ 100 * direction}%)`;
+        img.style.opacity   = '0';
+      }
+    });
+  }
+  applyPositions();
+
+  setTimeout(() => {
+    setInterval(() => {
+      c = (c + 1) % N;
+      applyPositions();
+    }, 4500);
+  }, startDelay);
+}
+
+initCell('.cell-a', 0, 1200, +1);  // UP
+initCell('.cell-b', 2, 2700, -1);  // DOWN
+initCell('.cell-c', 4, 4200, +1);  // UP
+
+
+/* Scale card to fit viewport */
+(function(){
+  const stage = document.getElementById('cardStage');
+  const hero = document.getElementById('hero') || document.getElementById('heroMobile');
+  if (!stage || !hero) return;
+  function fit(){
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let scale;
+    if (vw < 940){
+      /* Mobile: card width = viewport width */
+      scale = vw / 480;
+    } else {
+      /* Desktop: card scaled to fit viewport height with padding */
+      const padding = 60;
+      scale = Math.min(1.5, (vh - padding * 2) / 680);
+      scale = Math.max(scale, 0.85);
+    }
+    stage.style.transform = 'scale(' + scale + ')';
+    hero.style.height = (680 * scale) + 'px';
+    hero.style.minHeight = (680 * scale) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+/* Scroll-triggered fade-in */
+(function(){
+  const targets=document.querySelectorAll('.fade-in, section.sec');
+  if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('in-view'));return;}
+  const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  targets.forEach(el=>io.observe(el));
+})();
+
+/* Click ripple */
+(function(){
+  const items=document.querySelectorAll('.ts-item, .vendor-cell');
+  items.forEach(el=>{
+    el.addEventListener('click',(e)=>{
+      if(e.target.closest('a')) return;
+      const rect=el.getBoundingClientRect();
+      const ripple=document.createElement('span');ripple.className='ripple';
+      ripple.style.position='absolute';
+      ripple.style.left=(e.clientX-rect.left)+'px';ripple.style.top=(e.clientY-rect.top)+'px';
+      ripple.style.width='8px';ripple.style.height='8px';ripple.style.margin='-4px 0 0 -4px';
+      ripple.style.background='#c8aa78';ripple.style.borderRadius='50%';
+      ripple.style.pointerEvents='none';ripple.style.opacity='.7';
+      ripple.style.animation='ripple .7s ease-out forwards';
+      el.appendChild(ripple);
+      setTimeout(()=>ripple.remove(),720);
+    });
+  });
+})();
+</script>
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/cards/card-cms.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+/* Scoped add-on styles for the 15 interactive card wedding websites */
+.ccms-hidden {
+  display: none !important;
+}
+
+/* Showcase Demo Bar (shown ONLY when SHOW_DEMO_SWITCHER === true) */
+.ccms-demo-bar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(18, 17, 15, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8f5ef;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+  font-size: 12px;
+  line-height: 1.2;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  max-width: calc(100vw - 32px);
+}
+
+.ccms-demo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #f8f5ef;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ccms-demo-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ccms-demo-label {
+  padding: 0 6px;
+  color: #ebd3a2;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.ccms-demo-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Theme-Adaptive Interactive 29-Table Seating Section */
+.ccms-seating-sec {
+  --ccms-surface: #fffdf6;
+  --ccms-ink: #2b2723;
+  --ccms-muted: #7a7268;
+  --ccms-accent: var(--gold, #b8893f);
+  --ccms-border: var(--line, #e3dfd9);
+  --ccms-band-bg: rgba(184, 137, 63, 0.06);
+  position: relative;
+  padding: clamp(56px, 7vw, 86px) 24px;
+  color: var(--ccms-ink);
+  font-family: "Noto Serif TC", "Cormorant Garamond", "PingFang TC", Georgia, serif;
+}
+
+body[data-card-dark="true"] .ccms-seating-sec {
+  --ccms-surface: #1a1a1a;
+  --ccms-ink: #f5f2ea;
+  --ccms-muted: #b5aba0;
+  --ccms-accent: #bfa878;
+  --ccms-border: #2a2520;
+  --ccms-band-bg: rgba(191, 168, 120, 0.08);
+}
+
+.ccms-seating-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.ccms-seating-sheet {
+  background: var(--ccms-surface);
+  border: 1px solid var(--ccms-border);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+.ccms-search-bar {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--ccms-border);
+  align-items: center;
+}
+
+.ccms-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.ccms-input-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 32px 11px 12px;
+  background: transparent;
+  border: 1px solid var(--ccms-border);
+  color: var(--ccms-ink);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.ccms-input-wrap input::placeholder {
+  color: var(--ccms-muted);
+}
+
+.ccms-input-wrap input:focus {
+  outline: none;
+  border-color: var(--ccms-accent);
+}
+
+.ccms-clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--ccms-muted);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 6px;
+}
+
+.ccms-search-btn {
+  padding: 11px 22px;
+  background: transparent;
+  border: 1px solid var(--ccms-accent);
+  color: var(--ccms-accent);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.ccms-search-btn:hover {
+  background: var(--ccms-accent);
+  color: #ffffff;
+}
+
+.ccms-band-card {
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--ccms-border);
+  border-left: 3px solid var(--ccms-accent);
+  background: var(--ccms-band-bg);
+}
+
+.ccms-band-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ccms-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ccms-badge-primary {
+  padding: 3px 10px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  background: var(--ccms-accent);
+  color: #ffffff;
+}
+
+.ccms-badge-group {
+  padding: 3px 10px;
+  font-size: 12px;
+  border: 1px solid var(--ccms-border);
+  color: var(--ccms-ink);
+}
+
+.ccms-headline {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ccms-ink);
+  margin-bottom: 4px;
+}
+
+.ccms-hint {
+  font-size: 14px;
+  color: var(--ccms-muted);
+  margin: 0;
+}
+
+.ccms-close-btn {
+  background: transparent;
+  border: 1px solid var(--ccms-border);
+  color: var(--ccms-muted);
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ccms-mates {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ccms-border);
+}
+
+.ccms-mates-label {
+  font-size: 12.5px;
+  color: var(--ccms-muted);
+  margin-bottom: 8px;
+}
+
+.ccms-mates-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ccms-chip {
+  padding: 3px 10px;
+  font-size: 12.5px;
+  border: 1px solid var(--ccms-border);
+  color: var(--ccms-ink);
+}
+
+.ccms-chip.is-self {
+  background: var(--ccms-accent);
+  border-color: var(--ccms-accent);
+  color: #ffffff;
+}
+
+.ccms-other-matches {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ccms-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  align-items: center;
+}
+
+.ccms-match-link {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--ccms-accent);
+  color: var(--ccms-ink);
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.ccms-map-wrap {
+  padding: 16px;
+  background: #fcf8f1;
+  color: #3a0b0b;
+}
+
+.ccms-map-inner {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.ccms-map-inner svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+@keyframes ccmsHalo {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.24); opacity: 0.3; }
+}
+
+.ccms-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ccmsHalo 1.8s ease-in-out infinite;
+}
+
+.ccms-seating-footer {
+  padding: 11px 16px;
+  border-top: 1px solid var(--ccms-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ccms-muted);
+}
+
+/* Status Toast */
+.ccms-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 990;
+  max-width: min(92vw, 440px);
+  padding: 12px 20px;
+  background: rgba(25, 22, 18, 0.94);
+  border: 1px solid rgba(200, 157, 76, 0.65);
+  color: #f8f5ef;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
