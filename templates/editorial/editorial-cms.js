@@ -7,11 +7,11 @@
   'use strict';
 
   const EDITORIAL_THEMES = [
-    { slug: 'cinematic', label: '夜幕分鏡' },
+    { slug: 'cinematic', label: '日光寬銀幕' },
     { slug: 'minimal', label: '極簡相框' },
     { slug: 'nature', label: '霧面花園' },
     { slug: 'romantic', label: '柔焦絲緞' },
-    { slug: 'vintage', label: '午夜絲絨' }
+    { slug: 'vintage', label: '古典香檳金' }
   ];
   const VALID_SET = new Set(EDITORIAL_THEMES.map(x => x.slug));
 

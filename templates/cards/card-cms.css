@@ -3,6 +3,16 @@
   display: none !important;
 }
 
+/* Contrast lift for light card small secondary labels */
+body:not([data-card-dark="true"]) .card-stage .label,
+body:not([data-card-dark="true"]) .card-stage .invite,
+body:not([data-card-dark="true"]) .card-stage .details p,
+body:not([data-card-dark="true"]) .card-stage .venue,
+body:not([data-card-dark="true"]) .card-stage .where {
+  color: #635b52 !important;
+  font-weight: 400 !important;
+}
+
 /* Showcase Demo Bar (shown ONLY when SHOW_DEMO_SWITCHER === true) */
 .ccms-demo-bar {
   position: fixed;

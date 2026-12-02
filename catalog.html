@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#111113" />
+  <meta name="theme-color" content="#FAF8F5" />
   <title>線上電子喜帖版型展示（共 21 款）</title>
   <meta name="description" content="共 21 款手機優先電子喜帖與互動座位查詢版型，支援單一 Google 試算表後台與 29 桌互動平面圖。" />
   <meta property="og:title" content="線上電子喜帖版型展示（共 21 款）" />
@@ -15,12 +15,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #111113;
-      --surface: #19191d;
-      --border: rgba(255, 255, 255, 0.12);
-      --ink: #f4f1ea;
-      --muted: #9b968e;
-      --accent: #d4b27a;
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --border: rgba(38, 32, 26, 0.10);
+      --ink: #221E1A;
+      --muted: #766E65;
+      --accent: #B38B54;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,11 +46,11 @@
       .wrap { padding: 0 28px; }
     }
 
-    /* Compact Mobile-First Header */
+    /* Compact Bright Ivory Showroom Header */
     .cat-header {
       padding: max(18px, env(safe-area-inset-top)) 0 14px;
       border-bottom: 1px solid var(--border);
-      background: rgba(17, 17, 19, 0.94);
+      background: rgba(250, 248, 245, 0.94);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -71,6 +71,7 @@
       font-size: clamp(19px, 4.6vw, 26px);
       font-weight: 600;
       letter-spacing: 0.04em;
+      color: var(--ink);
     }
 
     .cat-sub {
@@ -106,10 +107,10 @@
     }
 
     .filter-btn.is-active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #141210;
-      font-weight: 600;
+      background: #26211C;
+      border-color: #26211C;
+      color: #FFFFFF;
+      font-weight: 500;
     }
 
     .filter-btn:focus-visible,
@@ -123,7 +124,7 @@
     }
 
     .group-block {
-      margin-bottom: 34px;
+      margin-bottom: 36px;
     }
 
     .group-block.is-hidden {
@@ -141,7 +142,7 @@
     .group-title {
       font-family: "Noto Serif TC", Georgia, serif;
       font-size: 16px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink);
     }
 
@@ -156,20 +157,20 @@
     .phone-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 12px;
+      gap: 16px 12px;
     }
 
     @media (min-width: 680px) {
       .phone-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px 16px;
+        gap: 22px 16px;
       }
     }
 
     @media (min-width: 1024px) {
       .phone-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 24px 20px;
+        gap: 26px 20px;
       }
     }
 
@@ -189,11 +190,11 @@
     .phone-screen {
       position: relative;
       aspect-ratio: 9 / 16;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      background: #1d1d21;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+      border: 1px solid rgba(38, 32, 26, 0.11);
+      background: #F1ECE3;
+      box-shadow: 0 12px 28px rgba(45, 36, 26, 0.09);
     }
 
     .phone-meta {
@@ -254,8 +255,8 @@
       </div>
       <div class="phone-grid">
         <a class="phone-card" href="../w/cinematic/">
-          <div class="phone-screen"><img src="../assets/web/previews/cinematic.jpg" alt="夜幕分鏡實機畫面預覽" width="792" height="1408" /></div>
-          <div class="phone-meta"><span class="phone-name">夜幕分鏡</span><span class="phone-slug">cinematic</span></div>
+          <div class="phone-screen"><img src="../assets/web/previews/cinematic.jpg" alt="日光寬銀幕實機畫面預覽" width="792" height="1408" /></div>
+          <div class="phone-meta"><span class="phone-name">日光寬銀幕</span><span class="phone-slug">cinematic</span></div>
         </a>
 
         <a class="phone-card" href="../w/minimal/">
@@ -274,8 +275,8 @@
         </a>
 
         <a class="phone-card" href="../w/vintage/">
-          <div class="phone-screen"><img src="../assets/web/previews/vintage.jpg" alt="午夜絲絨實機畫面預覽" width="792" height="1408" /></div>
-          <div class="phone-meta"><span class="phone-name">午夜絲絨</span><span class="phone-slug">vintage</span></div>
+          <div class="phone-screen"><img src="../assets/web/previews/vintage.jpg" alt="古典香檳金實機畫面預覽" width="792" height="1408" /></div>
+          <div class="phone-meta"><span class="phone-name">古典香檳金</span><span class="phone-slug">vintage</span></div>
         </a>
       </div>
     </section>
@@ -348,18 +349,18 @@
         </a>
 
         <a class="phone-card" href="../w/card15/">
-          <div class="phone-screen"><img src="../assets/web/previews/card15.jpg" alt="雙欄文字照片卡實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
-          <div class="phone-meta"><span class="phone-name">雙欄文字照片卡</span><span class="phone-slug">card15</span></div>
+          <div class="phone-screen"><img src="../assets/web/previews/card15.jpg" alt="角框留白幻燈實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
+          <div class="phone-meta"><span class="phone-name">角框留白幻燈</span><span class="phone-slug">card15</span></div>
         </a>
 
         <a class="phone-card" href="../w/card16/">
-          <div class="phone-screen"><img src="../assets/web/previews/card16.jpg" alt="象牙紙花邊拱門實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
-          <div class="phone-meta"><span class="phone-name">象牙紙花邊拱門</span><span class="phone-slug">card16</span></div>
+          <div class="phone-screen"><img src="../assets/web/previews/card16.jpg" alt="雙欄捲軸寫真實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
+          <div class="phone-meta"><span class="phone-name">雙欄捲軸寫真</span><span class="phone-slug">card16</span></div>
         </a>
 
         <a class="phone-card" href="../w/card17/">
-          <div class="phone-screen"><img src="../assets/web/previews/card17.jpg" alt="置中圓章賀卡實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
-          <div class="phone-meta"><span class="phone-name">置中圓章賀卡</span><span class="phone-slug">card17</span></div>
+          <div class="phone-screen"><img src="../assets/web/previews/card17.jpg" alt="對角斜切寫真實機畫面預覽" width="792" height="1408" loading="lazy" /></div>
+          <div class="phone-meta"><span class="phone-name">對角斜切寫真</span><span class="phone-slug">card17</span></div>
         </a>
       </div>
     </section>
