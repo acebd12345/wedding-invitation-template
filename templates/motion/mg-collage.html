@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f2e8" />
+  <title>林予安 ＆ 蘇語晴婚禮邀請｜雜誌剪貼拼貼</title>
+  <meta name="description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:title" content="林予安 ＆ 蘇語晴婚禮邀請｜雜誌剪貼拼貼" />
+  <meta property="og:description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/gallery-3.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <style>
+    :root {
+      --app-backdrop: #e6dfd1;
+      --paper: #f7f2e8;
+      --card: #ffffff;
+      --ink: #1d1b19;
+      --muted: #655d53;
+      --accent: #cf3b2b;
+      --on-accent: #ffffff;
+      --rule: rgba(29, 27, 25, 0.2);
+      --radius-card: 4px;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-mono: "Space Mono", ui-monospace, monospace;
+
+      --seating-surface: #ffffff;
+      --seating-ink: #1d1b19;
+      --seating-muted: #655d53;
+      --seating-border: rgba(29, 27, 25, 0.25);
+      --seating-accent: #cf3b2b;
+      --seating-band-bg: rgba(207, 59, 43, 0.08);
+      --fp-canvas: #faf6ee;
+      --fp-foyer: #f1eade;
+      --fp-stroke: #3c342e;
+      --fp-stage: #1d1b19;
+      --fp-stage-text: #f7f2e8;
+      --fp-aisle: #cf3b2b;
+      --fp-aisle-text: #ffffff;
+      --fp-table: #ffffff;
+      --fp-table-stroke: #1d1b19;
+      --fp-table-text: #1d1b19;
+      --fp-main: #f3dc7b;
+      --fp-main-stroke: #1d1b19;
+      --fp-active: #cf3b2b;
+      --fp-active-ring: #f3dc7b;
+      --fp-active-text: #ffffff;
+      --fp-fac-bg: #fff8de;
+      --fp-fac-stroke: #574e42;
+      --fp-fac-text: #1d1b19;
+      --fp-exit-bg: #ebe5d8;
+      --fp-exit-stroke: #574e42;
+      --fp-exit-text: #1d1b19;
+    }
+
+    .mobile-app-shell {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(29, 27, 25, 0.09) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    @keyframes stampNudge {
+      0%, 100% { transform: rotate(-10deg) translate(0, 0); }
+      50% { transform: rotate(-7deg) translate(1px, -1px); }
+    }
+
+    /* Zine Cutout Collage Hero */
+    .col-hero {
+      padding: max(14px, env(safe-area-inset-top)) 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(29, 27, 25, 0.11) 1px, transparent 1px);
+      background-size: 12px 12px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .col-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: #1d1b19;
+      color: #f7f2e8;
+    }
+
+    .col-issue {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+    }
+
+    .col-masthead .m-lang-btn {
+      background: #f3dc7b;
+      color: #1d1b19;
+      border-color: #1d1b19;
+      border-radius: 2px;
+      min-height: 28px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .col-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 8px 18px;
+    }
+
+    /* Scissor Cutout Main Photo */
+    .col-cutout {
+      position: relative;
+      width: 82%;
+      height: 100%;
+      max-height: 390px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      transform: rotate(-1.8deg);
+      box-shadow: 7px 7px 0 rgba(29, 27, 25, 0.88);
+    }
+
+    .col-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 96px;
+      height: 24px;
+      transform: translateX(-50%) rotate(2.5deg);
+      background: rgba(243, 220, 123, 0.86);
+      border: 1px dashed rgba(29, 27, 25, 0.3);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .col-photo-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ebe4d5;
+    }
+
+    .col-photo-box .m-hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .col-photo-box .m-hero-slides .slide {
+      object-position: center 20%;
+    }
+
+    /* Secondary Die-cut Mini Polaroid at Bottom-Right Corner */
+    .col-mini-clip {
+      position: absolute;
+      right: 4px;
+      bottom: 6px;
+      width: 92px;
+      height: 112px;
+      padding: 5px 5px 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      transform: rotate(6deg);
+      box-shadow: 4px 4px 0 rgba(29, 27, 25, 0.88);
+      z-index: 4;
+    }
+
+    .col-mini-clip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* Red Circular Stamp Badge at Bottom-Left */
+    .col-stamp {
+      position: absolute;
+      left: 2px;
+      bottom: 12px;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
+      z-index: 5;
+      box-shadow: 3px 3px 0 var(--ink);
+      animation: stampNudge 1.6s steps(2) infinite;
+    }
+
+    /* Cut-paper Headline Strip */
+    .col-headline {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .col-title-sticker {
+      display: inline-block;
+      align-self: center;
+      padding: 8px 18px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--accent);
+      transform: rotate(0.6deg);
+    }
+
+    .col-zh {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .col-sub {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    .col-sub-pill {
+      padding: 2px 8px;
+      background: #f3dc7b;
+      border: 1px solid var(--ink);
+    }
+
+    /* Zine Cutout Below-the-Fold */
+    .m-sec {
+      padding: 38px 18px;
+      border-top: 1.5px dashed rgba(29, 27, 25, 0.35);
+    }
+
+    .m-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--ink);
+      color: #f3dc7b;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+
+    .m-story {
+      margin: 0;
+      padding: 18px;
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      box-shadow: 5px 5px 0 rgba(29, 27, 25, 0.88);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .ecms-cal-card,
+    .ecms-venue-card,
+    .highlight-card,
+    .ecms-seating-shell,
+    .ecms-rsvp-card {
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      box-shadow: 5px 5px 0 rgba(29, 27, 25, 0.88);
+    }
+
+    .ecms-schedule-list li {
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 rgba(29, 27, 25, 0.88);
+    }
+
+    .ecms-cal-day.is-wedding {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1.5px solid var(--ink);
+    }
+
+    .ecms-carousel-slide {
+      padding: 6px 6px 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0 rgba(29, 27, 25, 0.82);
+    }
+
+    .ecms-rsvp-submit,
+    .ecms-action-btn.is-solid {
+      background: var(--accent);
+      border: 1.5px solid var(--ink);
+    }
+
+    .m-footer {
+      padding: 32px 18px 24px;
+      border-top: 2px solid var(--ink);
+      background: #1d1b19;
+      color: #f7f2e8;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    body.is-preview-shot .col-stamp {
+      animation: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .col-stamp {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="mg-collage">
+  <main class="mobile-app-shell">
+    <header class="m-hero col-hero">
+      <div class="col-masthead">
+        <span class="col-issue">WEDDING ZINE · NO. 1016</span>
+        <button type="button" id="langToggle" class="m-lang-btn">EN</button>
+      </div>
+
+      <div class="col-stage">
+        <div class="col-cutout">
+          <span class="col-tape" aria-hidden="true"></span>
+          <div class="col-photo-box">
+            <div class="m-hero-slides" data-hero-slideshow>
+              <img class="slide is-active" src="../../assets/web/gallery-3.jpg" data-photo-slot="0" alt="涼亭櫻花剪影婚紗" width="896" height="1200" />
+              <img class="slide" src="../../assets/web/gallery-1.jpg" data-photo-slot="1" alt="拱廊陽光合影" width="896" height="1200" />
+              <img class="slide" src="../../assets/web/gallery-4.jpg" data-photo-slot="2" alt="海岸草地合影" width="896" height="1200" />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-mini-clip" aria-hidden="true">
+          <img src="../../assets/web/gallery-2.jpg" alt="" width="896" height="1200" />
+        </div>
+
+        <div class="col-stamp" aria-hidden="true">
+          <span>OCT 16</span>
+          <span>2027</span>
+          <span>TAIPEI</span>
+        </div>
+      </div>
+
+      <div class="col-headline">
+        <div class="col-title-sticker">
+          <h1 class="col-zh" data-bind="coupleZh">林予安 ＆ 蘇語晴</h1>
+        </div>
+        <div class="col-sub">
+          <span class="col-sub-pill" data-bind="coupleEn">Julian &amp; Claire</span>
+          <span data-bind="dateDisplay">2027 年 10 月 16 日（六）</span>
+          <span data-bind="venueName">沐光花園酒店</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">給親友的一段話</span>
+        <h2 class="m-title">秋日午餐聚會</h2>
+      </div>
+      <p class="m-story" data-bind="story"></p>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">婚宴日期</span>
+        <h2 class="m-title">十月行事曆</h2>
+      </div>
+      <div data-wedding-calendar></div>
+    </section>
+
+    <section class="m-sec" data-mobile-gallery>
+      <div class="ecms-carousel-head">
+        <div>
+          <span class="m-kicker">婚紗相簿</span>
+          <h2 class="m-title">精選組照</h2>
+        </div>
+        <span class="ecms-carousel-counter" data-gallery-counter>1 / 5</span>
+      </div>
+      <div class="ecms-carousel-track">
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-3.jpg" data-photo-slot="1" data-lightbox alt="婚紗照 1" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-1.jpg" data-photo-slot="2" data-lightbox alt="婚紗照 2" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-4.jpg" data-photo-slot="3" data-lightbox alt="婚紗照 3" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-2.jpg" data-photo-slot="4" data-lightbox alt="婚紗照 4" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/editorial-studio.jpg" data-photo-slot="5" data-lightbox alt="婚紗照 5" width="896" height="1200" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">當日流程</span>
+        <h2 class="m-title">時間安排</h2>
+      </div>
+      <ul class="ecms-schedule-list" data-bind="schedule"></ul>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">地點與交通</span>
+        <h2 class="m-title">婚宴場地</h2>
+      </div>
+      <div class="ecms-venue-card">
+        <h3 class="ecms-venue-name" data-bind="venueName">沐光花園酒店</h3>
+        <p class="ecms-venue-hall" data-bind="venueHall">三樓 晴空廳</p>
+        <p class="ecms-venue-meta" data-bind="venueAddress"></p>
+        <p class="ecms-venue-meta" data-bind="venueTransport"></p>
+        <p class="ecms-venue-meta">建議穿搭：<span data-bind="dressCode"></span></p>
+        <div class="ecms-venue-actions">
+          <button type="button" id="addToCalendar" class="ecms-action-btn" data-i18n="addToCalendar">加入行事曆</button>
+          <a id="openMaps" href="#" target="_blank" rel="noopener noreferrer" class="ecms-action-btn is-solid" data-i18n="openMaps">Google 地圖路線</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec" id="highlights">
+      <div class="m-sec-head">
+        <span class="m-kicker">前廳活動</span>
+        <h2 class="m-title">現場交流空間</h2>
+      </div>
+      <div class="ecms-highlights-stack" data-bind="highlights"></div>
+    </section>
+
+    <section class="m-sec" id="seating">
+      <div class="m-sec-head">
+        <span class="m-kicker">座席導引</span>
+        <h2 class="m-title">入席座位查詢</h2>
+      </div>
+      <div data-editorial-seating></div>
+    </section>
+
+    <section class="m-sec" id="rsvp">
+      <div class="m-sec-head">
+        <span class="m-kicker">席次確認</span>
+        <h2 class="m-title">出席回覆</h2>
+      </div>
+      <div data-mobile-rsvp></div>
+    </section>
+
+    <footer class="m-footer">
+      <span data-bind="footer"></span>
+    </footer>
+  </main>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-cms.js"></script>
+</body>
+</html>

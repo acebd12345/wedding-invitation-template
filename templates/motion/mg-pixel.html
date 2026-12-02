@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f3e2" />
+  <title>林予安 ＆ 蘇語晴婚禮邀請｜8-bit 像素冒險</title>
+  <meta name="description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:title" content="林予安 ＆ 蘇語晴婚禮邀請｜8-bit 像素冒險" />
+  <meta property="og:description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/gallery-2.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <style>
+    :root {
+      --app-backdrop: #cce6f4;
+      --paper: #f7f3e2;
+      --card: #ffffff;
+      --ink: #252338;
+      --muted: #5a5673;
+      --accent: #e04666;
+      --rpg-green: #3b8a3e;
+      --on-accent: #ffffff;
+      --rule: #252338;
+      --radius-card: 0px;
+      --font-sans: "DotGothic16", "Noto Sans TC", sans-serif;
+      --font-serif: "DotGothic16", "Noto Sans TC", sans-serif;
+      --font-display: "Press Start 2P", monospace;
+
+      --seating-surface: #ffffff;
+      --seating-ink: #252338;
+      --seating-muted: #5a5673;
+      --seating-border: #252338;
+      --seating-accent: #e04666;
+      --seating-band-bg: #fff2c6;
+      --fp-canvas: #f7f3e2;
+      --fp-foyer: #e8f4e2;
+      --fp-stroke: #252338;
+      --fp-stage: #252338;
+      --fp-stage-text: #ffe57f;
+      --fp-aisle: #e04666;
+      --fp-aisle-text: #ffffff;
+      --fp-table: #ffffff;
+      --fp-table-stroke: #252338;
+      --fp-table-text: #252338;
+      --fp-main: #ffe57f;
+      --fp-main-stroke: #252338;
+      --fp-active: #e04666;
+      --fp-active-ring: #3b8a3e;
+      --fp-active-text: #ffffff;
+      --fp-fac-bg: #dff2ff;
+      --fp-fac-stroke: #252338;
+      --fp-fac-text: #252338;
+      --fp-exit-bg: #e5e2d3;
+      --fp-exit-stroke: #252338;
+      --fp-exit-text: #252338;
+    }
+
+    @keyframes pixBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    /* Sunny 8-bit RPG Daylight Hero */
+    .pix-hero {
+      position: relative;
+      padding: max(14px, env(safe-area-inset-top)) 16px 18px;
+      background:
+        linear-gradient(180deg, #ddf1ff 0%, #eff8ff 46%, #f7f3e2 46%, #f7f3e2 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .pix-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .pix-hud-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pix-hearts {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .pix-lv {
+      font-family: var(--font-display);
+      font-size: 9px;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .pix-hud .m-lang-btn {
+      border-radius: 0;
+      border: 2px solid var(--ink);
+      background: #ffe57f;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 9px;
+      min-height: 28px;
+    }
+
+    .pix-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      padding: 6px;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      display: flex;
+    }
+
+    .pix-viewport-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      background: #eef7ff;
+    }
+
+    .pix-viewport-inner .m-hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .pix-viewport-inner .m-hero-slides .slide {
+      object-position: center 20%;
+    }
+
+    .pix-stage-chip {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 4;
+      padding: 4px 8px;
+      background: #3b8a3e;
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      font-family: var(--font-display);
+      font-size: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Classic RPG Dialogue Window */
+    .pix-dialog {
+      position: relative;
+      padding: 16px 14px 12px;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .pix-speaker-tab {
+      position: absolute;
+      top: -12px;
+      left: 12px;
+      padding: 3px 9px;
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.04em;
+    }
+
+    .pix-zh {
+      margin: 2px 0 6px;
+      font-family: "DotGothic16", "Noto Sans TC", sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .pix-dialog-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 2px dashed rgba(37, 35, 56, 0.25);
+      padding-top: 8px;
+    }
+
+    .pix-cursor {
+      font-family: var(--font-display);
+      font-size: 10px;
+      color: var(--accent);
+      animation: pixBlink 0.9s steps(2) infinite;
+    }
+
+    /* RPG Quest Windows Below-the-Fold */
+    .m-sec {
+      padding: 38px 18px;
+      border-top: 2px dashed rgba(37, 35, 56, 0.28);
+    }
+
+    .m-kicker {
+      display: inline-block;
+      padding: 3px 8px;
+      background: #252338;
+      color: #ffe57f;
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .m-title {
+      font-family: "DotGothic16", "Noto Sans TC", sans-serif;
+      font-weight: 700;
+    }
+
+    .m-story {
+      margin: 0;
+      padding: 16px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+
+    .ecms-cal-card,
+    .ecms-venue-card,
+    .highlight-card,
+    .ecms-seating-shell,
+    .ecms-rsvp-card {
+      border-radius: 0;
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .ecms-schedule-list li {
+      border-radius: 0;
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .ecms-cal-ym {
+      font-family: var(--font-display);
+      font-size: 15px;
+    }
+
+    .ecms-cal-day.is-wedding {
+      border-radius: 0;
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .cd-unit,
+    .ecms-carousel-slide,
+    .ecms-input-wrap input,
+    .ecms-search-btn,
+    .ecms-toggle-map-btn,
+    .ecms-seg-btn,
+    .ecms-field input,
+    .ecms-field textarea,
+    .ecms-stepper,
+    .ecms-step-btn,
+    .ecms-rsvp-submit,
+    .ecms-action-btn,
+    .highlight-btn {
+      border-radius: 0;
+      border: 2px solid var(--ink);
+    }
+
+    .cd-unit b {
+      font-family: var(--font-display);
+      font-size: 16px;
+    }
+
+    .ecms-rsvp-submit,
+    .ecms-action-btn.is-solid {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .m-footer {
+      padding: 32px 18px 24px;
+      border-top: 3px solid var(--ink);
+      background: #252338;
+      color: #ffe57f;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    body.is-preview-shot .pix-cursor {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pix-cursor {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="mg-pixel">
+  <main class="mobile-app-shell">
+    <header class="m-hero pix-hero">
+      <div class="pix-hud">
+        <div class="pix-hud-left">
+          <div class="pix-hearts" aria-hidden="true">
+            <svg width="16" height="14" viewBox="0 0 8 7" shape-rendering="crispEdges"><path d="M1 0h2v1h2V0h2v1h1v2H7v1H6v1H5v1H3V5H2V4H1V3H0V1h1z" fill="#e04666"/></svg>
+            <svg width="16" height="14" viewBox="0 0 8 7" shape-rendering="crispEdges"><path d="M1 0h2v1h2V0h2v1h1v2H7v1H6v1H5v1H3V5H2V4H1V3H0V1h1z" fill="#e04666"/></svg>
+            <svg width="16" height="14" viewBox="0 0 8 7" shape-rendering="crispEdges"><path d="M1 0h2v1h2V0h2v1h1v2H7v1H6v1H5v1H3V5H2V4H1V3H0V1h1z" fill="#e04666"/></svg>
+          </div>
+          <span class="pix-lv">LV.99 LOVE</span>
+        </div>
+        <button type="button" id="langToggle" class="m-lang-btn">EN</button>
+      </div>
+
+      <div class="pix-viewport">
+        <div class="pix-viewport-inner">
+          <span class="pix-stage-chip">STAGE 10-16</span>
+          <div class="m-hero-slides" data-hero-slideshow>
+            <img class="slide is-active" src="../../assets/web/gallery-2.jpg" data-photo-slot="0" alt="櫻花步道微笑婚紗" width="896" height="1200" />
+            <img class="slide" src="../../assets/web/gallery-1.jpg" data-photo-slot="1" alt="拱廊陽光合影" width="896" height="1200" />
+            <img class="slide" src="../../assets/web/gallery-3.jpg" data-photo-slot="2" alt="涼亭合影" width="896" height="1200" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pix-dialog">
+        <span class="pix-speaker-tab" data-bind="coupleEn">Julian &amp; Claire</span>
+        <h1 class="pix-zh" data-bind="coupleZh">林予安 ＆ 蘇語晴</h1>
+        <div class="pix-dialog-row">
+          <span>
+            <span data-bind="dateDisplay">2027 年 10 月 16 日（六）</span> · <span data-bind="venueName">沐光花園酒店</span>
+          </span>
+          <span class="pix-cursor" aria-hidden="true">▼</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">QUEST BRIEF</span>
+        <h2 class="m-title">秋日午餐聚會</h2>
+      </div>
+      <p class="m-story" data-bind="story"></p>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">SAVE DATE</span>
+        <h2 class="m-title">十月行事曆</h2>
+      </div>
+      <div data-wedding-calendar></div>
+    </section>
+
+    <section class="m-sec" data-mobile-gallery>
+      <div class="ecms-carousel-head">
+        <div>
+          <span class="m-kicker">ALBUM LOG</span>
+          <h2 class="m-title">精選組照</h2>
+        </div>
+        <span class="ecms-carousel-counter" data-gallery-counter>1 / 5</span>
+      </div>
+      <div class="ecms-carousel-track">
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-2.jpg" data-photo-slot="1" data-lightbox alt="婚紗照 1" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-1.jpg" data-photo-slot="2" data-lightbox alt="婚紗照 2" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-3.jpg" data-photo-slot="3" data-lightbox alt="婚紗照 3" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/editorial-studio.jpg" data-photo-slot="4" data-lightbox alt="婚紗照 4" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-4.jpg" data-photo-slot="5" data-lightbox alt="婚紗照 5" width="896" height="1200" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">TIMELINE</span>
+        <h2 class="m-title">當日時間表</h2>
+      </div>
+      <ul class="ecms-schedule-list" data-bind="schedule"></ul>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">WORLD MAP</span>
+        <h2 class="m-title">婚宴場地</h2>
+      </div>
+      <div class="ecms-venue-card">
+        <h3 class="ecms-venue-name" data-bind="venueName">沐光花園酒店</h3>
+        <p class="ecms-venue-hall" data-bind="venueHall">三樓 晴空廳</p>
+        <p class="ecms-venue-meta" data-bind="venueAddress"></p>
+        <p class="ecms-venue-meta" data-bind="venueTransport"></p>
+        <p class="ecms-venue-meta">建議穿搭：<span data-bind="dressCode"></span></p>
+        <div class="ecms-venue-actions">
+          <button type="button" id="addToCalendar" class="ecms-action-btn" data-i18n="addToCalendar">加入行事曆</button>
+          <a id="openMaps" href="#" target="_blank" rel="noopener noreferrer" class="ecms-action-btn is-solid" data-i18n="openMaps">Google 地圖路線</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec" id="highlights">
+      <div class="m-sec-head">
+        <span class="m-kicker">SIDE QUESTS</span>
+        <h2 class="m-title">現場交流空間</h2>
+      </div>
+      <div class="ecms-highlights-stack" data-bind="highlights"></div>
+    </section>
+
+    <section class="m-sec" id="seating">
+      <div class="m-sec-head">
+        <span class="m-kicker">PARTY SEATING</span>
+        <h2 class="m-title">入席座位查詢</h2>
+      </div>
+      <div data-editorial-seating></div>
+    </section>
+
+    <section class="m-sec" id="rsvp">
+      <div class="m-sec-head">
+        <span class="m-kicker">JOIN PARTY</span>
+        <h2 class="m-title">出席回覆</h2>
+      </div>
+      <div data-mobile-rsvp></div>
+    </section>
+
+    <footer class="m-footer">
+      <span data-bind="footer"></span>
+    </footer>
+  </main>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-cms.js"></script>
+</body>
+</html>

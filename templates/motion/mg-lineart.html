@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#fcfaf6" />
+  <title>林予安 ＆ 蘇語晴婚禮邀請｜一筆畫細線誌</title>
+  <meta name="description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:title" content="林予安 ＆ 蘇語晴婚禮邀請｜一筆畫細線誌" />
+  <meta property="og:description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/gallery-1.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <style>
+    :root {
+      --app-backdrop: #e9e4da;
+      --paper: #fcfaf6;
+      --card: #ffffff;
+      --ink: #1f1c18;
+      --muted: #6c6458;
+      --accent: #a67c46;
+      --on-accent: #ffffff;
+      --rule: rgba(31, 28, 24, 0.16);
+      --radius-card: 0px;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+
+      --seating-surface: #ffffff;
+      --seating-ink: #1f1c18;
+      --seating-muted: #6c6458;
+      --seating-border: rgba(31, 28, 24, 0.22);
+      --seating-accent: #a67c46;
+      --seating-band-bg: rgba(166, 124, 70, 0.06);
+      --fp-canvas: #fcfaf6;
+      --fp-foyer: #f4efe6;
+      --fp-stroke: #3c342b;
+      --fp-stage: #1f1c18;
+      --fp-stage-text: #fcfaf6;
+      --fp-aisle: #a67c46;
+      --fp-aisle-text: #ffffff;
+      --fp-table: #ffffff;
+      --fp-table-stroke: #a67c46;
+      --fp-table-text: #1f1c18;
+      --fp-main: #ead7b7;
+      --fp-main-stroke: #1f1c18;
+      --fp-active: #1f1c18;
+      --fp-active-ring: #c89f64;
+      --fp-active-text: #ffffff;
+      --fp-fac-bg: #f6f1e8;
+      --fp-fac-stroke: #8c7a62;
+      --fp-fac-text: #3c342b;
+      --fp-exit-bg: #eeebe4;
+      --fp-exit-stroke: #7a7266;
+      --fp-exit-text: #2c2620;
+    }
+
+    @keyframes lineDraw {
+      0% { stroke-dashoffset: 960; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes ringDraw {
+      0% { stroke-dashoffset: 220; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* Fine Line Art Atelier Hero */
+    .ln-hero {
+      position: relative;
+      padding: max(16px, env(safe-area-inset-top)) 20px 22px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(31, 28, 24, 0.14);
+    }
+
+    .ln-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(31, 28, 24, 0.14);
+    }
+
+    .ln-edition {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .ln-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0 12px;
+    }
+
+    .ln-svg-frame {
+      position: absolute;
+      inset: 6px 0;
+      width: 100%;
+      height: calc(100% - 12px);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .ln-stroke-main {
+      stroke-dasharray: 960;
+      stroke-dashoffset: 0;
+      animation: lineDraw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 1;
+    }
+
+    .ln-stroke-ring {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 0;
+      animation: ringDraw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 1;
+    }
+
+    .ln-arch {
+      position: relative;
+      width: 78%;
+      height: 100%;
+      max-height: 410px;
+      border-radius: 999px 999px 10px 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--ink);
+      background: #efeae0;
+      z-index: 1;
+    }
+
+    .ln-arch .m-hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .ln-arch .m-hero-slides .slide {
+      object-position: center 20%;
+    }
+
+    .ln-caption {
+      width: 100%;
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(31, 28, 24, 0.14);
+    }
+
+    .ln-rings-mark {
+      width: 56px;
+      height: 22px;
+      margin: 0 auto 4px;
+      display: block;
+    }
+
+    .ln-zh {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+    }
+
+    .ln-en {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .ln-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* Architectural Hairline Below-the-Fold */
+    .ln-divider {
+      width: 100%;
+      height: 14px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .m-sec {
+      padding: 40px 20px;
+      border-top: 1px solid rgba(31, 28, 24, 0.14);
+    }
+
+    .m-story {
+      margin: 0;
+      padding: 20px 18px;
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .ecms-cal-card,
+    .ecms-schedule-list li,
+    .ecms-venue-card,
+    .highlight-card,
+    .ecms-seating-shell,
+    .ecms-rsvp-card {
+      border-radius: 0;
+      border: 1px solid var(--ink);
+      background: #ffffff;
+    }
+
+    .ecms-cal-day.is-wedding {
+      border-radius: 0;
+      background: var(--ink);
+      color: #fcfaf6;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .cd-unit,
+    .ecms-input-wrap input,
+    .ecms-search-btn,
+    .ecms-toggle-map-btn,
+    .ecms-seg-btn,
+    .ecms-field input,
+    .ecms-field textarea,
+    .ecms-stepper,
+    .ecms-step-btn,
+    .ecms-rsvp-submit,
+    .ecms-action-btn,
+    .ecms-carousel-slide {
+      border-radius: 0;
+    }
+
+    .ecms-carousel-slide {
+      border: 1px solid var(--ink);
+    }
+
+    .ecms-rsvp-submit,
+    .ecms-action-btn.is-solid {
+      background: var(--ink);
+      color: #fcfaf6;
+      border-color: var(--ink);
+    }
+
+    .highlight-btn {
+      border-radius: 0;
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .highlight-btn:hover {
+      background: var(--ink);
+      color: #fcfaf6;
+    }
+
+    .m-footer {
+      padding: 34px 20px 24px;
+      border-top: 1px solid var(--ink);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    body.is-preview-shot .ln-stroke-main,
+    body.is-preview-shot .ln-stroke-ring {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ln-stroke-main,
+      .ln-stroke-ring {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="mg-lineart">
+  <main class="mobile-app-shell">
+    <header class="m-hero ln-hero">
+      <div class="ln-top">
+        <span class="ln-edition">ATELIER LINEA · NO. 10.16</span>
+        <button type="button" id="langToggle" class="m-lang-btn">EN</button>
+      </div>
+
+      <div class="ln-stage">
+        <svg class="ln-svg-frame" viewBox="0 0 360 430" fill="none" aria-hidden="true">
+          <path class="ln-stroke-main" d="M22 414 L22 150 C22 52 94 12 180 12 C266 12 338 52 338 150 L338 414" stroke="#a67c46" stroke-width="1.4" stroke-linecap="round" />
+          <path class="ln-stroke-main" d="M40 32 C34 52 24 62 12 68 M320 32 C326 52 336 62 348 68" stroke="#1f1c18" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="180" cy="12" r="3" fill="#a67c46" />
+        </svg>
+
+        <div class="ln-arch">
+          <div class="m-hero-slides" data-hero-slideshow>
+            <img class="slide is-active" src="../../assets/web/gallery-1.jpg" data-photo-slot="0" alt="拱廊陽光婚紗" width="896" height="1200" />
+            <img class="slide" src="../../assets/web/editorial-studio.jpg" data-photo-slot="1" alt="純白棚拍合影" width="896" height="1200" />
+            <img class="slide" src="../../assets/web/gallery-3.jpg" data-photo-slot="2" alt="白木涼亭合影" width="896" height="1200" />
+          </div>
+        </div>
+      </div>
+
+      <div class="ln-caption">
+        <svg class="ln-rings-mark" viewBox="0 0 72 28" fill="none" aria-hidden="true">
+          <circle class="ln-stroke-ring" cx="27" cy="14" r="10" stroke="#1f1c18" stroke-width="1.35" />
+          <circle class="ln-stroke-ring" cx="45" cy="14" r="10" stroke="#a67c46" stroke-width="1.35" />
+        </svg>
+        <h1 class="ln-zh" data-bind="coupleZh">林予安 ＆ 蘇語晴</h1>
+        <p class="ln-en" data-bind="coupleEn">Julian &amp; Claire</p>
+        <div class="ln-meta">
+          <span data-bind="dateDisplay">2027 年 10 月 16 日（六）</span>
+          <span>·</span>
+          <span data-bind="venueName">沐光花園酒店</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="m-sec">
+      <svg class="ln-divider" viewBox="0 0 320 14" fill="none" aria-hidden="true">
+        <path d="M0 7 H140 C148 7 152 2 160 7 C168 12 172 7 180 7 H320" stroke="#a67c46" stroke-width="1.1" />
+      </svg>
+      <div class="m-sec-head">
+        <span class="m-kicker">給親友的一段話</span>
+        <h2 class="m-title">秋日午餐聚會</h2>
+      </div>
+      <p class="m-story" data-bind="story"></p>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">婚宴日期</span>
+        <h2 class="m-title">十月行事曆</h2>
+      </div>
+      <div data-wedding-calendar></div>
+    </section>
+
+    <section class="m-sec" data-mobile-gallery>
+      <div class="ecms-carousel-head">
+        <div>
+          <span class="m-kicker">婚紗相簿</span>
+          <h2 class="m-title">精選組照</h2>
+        </div>
+        <span class="ecms-carousel-counter" data-gallery-counter>1 / 5</span>
+      </div>
+      <div class="ecms-carousel-track">
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-1.jpg" data-photo-slot="1" data-lightbox alt="婚紗照 1" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/editorial-studio.jpg" data-photo-slot="2" data-lightbox alt="婚紗照 2" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-3.jpg" data-photo-slot="3" data-lightbox alt="婚紗照 3" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-2.jpg" data-photo-slot="4" data-lightbox alt="婚紗照 4" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-4.jpg" data-photo-slot="5" data-lightbox alt="婚紗照 5" width="896" height="1200" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">當日流程</span>
+        <h2 class="m-title">時間安排</h2>
+      </div>
+      <ul class="ecms-schedule-list" data-bind="schedule"></ul>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">地點與交通</span>
+        <h2 class="m-title">婚宴場地</h2>
+      </div>
+      <div class="ecms-venue-card">
+        <h3 class="ecms-venue-name" data-bind="venueName">沐光花園酒店</h3>
+        <p class="ecms-venue-hall" data-bind="venueHall">三樓 晴空廳</p>
+        <p class="ecms-venue-meta" data-bind="venueAddress"></p>
+        <p class="ecms-venue-meta" data-bind="venueTransport"></p>
+        <p class="ecms-venue-meta">建議穿搭：<span data-bind="dressCode"></span></p>
+        <div class="ecms-venue-actions">
+          <button type="button" id="addToCalendar" class="ecms-action-btn" data-i18n="addToCalendar">加入行事曆</button>
+          <a id="openMaps" href="#" target="_blank" rel="noopener noreferrer" class="ecms-action-btn is-solid" data-i18n="openMaps">Google 地圖路線</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec" id="highlights">
+      <div class="m-sec-head">
+        <span class="m-kicker">前廳活動</span>
+        <h2 class="m-title">現場交流空間</h2>
+      </div>
+      <div class="ecms-highlights-stack" data-bind="highlights"></div>
+    </section>
+
+    <section class="m-sec" id="seating">
+      <div class="m-sec-head">
+        <span class="m-kicker">座席導引</span>
+        <h2 class="m-title">入席座位查詢</h2>
+      </div>
+      <div data-editorial-seating></div>
+    </section>
+
+    <section class="m-sec" id="rsvp">
+      <div class="m-sec-head">
+        <span class="m-kicker">席次確認</span>
+        <h2 class="m-title">出席回覆</h2>
+      </div>
+      <div data-mobile-rsvp></div>
+    </section>
+
+    <footer class="m-footer">
+      <span data-bind="footer"></span>
+    </footer>
+  </main>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-cms.js"></script>
+</body>
+</html>

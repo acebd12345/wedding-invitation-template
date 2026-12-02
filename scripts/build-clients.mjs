@@ -17,6 +17,10 @@ const outDir = path.join(rootDir, '_site');
 const strictFetch = process.env.STRICT_SHEET_FETCH === '1';
 
 const EDITORIAL_THEMES = new Set(['cinematic', 'minimal', 'nature', 'romantic', 'vintage']);
+const MOTION_THEMES = new Set([
+  'mg-aurora', 'mg-lineart', 'mg-bauhaus', 'mg-collage',
+  'mg-celboil', 'mg-liquid', 'mg-pixel', 'mg-paperclip'
+]);
 const CARD_TEMPLATES = new Set([
   'card06', 'card07a', 'card07b', 'card09',
   'card11a', 'card11b', 'card11c', 'card11d', 'card11e',
@@ -291,6 +295,14 @@ async function main() {
     'templates/editorial/nature.html',
     'templates/editorial/romantic.html',
     'templates/editorial/vintage.html',
+    'templates/motion/mg-aurora.html',
+    'templates/motion/mg-lineart.html',
+    'templates/motion/mg-bauhaus.html',
+    'templates/motion/mg-collage.html',
+    'templates/motion/mg-celboil.html',
+    'templates/motion/mg-liquid.html',
+    'templates/motion/mg-pixel.html',
+    'templates/motion/mg-paperclip.html',
     'templates/cards/card-cms.css',
     'templates/cards/card-cms.js'
   ]);
@@ -383,6 +395,7 @@ async function main() {
 
     const chosenTemplate = String(client.template || sheetSettings.template || 'scrapbook').trim().toLowerCase();
     const isEditorial = EDITORIAL_THEMES.has(chosenTemplate);
+    const isMotion = MOTION_THEMES.has(chosenTemplate);
     const isCard = CARD_TEMPLATES.has(chosenTemplate);
 
     if (mode === 'snapshot') {
@@ -402,7 +415,7 @@ async function main() {
     const configObj = {
       ASSET_BASE: '../../assets/web/',
       THEME_BASE: '../../templates/editorial/themes/',
-      THEME: isEditorial ? chosenTemplate : (isCard ? chosenTemplate : 'scrapbook'),
+      THEME: (isEditorial || isMotion || isCard) ? chosenTemplate : 'scrapbook',
       TEMPLATE_ID: chosenTemplate,
       SHOW_DEMO_SWITCHER: Boolean(client.showDemoSwitcher),
       CACHE_BUST: buildHash,
@@ -412,8 +425,9 @@ async function main() {
     };
 
     let clientHtml;
-    if (isEditorial) {
-      const editorialHtml = fs.readFileSync(path.join(rootDir, `templates/editorial/${chosenTemplate}.html`), 'utf8');
+    if (isEditorial || isMotion) {
+      const tplDir = isMotion ? 'motion' : 'editorial';
+      const editorialHtml = fs.readFileSync(path.join(rootDir, `templates/${tplDir}/${chosenTemplate}.html`), 'utf8');
       clientHtml = buildEditorialHtml({
         editorialHtml,
         client,

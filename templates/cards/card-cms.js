@@ -701,7 +701,7 @@
     bar.className = 'ccms-demo-bar';
     bar.setAttribute('aria-label', '版型展示切換');
     bar.innerHTML =
-      '<a class="ccms-demo-link" href="../../catalog/">全部 21 款</a>' +
+      '<a class="ccms-demo-link" href="../../catalog/">全部 29 款</a>' +
       '<span class="ccms-demo-sep"></span>' +
       '<a class="ccms-demo-link" href="../' + escapeHtml(prev.slug) + '/" aria-label="上一款">◀</a>' +
       '<span class="ccms-demo-label">' + escapeHtml(cur.title) + '</span>' +

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f0e4" />
+  <title>林予安 ＆ 蘇語晴婚禮邀請｜包浩斯幾何海報</title>
+  <meta name="description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:title" content="林予安 ＆ 蘇語晴婚禮邀請｜包浩斯幾何海報" />
+  <meta property="og:description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/editorial-cinema.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <style>
+    :root {
+      --app-backdrop: #e5dfd0;
+      --paper: #f5f0e4;
+      --card: #fcf9f2;
+      --ink: #171614;
+      --muted: #575249;
+      --accent: #d63f29;
+      --bau-blue: #1f54a3;
+      --bau-yellow: #e4a829;
+      --on-accent: #ffffff;
+      --rule: #171614;
+      --radius-card: 0px;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Space Grotesk", "Noto Sans TC", sans-serif;
+      --font-display: "Space Grotesk", sans-serif;
+
+      --seating-surface: #fcf9f2;
+      --seating-ink: #171614;
+      --seating-muted: #575249;
+      --seating-border: #171614;
+      --seating-accent: #d63f29;
+      --seating-band-bg: rgba(228, 168, 41, 0.14);
+      --fp-canvas: #f5f0e4;
+      --fp-foyer: #ece4d0;
+      --fp-stroke: #171614;
+      --fp-stage: #171614;
+      --fp-stage-text: #f5f0e4;
+      --fp-aisle: #1f54a3;
+      --fp-aisle-text: #ffffff;
+      --fp-table: #fcf9f2;
+      --fp-table-stroke: #171614;
+      --fp-table-text: #171614;
+      --fp-main: #e4a829;
+      --fp-main-stroke: #171614;
+      --fp-active: #d63f29;
+      --fp-active-ring: #1f54a3;
+      --fp-active-text: #ffffff;
+      --fp-fac-bg: #fff6dc;
+      --fp-fac-stroke: #171614;
+      --fp-fac-text: #171614;
+      --fp-exit-bg: #e4ded0;
+      --fp-exit-stroke: #171614;
+      --fp-exit-text: #171614;
+    }
+
+    @keyframes bauSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Bauhaus Grid Poster Hero */
+    .bau-hero {
+      padding: max(12px, env(safe-area-inset-top)) 14px 14px;
+      background: var(--paper);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 0;
+    }
+
+    .bau-top-grid {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      border: 1.5px solid var(--ink);
+      background: #fcf9f2;
+    }
+
+    .bau-date-cell {
+      padding: 10px 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      border-right: 1.5px solid var(--ink);
+    }
+
+    .bau-big-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .bau-year-badge {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .bau-circle-cell {
+      width: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bau-yellow);
+      border-right: 1.5px solid var(--ink);
+    }
+
+    .bau-orb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .bau-lang-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      background: #fcf9f2;
+    }
+
+    .bau-lang-cell .m-lang-btn {
+      border-radius: 0;
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .bau-mid-grid {
+      display: grid;
+      grid-template-columns: 1fr 56px;
+      border-left: 1.5px solid var(--ink);
+      border-right: 1.5px solid var(--ink);
+      min-height: 0;
+    }
+
+    .bau-photo-cell {
+      position: relative;
+      padding: 12px;
+      background: #fcf9f2;
+      border-right: 1.5px solid var(--ink);
+      display: flex;
+    }
+
+    .bau-arch-photo {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px 999px 0 0;
+      overflow: hidden;
+      border: 1.5px solid var(--ink);
+      background: #e9e2d2;
+    }
+
+    .bau-arch-photo .m-hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .bau-arch-photo .m-hero-slides .slide {
+      object-position: center 20%;
+    }
+
+    .bau-side-rail {
+      display: grid;
+      grid-template-rows: 1fr 56px;
+      background: var(--bau-blue);
+      color: #ffffff;
+    }
+
+    .bau-rail-text {
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 10px 0;
+    }
+
+    .bau-dial-cell {
+      border-top: 1.5px solid var(--ink);
+      background: #fcf9f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bau-dial {
+      width: 30px;
+      height: 30px;
+      animation: bauSpin 18s linear infinite;
+    }
+
+    .bau-bottom-grid {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      border: 1.5px solid var(--ink);
+      background: #fcf9f2;
+    }
+
+    .bau-tri-strip {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      border-right: 1.5px solid var(--ink);
+    }
+
+    .bau-tri-strip span:nth-child(1) { background: var(--accent); }
+    .bau-tri-strip span:nth-child(2) { background: var(--bau-blue); }
+    .bau-tri-strip span:nth-child(3) { background: var(--bau-yellow); }
+
+    .bau-title-cell {
+      padding: 14px 16px;
+    }
+
+    .bau-zh {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .bau-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      border-top: 1px solid rgba(23, 22, 20, 0.2);
+      padding-top: 7px;
+    }
+
+    /* Bauhaus Geometric Below-the-Fold */
+    .m-sec {
+      padding: 38px 18px;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .m-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .m-kicker::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .m-sec:nth-of-type(even) .m-kicker::before {
+      background: var(--bau-blue);
+      border-radius: 50%;
+    }
+
+    .m-sec:nth-of-type(3n) .m-kicker::before {
+      background: var(--bau-yellow);
+    }
+
+    .m-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+    }
+
+    .m-story {
+      margin: 0;
+      padding: 18px;
+      background: #fcf9f2;
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .ecms-cal-card,
+    .ecms-venue-card,
+    .highlight-card,
+    .ecms-seating-shell,
+    .ecms-rsvp-card {
+      border-radius: 0;
+      border: 1.5px solid var(--ink);
+      background: #fcf9f2;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .ecms-schedule-list li {
+      border-radius: 0;
+      border: 1.5px solid var(--ink);
+      background: #fcf9f2;
+    }
+
+    .ecms-schedule-list strong {
+      font-family: var(--font-display);
+      color: var(--bau-blue);
+    }
+
+    .ecms-cal-day.is-wedding {
+      border-radius: 0;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .cd-unit,
+    .ecms-carousel-slide,
+    .ecms-input-wrap input,
+    .ecms-search-btn,
+    .ecms-toggle-map-btn,
+    .ecms-seg-btn,
+    .ecms-field input,
+    .ecms-field textarea,
+    .ecms-stepper,
+    .ecms-step-btn,
+    .ecms-rsvp-submit,
+    .ecms-action-btn,
+    .highlight-btn {
+      border-radius: 0;
+      border-color: var(--ink);
+    }
+
+    .ecms-carousel-slide {
+      border: 1.5px solid var(--ink);
+    }
+
+    .ecms-rsvp-submit,
+    .ecms-action-btn.is-solid {
+      background: var(--bau-blue);
+      border-color: var(--ink);
+    }
+
+    .m-footer {
+      padding: 32px 18px 24px;
+      border-top: 1.5px solid var(--ink);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    body.is-preview-shot .bau-dial {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bau-dial {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="mg-bauhaus">
+  <main class="mobile-app-shell">
+    <header class="m-hero bau-hero">
+      <div class="bau-top-grid">
+        <div class="bau-date-cell">
+          <span class="bau-big-num">10 / 16</span>
+          <span class="bau-year-badge">2027 · SAT</span>
+        </div>
+        <div class="bau-circle-cell" aria-hidden="true">
+          <span class="bau-orb"></span>
+        </div>
+        <div class="bau-lang-cell">
+          <button type="button" id="langToggle" class="m-lang-btn">EN</button>
+        </div>
+      </div>
+
+      <div class="bau-mid-grid">
+        <div class="bau-photo-cell">
+          <div class="bau-arch-photo">
+            <div class="m-hero-slides" data-hero-slideshow>
+              <img class="slide is-active" src="../../assets/web/editorial-cinema.jpg" data-photo-slot="0" alt="河畔木橋陽光婚紗" width="896" height="1200" />
+              <img class="slide" src="../../assets/web/gallery-2.jpg" data-photo-slot="1" alt="櫻花步道合影" width="896" height="1200" />
+              <img class="slide" src="../../assets/web/gallery-4.jpg" data-photo-slot="2" alt="草地陽光合影" width="896" height="1200" />
+            </div>
+          </div>
+        </div>
+        <div class="bau-side-rail">
+          <div class="bau-rail-text" data-bind="coupleEn">Julian &amp; Claire</div>
+          <div class="bau-dial-cell" aria-hidden="true">
+            <svg class="bau-dial" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="14" stroke="#171614" stroke-width="1.5" />
+              <path d="M18 4 V32 M4 18 H32" stroke="#171614" stroke-width="1.5" />
+              <circle cx="18" cy="18" r="4.5" fill="#d63f29" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bau-bottom-grid">
+        <div class="bau-tri-strip" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="bau-title-cell">
+          <h1 class="bau-zh" data-bind="coupleZh">林予安 ＆ 蘇語晴</h1>
+          <div class="bau-meta">
+            <span data-bind="dateDisplay">2027 年 10 月 16 日（六）</span>
+            <span data-bind="venueName">沐光花園酒店</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">給親友的一段話</span>
+        <h2 class="m-title">秋日午餐聚會</h2>
+      </div>
+      <p class="m-story" data-bind="story"></p>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">婚宴日期</span>
+        <h2 class="m-title">十月行事曆</h2>
+      </div>
+      <div data-wedding-calendar></div>
+    </section>
+
+    <section class="m-sec" data-mobile-gallery>
+      <div class="ecms-carousel-head">
+        <div>
+          <span class="m-kicker">婚紗相簿</span>
+          <h2 class="m-title">精選組照</h2>
+        </div>
+        <span class="ecms-carousel-counter" data-gallery-counter>1 / 5</span>
+      </div>
+      <div class="ecms-carousel-track">
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/editorial-cinema.jpg" data-photo-slot="1" data-lightbox alt="婚紗照 1" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-2.jpg" data-photo-slot="2" data-lightbox alt="婚紗照 2" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-4.jpg" data-photo-slot="3" data-lightbox alt="婚紗照 3" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-1.jpg" data-photo-slot="4" data-lightbox alt="婚紗照 4" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-3.jpg" data-photo-slot="5" data-lightbox alt="婚紗照 5" width="896" height="1200" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">當日流程</span>
+        <h2 class="m-title">時間安排</h2>
+      </div>
+      <ul class="ecms-schedule-list" data-bind="schedule"></ul>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">地點與交通</span>
+        <h2 class="m-title">婚宴場地</h2>
+      </div>
+      <div class="ecms-venue-card">
+        <h3 class="ecms-venue-name" data-bind="venueName">沐光花園酒店</h3>
+        <p class="ecms-venue-hall" data-bind="venueHall">三樓 晴空廳</p>
+        <p class="ecms-venue-meta" data-bind="venueAddress"></p>
+        <p class="ecms-venue-meta" data-bind="venueTransport"></p>
+        <p class="ecms-venue-meta">建議穿搭：<span data-bind="dressCode"></span></p>
+        <div class="ecms-venue-actions">
+          <button type="button" id="addToCalendar" class="ecms-action-btn" data-i18n="addToCalendar">加入行事曆</button>
+          <a id="openMaps" href="#" target="_blank" rel="noopener noreferrer" class="ecms-action-btn is-solid" data-i18n="openMaps">Google 地圖路線</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec" id="highlights">
+      <div class="m-sec-head">
+        <span class="m-kicker">前廳活動</span>
+        <h2 class="m-title">現場交流空間</h2>
+      </div>
+      <div class="ecms-highlights-stack" data-bind="highlights"></div>
+    </section>
+
+    <section class="m-sec" id="seating">
+      <div class="m-sec-head">
+        <span class="m-kicker">座席導引</span>
+        <h2 class="m-title">入席座位查詢</h2>
+      </div>
+      <div data-editorial-seating></div>
+    </section>
+
+    <section class="m-sec" id="rsvp">
+      <div class="m-sec-head">
+        <span class="m-kicker">席次確認</span>
+        <h2 class="m-title">出席回覆</h2>
+      </div>
+      <div data-mobile-rsvp></div>
+    </section>
+
+    <footer class="m-footer">
+      <span data-bind="footer"></span>
+    </footer>
+  </main>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-cms.js"></script>
+</body>
+</html>

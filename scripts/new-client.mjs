@@ -14,6 +14,8 @@ const clientsPath = path.join(rootDir, 'clients.json');
 
 const VALID_TEMPLATES = new Set([
   'scrapbook',
+  'mg-aurora', 'mg-lineart', 'mg-bauhaus', 'mg-collage',
+  'mg-celboil', 'mg-liquid', 'mg-pixel', 'mg-paperclip',
   'cinematic', 'minimal', 'nature', 'romantic', 'vintage',
   'card06', 'card07a', 'card07b', 'card09',
   'card11a', 'card11b', 'card11c', 'card11d', 'card11e',
@@ -23,7 +25,8 @@ const [, , rawSlug, coupleName, rawSheet = '', arg4 = 'scrapbook', arg5 = 'snaps
 
 if (!rawSlug || !coupleName) {
   console.error('用法：node scripts/new-client.mjs <slug> "<新人名稱>" "<試算表ID或網址>" [版型] [snapshot|live]');
-  console.error('可用版型（共 21 款）：');
+  console.error('可用版型（共 29 款）：');
+  console.error('  動態風：mg-aurora | mg-lineart | mg-bauhaus | mg-collage | mg-celboil | mg-liquid | mg-pixel | mg-paperclip');
   console.error('  拼貼風：scrapbook（預設）');
   console.error('  編輯誌：cinematic | minimal | nature | romantic | vintage');
   console.error('  互動卡：card06 | card07a | card07b | card09 | card11a | card11b | card11c | card11d | card11e | card13 | card14 | card14-dark | card15 | card16 | card17');

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#faf8fc" />
+  <title>林予安 ＆ 蘇語晴婚禮邀請｜彌散極光玻璃</title>
+  <meta name="description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:title" content="林予安 ＆ 蘇語晴婚禮邀請｜彌散極光玻璃" />
+  <meta property="og:description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/editorial-studio.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <style>
+    :root {
+      --app-backdrop: #eae5f2;
+      --paper: #faf8fc;
+      --card: rgba(255, 255, 255, 0.72);
+      --ink: #2c2330;
+      --muted: #6c6173;
+      --accent: #9f5b7c;
+      --on-accent: #ffffff;
+      --rule: rgba(159, 91, 124, 0.16);
+      --radius-card: 22px;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+
+      --seating-surface: rgba(255, 255, 255, 0.86);
+      --seating-ink: #2c2330;
+      --seating-muted: #6c6173;
+      --seating-border: rgba(159, 91, 124, 0.22);
+      --seating-accent: #9f5b7c;
+      --seating-band-bg: rgba(159, 91, 124, 0.08);
+      --fp-canvas: #f8f5fb;
+      --fp-foyer: #f1ebf6;
+      --fp-stroke: #5f4558;
+      --fp-stage: #3a2b36;
+      --fp-stage-text: #faf8fc;
+      --fp-aisle: #9f5b7c;
+      --fp-aisle-text: #ffffff;
+      --fp-table: #ffffff;
+      --fp-table-stroke: #c6a6b8;
+      --fp-table-text: #2c2330;
+      --fp-main: #f4d9e5;
+      --fp-main-stroke: #9f5b7c;
+      --fp-active: #9f5b7c;
+      --fp-active-ring: #e8b6cc;
+      --fp-active-text: #ffffff;
+      --fp-fac-bg: #f6eff8;
+      --fp-fac-stroke: #b997ab;
+      --fp-fac-text: #4d3545;
+      --fp-exit-bg: #eeeaf3;
+      --fp-exit-stroke: #8f8496;
+      --fp-exit-text: #3e3343;
+    }
+
+    .mobile-app-shell {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 212, 229, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 36%, rgba(212, 235, 255, 0.6) 0%, transparent 48%),
+        radial-gradient(circle at 20% 72%, rgba(255, 226, 196, 0.52) 0%, transparent 45%),
+        radial-gradient(circle at 85% 92%, rgba(230, 220, 255, 0.55) 0%, transparent 45%),
+        var(--paper);
+    }
+
+    @keyframes auroraDriftA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(22px, 18px, 0) scale(1.08); }
+    }
+
+    @keyframes auroraDriftB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, 24px, 0) scale(1.06); }
+    }
+
+    /* Aurora Glass Hero */
+    .aur-hero {
+      position: relative;
+      padding: max(16px, env(safe-area-inset-top)) 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: #faf8fc;
+    }
+
+    .aur-mesh {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aur-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0.92;
+      will-change: transform;
+    }
+
+    .aur-orb--1 {
+      width: 240px;
+      height: 240px;
+      top: -40px;
+      left: -50px;
+      background: #ffd4e5;
+      animation: auroraDriftA 16s ease-in-out infinite;
+    }
+
+    .aur-orb--2 {
+      width: 220px;
+      height: 220px;
+      top: 40px;
+      right: -55px;
+      background: #d4ebff;
+      animation: auroraDriftB 18s ease-in-out infinite;
+    }
+
+    .aur-orb--3 {
+      width: 240px;
+      height: 240px;
+      bottom: 80px;
+      left: -40px;
+      background: #ffe2c4;
+      animation: auroraDriftB 20s ease-in-out infinite reverse;
+    }
+
+    .aur-orb--4 {
+      width: 230px;
+      height: 230px;
+      bottom: -50px;
+      right: -30px;
+      background: #e6dcff;
+      animation: auroraDriftA 19s ease-in-out infinite reverse;
+    }
+
+    .aur-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .aur-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(159, 91, 124, 0.08);
+    }
+
+    .aur-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d77fa1, #84b4e8);
+    }
+
+    .aur-frame-wrap {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .aur-photo-card {
+      position: relative;
+      flex: 1;
+      min-height: 280px;
+      border-radius: 26px;
+      overflow: hidden;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 48px rgba(132, 96, 124, 0.14);
+    }
+
+    .aur-photo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      overflow: hidden;
+      background: #efeaf4;
+    }
+
+    .aur-photo-inner .m-hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .aur-photo-inner .m-hero-slides .slide {
+      object-position: center 18%;
+    }
+
+    .aur-glass-card {
+      position: relative;
+      z-index: 3;
+      margin: -42px 10px 0;
+      padding: 18px 20px 18px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 14px 36px rgba(128, 92, 120, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      text-align: center;
+    }
+
+    .aur-en {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    .aur-zh {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .aur-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .aur-meta-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(159, 91, 124, 0.45);
+    }
+
+    /* Below-the-Fold Frosted Aurora Cohesion */
+    .m-sec {
+      border-top: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 40px 20px;
+    }
+
+    .m-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(159, 91, 124, 0.2);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .m-story {
+      margin: 0;
+      padding: 20px 18px;
+      border-radius: var(--radius-card);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 28px rgba(132, 96, 124, 0.08);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .ecms-cal-card,
+    .ecms-schedule-list li,
+    .ecms-venue-card,
+    .highlight-card,
+    .ecms-seating-shell,
+    .ecms-rsvp-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 28px rgba(132, 96, 124, 0.08);
+    }
+
+    .ecms-cal-day.is-wedding {
+      background: linear-gradient(135deg, #b8688c, #8c6eb8);
+      box-shadow: 0 6px 16px rgba(159, 91, 124, 0.34);
+    }
+
+    .cd-unit {
+      background: rgba(255, 255, 255, 0.76);
+      border-color: rgba(159, 91, 124, 0.16);
+    }
+
+    .ecms-rsvp-submit,
+    .ecms-action-btn.is-solid {
+      background: linear-gradient(135deg, #a85e82, #8e69ae);
+      border: none;
+    }
+
+    .m-footer {
+      padding: 34px 20px 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    body.is-preview-shot .aur-orb {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aur-orb {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="mg-aurora">
+  <main class="mobile-app-shell">
+    <header class="m-hero aur-hero">
+      <div class="aur-mesh" aria-hidden="true">
+        <span class="aur-orb aur-orb--1"></span>
+        <span class="aur-orb aur-orb--2"></span>
+        <span class="aur-orb aur-orb--3"></span>
+        <span class="aur-orb aur-orb--4"></span>
+      </div>
+
+      <div class="aur-top">
+        <span class="aur-pill-tag"><span class="aur-dot" aria-hidden="true"></span><span>OCT 16 · 2027</span></span>
+        <button type="button" id="langToggle" class="m-lang-btn">EN</button>
+      </div>
+
+      <div class="aur-frame-wrap">
+        <div class="aur-photo-card">
+          <div class="aur-photo-inner">
+            <div class="m-hero-slides" data-hero-slideshow>
+              <img class="slide is-active" src="../../assets/web/editorial-studio.jpg" data-photo-slot="0" alt="棚拍明亮婚紗照" width="896" height="1200" />
+              <img class="slide" src="../../assets/web/gallery-2.jpg" data-photo-slot="1" alt="櫻花步道合影" width="896" height="1200" />
+              <img class="slide" src="../../assets/web/gallery-1.jpg" data-photo-slot="2" alt="白石拱廊合影" width="896" height="1200" />
+            </div>
+          </div>
+        </div>
+
+        <div class="aur-glass-card">
+          <p class="aur-en" data-bind="coupleEn">Julian &amp; Claire</p>
+          <h1 class="aur-zh" data-bind="coupleZh">林予安 ＆ 蘇語晴</h1>
+          <div class="aur-meta">
+            <span data-bind="dateDisplay">2027 年 10 月 16 日（六）</span>
+            <span class="aur-meta-sep" aria-hidden="true"></span>
+            <span data-bind="venueName">沐光花園酒店</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">給親友的一段話</span>
+        <h2 class="m-title">秋日午餐聚會</h2>
+      </div>
+      <p class="m-story" data-bind="story"></p>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">婚宴日期</span>
+        <h2 class="m-title">十月行事曆</h2>
+      </div>
+      <div data-wedding-calendar></div>
+    </section>
+
+    <section class="m-sec" data-mobile-gallery>
+      <div class="ecms-carousel-head">
+        <div>
+          <span class="m-kicker">婚紗相簿</span>
+          <h2 class="m-title">精選組照</h2>
+        </div>
+        <span class="ecms-carousel-counter" data-gallery-counter>1 / 5</span>
+      </div>
+      <div class="ecms-carousel-track">
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/editorial-studio.jpg" data-photo-slot="1" data-lightbox alt="婚紗照 1" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-2.jpg" data-photo-slot="2" data-lightbox alt="婚紗照 2" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-1.jpg" data-photo-slot="3" data-lightbox alt="婚紗照 3" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-3.jpg" data-photo-slot="4" data-lightbox alt="婚紗照 4" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-4.jpg" data-photo-slot="5" data-lightbox alt="婚紗照 5" width="896" height="1200" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">當日流程</span>
+        <h2 class="m-title">時間安排</h2>
+      </div>
+      <ul class="ecms-schedule-list" data-bind="schedule"></ul>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">地點與交通</span>
+        <h2 class="m-title">婚宴場地</h2>
+      </div>
+      <div class="ecms-venue-card">
+        <h3 class="ecms-venue-name" data-bind="venueName">沐光花園酒店</h3>
+        <p class="ecms-venue-hall" data-bind="venueHall">三樓 晴空廳</p>
+        <p class="ecms-venue-meta" data-bind="venueAddress"></p>
+        <p class="ecms-venue-meta" data-bind="venueTransport"></p>
+        <p class="ecms-venue-meta">建議穿搭：<span data-bind="dressCode"></span></p>
+        <div class="ecms-venue-actions">
+          <button type="button" id="addToCalendar" class="ecms-action-btn" data-i18n="addToCalendar">加入行事曆</button>
+          <a id="openMaps" href="#" target="_blank" rel="noopener noreferrer" class="ecms-action-btn is-solid" data-i18n="openMaps">Google 地圖路線</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec" id="highlights">
+      <div class="m-sec-head">
+        <span class="m-kicker">前廳活動</span>
+        <h2 class="m-title">現場交流空間</h2>
+      </div>
+      <div class="ecms-highlights-stack" data-bind="highlights"></div>
+    </section>
+
+    <section class="m-sec" id="seating">
+      <div class="m-sec-head">
+        <span class="m-kicker">座席導引</span>
+        <h2 class="m-title">入席座位查詢</h2>
+      </div>
+      <div data-editorial-seating></div>
+    </section>
+
+    <section class="m-sec" id="rsvp">
+      <div class="m-sec-head">
+        <span class="m-kicker">席次確認</span>
+        <h2 class="m-title">出席回覆</h2>
+      </div>
+      <div data-mobile-rsvp></div>
+    </section>
+
+    <footer class="m-footer">
+      <span data-bind="footer"></span>
+    </footer>
+  </main>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-cms.js"></script>
+</body>
+</html>

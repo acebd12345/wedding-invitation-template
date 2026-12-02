@@ -13,7 +13,17 @@
     { slug: 'romantic', label: '柔焦絲緞' },
     { slug: 'vintage', label: '古典香檳金' }
   ];
-  const VALID_SET = new Set(EDITORIAL_THEMES.map(x => x.slug));
+  const MOTION_THEMES = [
+    { slug: 'mg-aurora', label: '彌散極光玻璃' },
+    { slug: 'mg-lineart', label: '一筆畫細線誌' },
+    { slug: 'mg-bauhaus', label: '包浩斯幾何海報' },
+    { slug: 'mg-collage', label: '雜誌剪貼拼貼' },
+    { slug: 'mg-celboil', label: '逐格手繪插畫' },
+    { slug: 'mg-liquid', label: '液態波浪流光' },
+    { slug: 'mg-pixel', label: '8-bit 像素冒險' },
+    { slug: 'mg-paperclip', label: '貼紙圖鑑指南' }
+  ];
+  const VALID_SET = new Set([...EDITORIAL_THEMES, ...MOTION_THEMES].map(x => x.slug));
 
   const CFG = (typeof window !== 'undefined' && window.WEDDING_CONFIG) ? window.WEDDING_CONFIG : {};
 
@@ -1133,6 +1143,7 @@
     const isPreviewShot = new URLSearchParams(window.location.search).get('preview_shot') === '1';
     if (!isPreviewShot && !document.getElementById('ecms-bottom-bar')) {
       const curTheme = String(CFG.THEME || document.body.getAttribute('data-theme') || '').trim();
+      const drawerThemes = curTheme.startsWith('mg-') ? MOTION_THEMES : EDITORIAL_THEMES;
       const showDemo = CFG.SHOW_DEMO_SWITCHER === true;
       const bar = document.createElement('nav');
       bar.id = 'ecms-bottom-bar';
@@ -1141,8 +1152,8 @@
       bar.innerHTML =
         (showDemo
           ? '<div class="ecms-demo-drawer">' +
-              '<a class="ecms-demo-pill" href="../../catalog/">全部 21 款</a>' +
-              EDITORIAL_THEMES.map(item =>
+              '<a class="ecms-demo-pill" href="../../catalog/">全部 29 款</a>' +
+              drawerThemes.map(item =>
                 '<a class="ecms-demo-pill' + (item.slug === curTheme ? ' is-active' : '') + '" href="../' + item.slug + '/">' +
                   escapeHtml(item.label) +
                 '</a>'

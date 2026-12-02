@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#fffdf6" />
+  <title>林予安 ＆ 蘇語晴婚禮邀請｜逐格手繪插畫</title>
+  <meta name="description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:title" content="林予安 ＆ 蘇語晴婚禮邀請｜逐格手繪插畫" />
+  <meta property="og:description" content="2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acebd12345.github.io/wedding-invitation-template/assets/web/gallery-2.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Noto+Sans+TC:wght@400;500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <style>
+    :root {
+      --app-backdrop: #f0eadb;
+      --paper: #fffdf6;
+      --card: #ffffff;
+      --ink: #2e2924;
+      --muted: #6c6258;
+      --accent: #e06b50;
+      --on-accent: #ffffff;
+      --rule: rgba(46, 41, 36, 0.16);
+      --radius-card: 22px 16px 24px 18px;
+      --font-sans: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      --font-serif: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      --font-display: "Caveat", cursive;
+
+      --seating-surface: #ffffff;
+      --seating-ink: #2e2924;
+      --seating-muted: #6c6258;
+      --seating-border: rgba(46, 41, 36, 0.25);
+      --seating-accent: #e06b50;
+      --seating-band-bg: rgba(255, 226, 154, 0.26);
+      --fp-canvas: #fffdf6;
+      --fp-foyer: #f7f1e1;
+      --fp-stroke: #463c33;
+      --fp-stage: #2e2924;
+      --fp-stage-text: #fffdf6;
+      --fp-aisle: #e06b50;
+      --fp-aisle-text: #ffffff;
+      --fp-table: #ffffff;
+      --fp-table-stroke: #5e5348;
+      --fp-table-text: #2e2924;
+      --fp-main: #ffe29a;
+      --fp-main-stroke: #2e2924;
+      --fp-active: #e06b50;
+      --fp-active-ring: #ffe29a;
+      --fp-active-text: #ffffff;
+      --fp-fac-bg: #eef7ee;
+      --fp-fac-stroke: #6da37a;
+      --fp-fac-text: #2e2924;
+      --fp-exit-bg: #f3ede0;
+      --fp-exit-stroke: #7a7064;
+      --fp-exit-text: #2e2924;
+    }
+
+    @keyframes celBoilA {
+      0%, 100% { opacity: 1; }
+      33.33% { opacity: 0; }
+      66.66% { opacity: 0; }
+    }
+
+    @keyframes celBoilB {
+      0%, 100% { opacity: 0; }
+      33.33% { opacity: 1; }
+      66.66% { opacity: 0; }
+    }
+
+    @keyframes celBoilC {
+      0%, 100% { opacity: 0; }
+      33.33% { opacity: 0; }
+      66.66% { opacity: 1; }
+    }
+
+    @keyframes celSparkle {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.1); }
+    }
+
+    /* Hand-drawn Cel-Boil Hero */
+    .cel-hero {
+      position: relative;
+      padding: max(16px, env(safe-area-inset-top)) 18px 20px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px dashed rgba(46, 41, 36, 0.24);
+    }
+
+    .cel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cel-doodle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: #ffe29a;
+      border: 2px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cel-top .m-lang-btn {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      border-radius: 14px 20px 16px 22px;
+      font-weight: 700;
+    }
+
+    .cel-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+    }
+
+    .cel-frame-wrap {
+      position: relative;
+      width: 88%;
+      height: 100%;
+      max-height: 410px;
+    }
+
+    .cel-photo-clip {
+      position: absolute;
+      inset: 16px 14px;
+      border-radius: 44px 36px 46px 38px / 38px 46px 36px 44px;
+      overflow: hidden;
+      background: #f5efe0;
+    }
+
+    .cel-photo-clip .m-hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .cel-photo-clip .m-hero-slides .slide {
+      object-position: center 20%;
+    }
+
+    .cel-boil-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .cel-path-a { animation: celBoilA 0.6s steps(1) infinite; }
+    .cel-path-b { opacity: 0; animation: celBoilB 0.6s steps(1) infinite; }
+    .cel-path-c { opacity: 0; animation: celBoilC 0.6s steps(1) infinite; }
+
+    .cel-sparkle {
+      position: absolute;
+      z-index: 4;
+      pointer-events: none;
+      animation: celSparkle 1.2s steps(2) infinite;
+    }
+
+    .cel-sparkle--left {
+      left: -4px;
+      top: 18%;
+      width: 30px;
+      height: 30px;
+    }
+
+    .cel-sparkle--right {
+      right: -4px;
+      bottom: 14%;
+      width: 28px;
+      height: 28px;
+    }
+
+    .cel-caption {
+      text-align: center;
+      padding-top: 2px;
+    }
+
+    .cel-en {
+      margin: 0 0 2px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.05;
+    }
+
+    .cel-zh {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 2px 14px 4px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      background: linear-gradient(180deg, transparent 52%, #ffe29a 52%, #ffe29a 90%, transparent 90%);
+    }
+
+    .cel-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 18px 24px 16px 22px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 #f29aa4;
+    }
+
+    /* Sketchbook Below-the-Fold Cohesion */
+    .m-sec {
+      padding: 40px 20px;
+      border-top: 2px dashed rgba(46, 41, 36, 0.22);
+    }
+
+    .m-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      background: #ffe29a;
+      border-radius: 12px 16px 10px 14px;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .m-story {
+      margin: 0;
+      padding: 18px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 20px 16px 24px 18px;
+      box-shadow: 4px 4px 0 #ffe29a;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .ecms-cal-card,
+    .ecms-venue-card,
+    .highlight-card,
+    .ecms-seating-shell,
+    .ecms-rsvp-card {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 22px 16px 24px 18px;
+      box-shadow: 4px 4px 0 rgba(224, 107, 80, 0.24);
+    }
+
+    .ecms-schedule-list li {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 18px 14px 20px 16px;
+    }
+
+    .ecms-cal-day.is-wedding {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 #ffe29a;
+    }
+
+    .ecms-carousel-slide {
+      border: 2px solid var(--ink);
+      border-radius: 22px 16px 24px 18px;
+    }
+
+    .ecms-rsvp-submit,
+    .ecms-action-btn.is-solid {
+      background: var(--accent);
+      border: 2px solid var(--ink);
+      border-radius: 16px 20px 14px 18px;
+    }
+
+    .m-footer {
+      padding: 32px 20px 24px;
+      border-top: 2px dashed rgba(46, 41, 36, 0.25);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    body.is-preview-shot .cel-path-a { animation: none !important; opacity: 1 !important; }
+    body.is-preview-shot .cel-path-b,
+    body.is-preview-shot .cel-path-c { animation: none !important; opacity: 0 !important; }
+    body.is-preview-shot .cel-sparkle { animation: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cel-path-a { animation: none !important; opacity: 1 !important; }
+      .cel-path-b,
+      .cel-path-c { animation: none !important; opacity: 0 !important; }
+      .cel-sparkle { animation: none !important; }
+    }
+  </style>
+</head>
+<body data-theme="mg-celboil">
+  <main class="mobile-app-shell">
+    <header class="m-hero cel-hero">
+      <div class="cel-top">
+        <span class="cel-doodle-badge">HAND MADE · 2027.10.16</span>
+        <button type="button" id="langToggle" class="m-lang-btn">EN</button>
+      </div>
+
+      <div class="cel-stage">
+        <div class="cel-frame-wrap">
+          <div class="cel-photo-clip">
+            <div class="m-hero-slides" data-hero-slideshow>
+              <img class="slide is-active" src="../../assets/web/gallery-2.jpg" data-photo-slot="0" alt="櫻花步道微笑婚紗" width="896" height="1200" />
+              <img class="slide" src="../../assets/web/gallery-3.jpg" data-photo-slot="1" alt="白木涼亭合影" width="896" height="1200" />
+              <img class="slide" src="../../assets/web/editorial-cinema.jpg" data-photo-slot="2" alt="木橋合影" width="896" height="1200" />
+            </div>
+          </div>
+
+          <!-- 3-frame stepped SVG hand-drawn outline -->
+          <svg class="cel-boil-svg" viewBox="0 0 320 400" fill="none" aria-hidden="true">
+            <path class="cel-path-a" d="M18 32 C68 6 250 7 298 30 C316 96 314 316 296 372 C240 395 72 394 20 370 C4 304 6 98 18 32 Z" stroke="#2e2924" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="cel-path-b" d="M21 30 C74 10 246 4 300 33 C312 104 317 312 293 374 C236 391 78 397 18 367 C8 300 4 102 21 30 Z" stroke="#2e2924" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="cel-path-c" d="M16 34 C72 4 254 10 296 28 C318 92 310 320 298 369 C244 397 70 390 23 372 C3 308 8 94 16 34 Z" stroke="#2e2924" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+
+          <svg class="cel-sparkle cel-sparkle--left" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill="#ffe29a" stroke="#2e2924" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <svg class="cel-sparkle cel-sparkle--right" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 27 C16 27 5 19 5 11.5 C5 7.5 8 5 11.5 5 C13.8 5 15.2 6.2 16 7.8 C16.8 6.2 18.2 5 20.5 5 C24 5 27 7.5 27 11.5 C27 19 16 27 16 27 Z" fill="#f29aa4" stroke="#2e2924" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="cel-caption">
+        <p class="cel-en" data-bind="coupleEn">Julian &amp; Claire</p>
+        <h1 class="cel-zh" data-bind="coupleZh">林予安 ＆ 蘇語晴</h1>
+        <div>
+          <span class="cel-meta-pill">
+            <span data-bind="dateDisplay">2027 年 10 月 16 日（六）</span>
+            <span>·</span>
+            <span data-bind="venueName">沐光花園酒店</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">給親友的一段話</span>
+        <h2 class="m-title">秋日午餐聚會</h2>
+      </div>
+      <p class="m-story" data-bind="story"></p>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">婚宴日期</span>
+        <h2 class="m-title">十月行事曆</h2>
+      </div>
+      <div data-wedding-calendar></div>
+    </section>
+
+    <section class="m-sec" data-mobile-gallery>
+      <div class="ecms-carousel-head">
+        <div>
+          <span class="m-kicker">婚紗相簿</span>
+          <h2 class="m-title">精選組照</h2>
+        </div>
+        <span class="ecms-carousel-counter" data-gallery-counter>1 / 5</span>
+      </div>
+      <div class="ecms-carousel-track">
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-2.jpg" data-photo-slot="1" data-lightbox alt="婚紗照 1" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-3.jpg" data-photo-slot="2" data-lightbox alt="婚紗照 2" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/editorial-cinema.jpg" data-photo-slot="3" data-lightbox alt="婚紗照 3" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-1.jpg" data-photo-slot="4" data-lightbox alt="婚紗照 4" width="896" height="1200" loading="lazy" /></figure>
+        <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-4.jpg" data-photo-slot="5" data-lightbox alt="婚紗照 5" width="896" height="1200" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">當日流程</span>
+        <h2 class="m-title">時間安排</h2>
+      </div>
+      <ul class="ecms-schedule-list" data-bind="schedule"></ul>
+    </section>
+
+    <section class="m-sec">
+      <div class="m-sec-head">
+        <span class="m-kicker">地點與交通</span>
+        <h2 class="m-title">婚宴場地</h2>
+      </div>
+      <div class="ecms-venue-card">
+        <h3 class="ecms-venue-name" data-bind="venueName">沐光花園酒店</h3>
+        <p class="ecms-venue-hall" data-bind="venueHall">三樓 晴空廳</p>
+        <p class="ecms-venue-meta" data-bind="venueAddress"></p>
+        <p class="ecms-venue-meta" data-bind="venueTransport"></p>
+        <p class="ecms-venue-meta">建議穿搭：<span data-bind="dressCode"></span></p>
+        <div class="ecms-venue-actions">
+          <button type="button" id="addToCalendar" class="ecms-action-btn" data-i18n="addToCalendar">加入行事曆</button>
+          <a id="openMaps" href="#" target="_blank" rel="noopener noreferrer" class="ecms-action-btn is-solid" data-i18n="openMaps">Google 地圖路線</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec" id="highlights">
+      <div class="m-sec-head">
+        <span class="m-kicker">前廳活動</span>
+        <h2 class="m-title">現場交流空間</h2>
+      </div>
+      <div class="ecms-highlights-stack" data-bind="highlights"></div>
+    </section>
+
+    <section class="m-sec" id="seating">
+      <div class="m-sec-head">
+        <span class="m-kicker">座席導引</span>
+        <h2 class="m-title">入席座位查詢</h2>
+      </div>
+      <div data-editorial-seating></div>
+    </section>
+
+    <section class="m-sec" id="rsvp">
+      <div class="m-sec-head">
+        <span class="m-kicker">席次確認</span>
+        <h2 class="m-title">出席回覆</h2>
+      </div>
+      <div data-mobile-rsvp></div>
+    </section>
+
+    <footer class="m-footer">
+      <span data-bind="footer"></span>
+    </footer>
+  </main>
+
+  <script>window.WEDDING_CONFIG = {};</script>
+  <script src="../../templates/editorial/editorial-cms.js"></script>
+</body>
+</html>
