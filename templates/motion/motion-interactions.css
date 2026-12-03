@@ -18,6 +18,10 @@
 
 .mobile-app-shell .m-sec-head {
   margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 /* 2. Theme-Loyal Motif Section Dividers (── ◆ ──) */
