@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Captures authentic 9:16 mobile hero screenshots (396x704 @2x -> 792x1408 JPEG)
- * for all 29 live wedding routes in _site/w/<slug>/ into assets/web/previews/<slug>.jpg.
+ * for all 28 live wedding routes in _site/w/<slug>/ into assets/web/previews/<slug>.jpg.
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -22,8 +22,7 @@ const SLUGS = [
   'cinematic', 'minimal', 'nature', 'romantic', 'vintage',
   'card06', 'card07a', 'card07b', 'card09',
   'card11a', 'card11b', 'card11c', 'card11d', 'card11e',
-  'card13', 'card14', 'card14-dark', 'card15', 'card16', 'card17',
-  'josh-mina'
+  'card13', 'card14', 'card14-dark', 'card15', 'card16', 'card17'
 ];
 
 const MIME = {

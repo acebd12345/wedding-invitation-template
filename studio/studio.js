@@ -35,8 +35,7 @@
     { slug: 'card14-dark', name: '深黑銀鹽暗房底片', cat: 'cards', coupleZh: '霍西洲 ＆ 姜穗寧', coupleEn: 'Xi-Zhou & Sui-Ning' },
     { slug: 'card15', name: '角框留白幻燈', cat: 'cards', coupleZh: '裴司衍 ＆ 宋晚星', coupleEn: 'Si-Yan & Wan-Xing' },
     { slug: 'card16', name: '雙欄捲軸寫真', cat: 'cards', coupleZh: '顧亦寒 ＆ 許知意', coupleEn: 'Yi-Han & Zhi-Yi' },
-    { slug: 'card17', name: '對角斜切寫真', cat: 'cards', coupleZh: '傅硯辭 ＆ 沈初念', coupleEn: 'Yan-Ci & Chu-Nian' },
-    { slug: 'scrapbook', name: '勃艮第手工紙拼貼', cat: 'scrapbook', route: 'josh-mina', coupleZh: '陸竟池 ＆ 宋知念', coupleEn: 'Jing-Chi & Zhi-Nian' }
+    { slug: 'card17', name: '對角斜切寫真', cat: 'cards', coupleZh: '傅硯辭 ＆ 沈初念', coupleEn: 'Yan-Ci & Chu-Nian' }
   ];
 
   const VALID_TABLE_IDS = [
@@ -163,7 +162,7 @@
         if (parsed && typeof parsed === 'object') {
           return {
             template: TEMPLATES.some(t => t.slug === parsed.template) ? parsed.template : def.template,
-            catFilter: parsed.catFilter || 'all',
+            catFilter: (parsed.catFilter && parsed.catFilter !== 'scrapbook') ? parsed.catFilter : 'all',
             settings: Object.assign({}, def.settings, parsed.settings || {}),
             photos: Array.isArray(parsed.photos) && parsed.photos.length === 5 ? parsed.photos : def.photos,
             invSchedule: Array.isArray(parsed.invSchedule) && parsed.invSchedule.length > 0 ? parsed.invSchedule : def.invSchedule,

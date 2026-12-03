@@ -3,30 +3,6 @@
   "baseUrl": "https://acebd12345.github.io/wedding-invitation-template",
   "clients": [
     {
-      "slug": "josh-mina",
-      "coupleName": "陸竟池 ＆ 宋知念",
-      "coupleEn": "Jing-Chi & Zhi-Nian",
-      "demoCouple": ["陸竟池", "宋知念"],
-      "template": "scrapbook",
-      "showDemoSwitcher": true,
-      "sheetId": "",
-      "mode": "snapshot",
-      "status": "active",
-      "expiresAt": "",
-      "ogTitle": "陸竟池 ＆ 宋知念 婚禮邀請｜勃艮第手工紙拼貼",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店 3F 晴空廳｜復古手工紙喜帖與 29 桌互動座位查詢（示範用虛擬資料）",
-      "ogImage": "",
-      "demoSettings": {
-        "site_title": "陸竟池 ＆ 宋知念 婚禮邀請｜勃艮第手工紙拼貼",
-        "nav_brand": "陸 ＆ 宋",
-        "couple_title": "陸竟池 ＆ 宋知念",
-        "couple_title_zh": "陸竟池 ＆ 宋知念",
-        "couple_title_en": "Jing-Chi & Zhi-Nian",
-        "monogram": "JS",
-        "closing_meta": "陸竟池 ＆ 宋知念 · 2027.10.16"
-      }
-    },
-    {
       "slug": "cinematic-demo",
       "coupleName": "陸霆驍 ＆ 姜晚",
       "coupleEn": "Ting-Xiao & Jiang Wan",

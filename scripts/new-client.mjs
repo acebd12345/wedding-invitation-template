@@ -13,7 +13,6 @@ const rootDir = path.resolve(__dirname, '..');
 const clientsPath = path.join(rootDir, 'clients.json');
 
 const VALID_TEMPLATES = new Set([
-  'scrapbook',
   'mg-aurora', 'mg-lineart', 'mg-bauhaus', 'mg-collage',
   'mg-celboil', 'mg-liquid', 'mg-pixel', 'mg-paperclip',
   'cinematic', 'minimal', 'nature', 'romantic', 'vintage',
@@ -21,13 +20,12 @@ const VALID_TEMPLATES = new Set([
   'card11a', 'card11b', 'card11c', 'card11d', 'card11e',
   'card13', 'card14', 'card14-dark', 'card15', 'card16', 'card17'
 ]);
-const [, , rawSlug, coupleName, rawSheet = '', arg4 = 'scrapbook', arg5 = 'snapshot'] = process.argv;
+const [, , rawSlug, coupleName, rawSheet = '', arg4 = 'mg-aurora', arg5 = 'snapshot'] = process.argv;
 
 if (!rawSlug || !coupleName) {
   console.error('用法：node scripts/new-client.mjs <slug> "<新人名稱>" "<試算表ID或網址>" [版型] [snapshot|live]');
-  console.error('可用版型（共 29 款）：');
-  console.error('  動態風：mg-aurora | mg-lineart | mg-bauhaus | mg-collage | mg-celboil | mg-liquid | mg-pixel | mg-paperclip');
-  console.error('  拼貼風：scrapbook（預設）');
+  console.error('可用版型（共 28 款）：');
+  console.error('  動態風：mg-aurora（預設） | mg-lineart | mg-bauhaus | mg-collage | mg-celboil | mg-liquid | mg-pixel | mg-paperclip');
   console.error('  編輯誌：cinematic | minimal | nature | romantic | vintage');
   console.error('  互動卡：card06 | card07a | card07b | card09 | card11a | card11b | card11c | card11d | card11e | card13 | card14 | card14-dark | card15 | card16 | card17');
   console.error('範例：node scripts/new-client.mjs kevin-alice "Kevin & Alice" "https://docs.google.com/spreadsheets/d/1AbCd.../edit" card11b snapshot');
@@ -48,7 +46,7 @@ function extractSheetId(raw) {
 }
 
 // Allow skipping template arg cleanly: new-client.mjs slug "Name" "sheet" live
-let template = VALID_TEMPLATES.has(arg4) ? arg4 : 'scrapbook';
+let template = VALID_TEMPLATES.has(arg4) ? arg4 : 'mg-aurora';
 let mode = (arg4 === 'live' || arg5 === 'live') ? 'live' : 'snapshot';
 
 const sheetId = extractSheetId(rawSheet);

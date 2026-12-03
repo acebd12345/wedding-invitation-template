@@ -1182,7 +1182,7 @@
       bar.innerHTML =
         (showDemo
           ? '<div class="ecms-demo-drawer">' +
-              '<a class="ecms-demo-pill" href="../../catalog/">全部 29 款</a>' +
+              '<a class="ecms-demo-pill" href="../../catalog/">全部 28 款</a>' +
               drawerThemes.map(item =>
                 '<a class="ecms-demo-pill' + (item.slug === curTheme ? ' is-active' : '') + '" href="../' + item.slug + '/">' +
                   escapeHtml(item.label) +
