@@ -1,0 +1,473 @@
+/* Shared Micro-Interaction & Layout Polish for Motion-Design Collection (8 Themes) */
+
+/* 1. Compact Alternating Section Rhythm */
+.mobile-app-shell .m-sec {
+  position: relative;
+  padding: 36px 18px 34px;
+}
+
+@media (min-width: 420px) {
+  .mobile-app-shell .m-sec {
+    padding: 40px 22px 36px;
+  }
+}
+
+.mobile-app-shell .m-sec.is-alt {
+  background: var(--sec-alt-bg, transparent);
+}
+
+.mobile-app-shell .m-sec-head {
+  margin-bottom: 18px;
+}
+
+/* 2. Theme-Loyal Motif Section Dividers (── ◆ ──) */
+.m-sec-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 196px;
+  margin: 30px auto 0;
+  opacity: 0;
+  transition: opacity 0.75s ease 0.18s;
+}
+
+section.m-sec.in-view .m-sec-divider {
+  opacity: 1;
+}
+
+.m-sec-divider .m-ln {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent, #9f5b7c));
+  opacity: 0.48;
+}
+
+.m-sec-divider .m-ln.m-ln-r {
+  background: linear-gradient(to left, transparent, var(--accent, #9f5b7c));
+}
+
+.m-sec-divider .m-motif-orn {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  background: var(--accent, #9f5b7c);
+  clip-path: var(--motif-clip, polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%));
+  border-radius: var(--motif-radius, 0px);
+}
+
+/* 3. Scroll-Triggered Stagger Reveals */
+.m-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.68s ease, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+section.m-sec.in-view .m-reveal,
+.m-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.m-stagger-1 { transition-delay: 0.05s; }
+.m-stagger-2 { transition-delay: 0.12s; }
+.m-stagger-3 { transition-delay: 0.19s; }
+.m-stagger-4 { transition-delay: 0.26s; }
+.m-stagger-5 { transition-delay: 0.33s; }
+.m-stagger-6 { transition-delay: 0.40s; }
+
+/* Title accent underline draw-in */
+.mobile-app-shell .m-title {
+  position: relative;
+  display: inline-block;
+}
+
+.mobile-app-shell .m-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--accent, #9f5b7c);
+  opacity: 0.65;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+section.m-sec.in-view .m-title::after,
+.mobile-app-shell .m-title:hover::after {
+  transform: scaleX(1);
+}
+
+/* 4. Story Quote Marks & Draw-In Couple Signature */
+.m-story-wrap {
+  position: relative;
+}
+
+.m-story-wrap::before,
+.m-story-wrap::after {
+  position: absolute;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 46px;
+  line-height: 1;
+  color: var(--accent, #9f5b7c);
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 3;
+  transform: scale(0);
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+}
+
+.m-story-wrap::before {
+  content: "“";
+  top: -12px;
+  left: 10px;
+}
+
+.m-story-wrap::after {
+  content: "”";
+  bottom: -24px;
+  right: 12px;
+}
+
+section.m-sec.in-view .m-story-wrap::before,
+section.m-sec.in-view .m-story-wrap::after {
+  transform: scale(1);
+}
+
+.m-story-sign {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--accent, #9f5b7c);
+}
+
+.m-story-sign::before,
+.m-story-sign::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--accent, #9f5b7c);
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+}
+
+.m-story-sign::after {
+  transform-origin: left center;
+}
+
+section.m-sec.in-view .m-story-sign::before,
+section.m-sec.in-view .m-story-sign::after {
+  transform: scaleX(1);
+}
+
+/* 5. Symmetrical 2x2 Interactive Schedule Cards (NO top-left accent tabs) */
+.ecms-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.sched-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 18px 10px 16px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  border-radius: var(--radius-card, 14px);
+  border: 1px solid var(--rule, rgba(31, 28, 24, 0.16));
+  background: var(--card, #ffffff);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.m-sched-icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent, #9f5b7c);
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+}
+
+.m-sched-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sched-time {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent, #9f5b7c);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.sched-name {
+  margin: 2px 0 0;
+  font-family: var(--font-serif, var(--font-sans, sans-serif));
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink, #1f1c18);
+  line-height: 1.3;
+  transition: color 0.25s ease;
+}
+
+.sched-sub {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted, #6c6458);
+  line-height: 1.3;
+}
+
+.sched-card:hover,
+.sched-card.is-clicked {
+  transform: translateY(-3px);
+  border-color: var(--accent, #9f5b7c);
+}
+
+.sched-card:hover .m-sched-icon,
+.sched-card.is-clicked .m-sched-icon {
+  transform: rotate(8deg) scale(1.14);
+}
+
+.sched-card:hover .sched-name,
+.sched-card.is-clicked .sched-name {
+  color: var(--accent, #9f5b7c);
+}
+
+/* 6. Tactile Highlight Cards, Calendar Countdown Units & Click Ripple */
+.highlight-card,
+.cd-unit,
+.ecms-venue-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.highlight-card {
+  cursor: pointer;
+}
+
+.highlight-card:hover,
+.highlight-card.is-clicked,
+.cd-unit:hover,
+.cd-unit.is-clicked {
+  transform: translateY(-2px);
+  border-color: var(--accent, #9f5b7c);
+}
+
+@keyframes mRippleOut {
+  0% {
+    transform: scale(0);
+    opacity: 0.62;
+  }
+  100% {
+    transform: scale(22);
+    opacity: 0;
+  }
+}
+
+.m-ripple {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: var(--accent, #9f5b7c);
+  clip-path: var(--motif-clip, polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%));
+  border-radius: var(--motif-radius, 0px);
+  pointer-events: none;
+  z-index: 4;
+  animation: mRippleOut 0.68s ease-out forwards;
+}
+
+/* 7. RSVP Corner Ornaments & Focus-Within Label Bullets */
+.ecms-rsvp-card {
+  position: relative;
+}
+
+.m-rsvp-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--accent, #9f5b7c);
+  clip-path: var(--motif-clip, polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%));
+  border-radius: var(--motif-radius, 0px);
+  pointer-events: none;
+  z-index: 3;
+  transform: scale(0);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.m-rsvp-corner.tl { top: -5px; left: -5px; transition-delay: 0.14s; }
+.m-rsvp-corner.tr { top: -5px; right: -5px; transition-delay: 0.22s; }
+.m-rsvp-corner.bl { bottom: -5px; left: -5px; transition-delay: 0.30s; }
+.m-rsvp-corner.br { bottom: -5px; right: -5px; transition-delay: 0.38s; }
+
+section.m-sec.in-view .m-rsvp-corner {
+  transform: scale(1);
+}
+
+.ecms-field label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.24s ease;
+}
+
+.ecms-field label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  background: var(--accent, #9f5b7c);
+  clip-path: var(--motif-clip, polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%));
+  border-radius: var(--motif-radius, 0px);
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ecms-field:focus-within label {
+  color: var(--accent, #9f5b7c);
+}
+
+.ecms-field:focus-within label::before {
+  transform: rotate(60deg) scale(1.3);
+}
+
+/* 8. Quiet Hero Bottom Scroll Cue (strictly hidden in previews & after scroll) */
+@keyframes mScrollBob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 4px); }
+}
+
+.m-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  transform: translate(-50%, 0);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink, #1f1c18);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  animation: mScrollBob 2.2s ease-in-out infinite;
+}
+
+.m-scroll-cue.is-hidden {
+  opacity: 0;
+  animation: none;
+}
+
+/* Theme Interactive Hero States */
+.col-mini-clip,
+.col-stamp,
+.aur-photo-card,
+.ln-stage,
+.bau-arch-photo,
+.bau-circle-cell,
+.bau-dial-cell,
+.cel-frame-wrap,
+.liq-photo-blob,
+.pix-viewport,
+.pix-dialog,
+.pap-sticker {
+  cursor: pointer;
+}
+
+.col-mini-clip,
+.col-stamp,
+.pap-sticker,
+.liq-photo-blob {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.col-mini-clip.is-popped {
+  transform: rotate(-3deg) scale(1.08);
+}
+
+.col-stamp.is-stamped {
+  transform: rotate(-16deg) scale(1.12) !important;
+}
+
+.pap-sticker.is-lifted {
+  transform: translateY(-4px) scale(1.015);
+}
+
+@keyframes celBurstFloat {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+  100% { transform: translate(var(--bx, 0px), var(--by, -34px)) scale(1.15); opacity: 0; }
+}
+
+.m-cel-burst {
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+  animation: celBurstFloat 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Preview Shot & Reduced Motion Safety */
+body.is-preview-shot .m-scroll-cue {
+  display: none !important;
+}
+
+body.is-preview-shot .m-reveal,
+body.is-preview-shot .m-sec-divider,
+body.is-preview-shot .m-story-wrap::before,
+body.is-preview-shot .m-story-wrap::after,
+body.is-preview-shot .m-story-sign::before,
+body.is-preview-shot .m-story-sign::after,
+body.is-preview-shot .m-title::after,
+body.is-preview-shot .m-rsvp-corner {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-reveal,
+  .m-sec-divider,
+  .m-story-wrap::before,
+  .m-story-wrap::after,
+  .m-story-sign::before,
+  .m-story-sign::after,
+  .m-title::after,
+  .m-rsvp-corner,
+  .m-scroll-cue {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .m-scroll-cue {
+    transform: translate(-50%, 0) !important;
+  }
+}

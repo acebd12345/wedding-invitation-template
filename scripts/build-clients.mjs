@@ -259,6 +259,14 @@ function buildEditorialHtml({ editorialHtml, client, baseUrl, resolvedMeta, conf
     'src="../../templates/editorial/editorial-cms.js"',
     `src="../../templates/editorial/editorial-cms.js?v=${buildHash}"`
   );
+  html = html.replace(
+    'href="../../templates/motion/motion-interactions.css"',
+    `href="../../templates/motion/motion-interactions.css?v=${buildHash}"`
+  );
+  html = html.replace(
+    'src="../../templates/motion/motion-interactions.js"',
+    `src="../../templates/motion/motion-interactions.js?v=${buildHash}"`
+  );
 
   const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
   html = html.replace('<script>window.WEDDING_CONFIG = {};</script>', configInline);
@@ -303,6 +311,8 @@ async function main() {
     'templates/motion/mg-liquid.html',
     'templates/motion/mg-pixel.html',
     'templates/motion/mg-paperclip.html',
+    'templates/motion/motion-interactions.css',
+    'templates/motion/motion-interactions.js',
     'templates/cards/card-cms.css',
     'templates/cards/card-cms.js'
   ]);
@@ -340,6 +350,11 @@ async function main() {
   fs.mkdirSync(path.join(outDir, 'templates/editorial'), { recursive: true });
   fs.copyFileSync(path.join(rootDir, 'templates/editorial/editorial-cms.css'), path.join(outDir, 'templates/editorial/editorial-cms.css'));
   fs.copyFileSync(path.join(rootDir, 'templates/editorial/editorial-cms.js'), path.join(outDir, 'templates/editorial/editorial-cms.js'));
+
+  // Copy shared motion interaction assets
+  fs.mkdirSync(path.join(outDir, 'templates/motion'), { recursive: true });
+  fs.copyFileSync(path.join(rootDir, 'templates/motion/motion-interactions.css'), path.join(outDir, 'templates/motion/motion-interactions.css'));
+  fs.copyFileSync(path.join(rootDir, 'templates/motion/motion-interactions.js'), path.join(outDir, 'templates/motion/motion-interactions.js'));
 
   // Copy interactive card CMS assets (skip raw template HTML copies in _site/templates/cards/)
   fs.mkdirSync(path.join(outDir, 'templates/cards'), { recursive: true });

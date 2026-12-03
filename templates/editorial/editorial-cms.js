@@ -76,7 +76,8 @@
   const DEFAULT_SCHEDULE = [
     { zh: '迎賓茶敘', en: 'Welcome Drinks', time: '11:30' },
     { zh: '親友入席', en: 'Guest Seating', time: '12:00' },
-    { zh: '午宴開席', en: 'Luncheon Service', time: '12:30' }
+    { zh: '午宴開席', en: 'Luncheon Service', time: '12:30' },
+    { zh: '送客合影', en: 'Farewell Photos', time: '14:30' }
   ];
 
   const DEFAULT_HIGHLIGHTS = [
@@ -546,9 +547,10 @@
       slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
       if (reduceMotion || isPreviewShot) return;
       state.slideTimer = setInterval(() => {
-        slides[idx].classList.remove('is-active');
-        idx = (idx + 1) % slides.length;
-        slides[idx].classList.add('is-active');
+        const cur = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
+        const nxt = (cur + 1) % slides.length;
+        slides[cur].classList.remove('is-active');
+        slides[nxt].classList.add('is-active');
       }, 4800);
     });
   }

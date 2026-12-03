@@ -14,8 +14,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../templates/editorial/editorial-cms.css" />
+  <link rel="stylesheet" href="../../templates/motion/motion-interactions.css" />
   <style>
     :root {
+      --sec-alt-bg: #efe9d1;
+      --motif-clip: none;
+      --motif-radius: 0px;
       --app-backdrop: #cce6f4;
       --paper: #f7f3e2;
       --card: #ffffff;
@@ -254,11 +258,17 @@
       box-shadow: 4px 4px 0 var(--ink);
     }
 
-    .ecms-schedule-list li {
+    .ecms-schedule-list li,
+    .sched-card {
       border-radius: 0;
       border: 2px solid var(--ink);
       background: #ffffff;
       box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .sched-card .sched-time {
+      font-family: var(--font-display);
+      font-size: 11px;
     }
 
     .ecms-cal-ym {
@@ -378,7 +388,7 @@
         <span class="m-kicker">SAVE DATE</span>
         <h2 class="m-title">十月行事曆</h2>
       </div>
-      <div data-wedding-calendar></div>
+      <div class="m-reveal m-stagger-1" data-wedding-calendar></div>
     </section>
 
     <section class="m-sec" data-mobile-gallery>
@@ -389,7 +399,7 @@
         </div>
         <span class="ecms-carousel-counter" data-gallery-counter>1 / 5</span>
       </div>
-      <div class="ecms-carousel-track">
+      <div class="ecms-carousel-track m-reveal m-stagger-1">
         <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-2.jpg" data-photo-slot="1" data-lightbox alt="婚紗照 1" width="896" height="1200" loading="lazy" /></figure>
         <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-1.jpg" data-photo-slot="2" data-lightbox alt="婚紗照 2" width="896" height="1200" loading="lazy" /></figure>
         <figure class="ecms-carousel-slide"><img src="../../assets/web/gallery-3.jpg" data-photo-slot="3" data-lightbox alt="婚紗照 3" width="896" height="1200" loading="lazy" /></figure>
@@ -403,7 +413,7 @@
         <span class="m-kicker">TIMELINE</span>
         <h2 class="m-title">當日時間表</h2>
       </div>
-      <ul class="ecms-schedule-list" data-bind="schedule"></ul>
+      <div class="ecms-schedule-grid" data-bind="schedule" data-schedule-mode="cards"></div>
     </section>
 
     <section class="m-sec">
@@ -411,7 +421,7 @@
         <span class="m-kicker">WORLD MAP</span>
         <h2 class="m-title">婚宴場地</h2>
       </div>
-      <div class="ecms-venue-card">
+      <div class="ecms-venue-card m-reveal m-stagger-1">
         <h3 class="ecms-venue-name" data-bind="venueName">沐光花園酒店</h3>
         <p class="ecms-venue-hall" data-bind="venueHall">三樓 晴空廳</p>
         <p class="ecms-venue-meta" data-bind="venueAddress"></p>
@@ -429,7 +439,7 @@
         <span class="m-kicker">SIDE QUESTS</span>
         <h2 class="m-title">現場交流空間</h2>
       </div>
-      <div class="ecms-highlights-stack" data-bind="highlights"></div>
+      <div class="ecms-highlights-stack m-reveal m-stagger-1" data-bind="highlights"></div>
     </section>
 
     <section class="m-sec" id="seating">
@@ -437,7 +447,7 @@
         <span class="m-kicker">PARTY SEATING</span>
         <h2 class="m-title">入席座位查詢</h2>
       </div>
-      <div data-editorial-seating></div>
+      <div class="m-reveal m-stagger-1" data-editorial-seating></div>
     </section>
 
     <section class="m-sec" id="rsvp">
@@ -445,7 +455,7 @@
         <span class="m-kicker">JOIN PARTY</span>
         <h2 class="m-title">出席回覆</h2>
       </div>
-      <div data-mobile-rsvp></div>
+      <div class="m-reveal m-stagger-1" data-mobile-rsvp></div>
     </section>
 
     <footer class="m-footer">
@@ -455,5 +465,6 @@
 
   <script>window.WEDDING_CONFIG = {};</script>
   <script src="../../templates/editorial/editorial-cms.js"></script>
+  <script src="../../templates/motion/motion-interactions.js"></script>
 </body>
 </html>
