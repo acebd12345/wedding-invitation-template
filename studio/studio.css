@@ -96,6 +96,14 @@ a {
   overflow-x: auto;
   scrollbar-width: none;
   max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .st-tab {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
 }
 
 .st-tabs::-webkit-scrollbar {
@@ -210,16 +218,23 @@ textarea:focus-visible {
 
 .st-editor-col {
   min-width: 0;
+  max-width: 100%;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 
 .st-panel {
+  min-width: 0;
+  max-width: 100%;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 
 .st-card {
+  min-width: 0;
+  max-width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -282,6 +297,9 @@ textarea:focus-visible {
 }
 
 .st-tpl-grid {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 108px;
@@ -354,17 +372,22 @@ textarea:focus-visible {
 /* Forms (16px+ inputs to prevent iOS zoom) */
 .st-form-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+  min-width: 0;
 }
 
 @media (min-width: 640px) {
   .st-form-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .st-span-2 {
     grid-column: 1 / -1;
   }
+}
+
+.st-field {
+  min-width: 0;
 }
 
 .st-field label {
@@ -397,11 +420,13 @@ textarea:focus-visible {
 /* Photo Uploader Slots */
 .st-photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
   gap: 12px;
+  min-width: 0;
 }
 
 .st-photo-slot {
+  min-width: 0;
   border: 1px dashed rgba(34, 30, 26, 0.24);
   border-radius: 12px;
   padding: 10px;
@@ -488,16 +513,21 @@ textarea:focus-visible {
 
 .st-inv-sched-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
+  min-width: 0;
 }
 
 .st-inv-sched-row {
   display: grid;
-  grid-template-columns: 84px 1fr 1fr;
+  grid-template-columns: 74px minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
+  min-width: 0;
 }
 
 .st-inv-sched-row input {
+  width: 100%;
+  min-width: 0;
   padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid rgba(34, 30, 26, 0.16);
@@ -508,17 +538,19 @@ textarea:focus-visible {
 /* Tab 2: Guests & Wishes */
 .st-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  min-width: 0;
 }
 
 @media (min-width: 680px) {
   .st-kpi-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .st-kpi {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -556,6 +588,9 @@ textarea:focus-visible {
 }
 
 .st-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -631,14 +666,17 @@ textarea:focus-visible {
 
 .st-studio-wish-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
+  min-width: 0;
 }
 
 .st-studio-wish-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -694,6 +732,7 @@ textarea:focus-visible {
 
 .st-flow-checks {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -802,18 +841,21 @@ textarea:focus-visible {
 
 .st-timeline-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  min-width: 0;
 }
 
 .st-step-row {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 10px 12px;
   padding: 12px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: #ffffff;
   align-items: center;
+  min-width: 0;
 }
 
 .st-step-row.is-done {
@@ -845,6 +887,8 @@ textarea:focus-visible {
 
 .st-step-fields input,
 .st-step-fields select {
+  width: 100%;
+  min-width: 0;
   padding: 7px 9px;
   border-radius: 8px;
   border: 1px solid rgba(34, 30, 26, 0.16);
@@ -860,13 +904,14 @@ textarea:focus-visible {
 /* Tab 4: Export & Client Onboarding */
 .st-export-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  min-width: 0;
 }
 
 @media (min-width: 640px) {
   .st-export-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -914,6 +959,7 @@ textarea:focus-visible {
   font-size: 12px;
   line-height: 1.55;
   overflow-x: auto;
+  max-width: 100%;
 }
 
 /* Right Sticky Phone Preview Pane */
