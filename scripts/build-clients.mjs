@@ -236,6 +236,103 @@ function applyMetaTags(html, { pageUrl, resolvedMeta }) {
   return out;
 }
 
+const HONGGUO_SUPPORT_CAST = [
+  { name: '封硯', table: '1', group: '男方世交', note: '' },
+  { name: '桑鹿', table: '1', group: '男方世交', note: '素食' },
+  { name: '段休冥', table: '2', group: '男方至親', note: '' },
+  { name: '鹿鳴于', table: '2', group: '男方至親', note: '' },
+  { name: '宋知節', table: '3', group: '女方親友', note: '兒童座椅 x1' },
+  { name: '時穗', table: '3', group: '女方親友', note: '' },
+  { name: '傅景深', table: '5', group: '商界摯友', note: '' },
+  { name: '溫知意', table: '5', group: '商界摯友', note: '素食' },
+  { name: '顧景琛', table: '6', group: '女方閨蜜團', note: '' },
+  { name: '沈清辭', table: '6', group: '女方閨蜜團', note: '' },
+  { name: '陸霆驍', table: '7', group: '豪門長輩', note: '' },
+  { name: '姜晚', table: '7', group: '豪門長輩', note: '素食' },
+  { name: '裴時瑾', table: '9', group: '設計學院同窗', note: '' },
+  { name: '阮星晚', table: '9', group: '設計學院同窗', note: '' },
+  { name: '霍沉舟', table: '12', group: '男方好友', note: '' },
+  { name: '喬安', table: '14', group: '女方同窗', note: '' },
+  { name: '謝遲', table: '18', group: '集團特助桌', note: '' },
+  { name: '姜枝', table: '29', group: '親子同樂桌', note: '兒童餐 x1' }
+];
+
+const HONGGUO_BACKUP_NAMES = ['許南音', '傅時宴', '溫舒意', '沈修瑾', '蘇晚', '蕭珩', '顧嬌'];
+
+function buildDemoGuests(groom, bride) {
+  const g = String(groom || '周晟安').trim();
+  const b = String(bride || '白清枚').trim();
+  const used = new Set([g, b]);
+  let backupIdx = 0;
+  const pickUnique = (name) => {
+    if (!used.has(name)) {
+      used.add(name);
+      return name;
+    }
+    while (backupIdx < HONGGUO_BACKUP_NAMES.length && used.has(HONGGUO_BACKUP_NAMES[backupIdx])) {
+      backupIdx++;
+    }
+    const alt = HONGGUO_BACKUP_NAMES[backupIdx++] || `${name}（友）`;
+    used.add(alt);
+    return alt;
+  };
+  const out = [
+    { name: '周老爺子', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: '容遇', table: '主桌', group: '主婚人與新人', note: '太奶奶' },
+    { name: '白老夫人', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: '白景山', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: g, table: '主桌', group: '主婚人與新人', note: '新郎' },
+    { name: b, table: '主桌', group: '主婚人與新人', note: '新娘' }
+  ];
+  for (const row of HONGGUO_SUPPORT_CAST) {
+    out.push({
+      name: pickUnique(row.name),
+      table: row.table,
+      group: row.group,
+      note: row.note
+    });
+  }
+  return out;
+}
+
+function buildDemoWishes(groom, bride) {
+  return [
+    { name: '封硯 ＆ 桑鹿', text: `祝${groom}與${bride}新婚快樂，10/16 晴空廳不見不散！`, time: '2027-10-01' },
+    { name: '段休冥 ＆ 鹿鳴于', text: '從江城一路走到紅毯，當天一定準時到場舉杯祝賀！', time: '2027-10-03' },
+    { name: '容遇太奶奶', text: '祝兩位琴瑟和鳴、歲歲安穩喜樂。', time: '2027-10-05' }
+  ];
+}
+
+function applyStaticDemoNames(html, client, mode) {
+  if (!client || !client.demoSettings || !Array.isArray(client.demoCouple) || client.demoCouple.length < 2) {
+    return html;
+  }
+  const [groom, bride] = client.demoCouple;
+  const coupleZh = client.demoSettings.couple_title_zh || client.coupleName || `${groom} ＆ ${bride}`;
+  const coupleEn = client.demoSettings.couple_title_en || client.coupleEn || coupleZh;
+  let out = html;
+  if (mode === 'editorial') {
+    out = out
+      .replace(/林予安\s*＆\s*蘇語晴/g, escapeAttr(coupleZh))
+      .replace(/Julian\s*&amp;\s*Claire/gi, escapeAttr(coupleEn))
+      .replace(/Julian\s*&\s*Claire/gi, escapeAttr(coupleEn));
+  } else if (mode === 'card') {
+    out = out
+      .replace(/JULIAN/g, escapeAttr(groom))
+      .replace(/CLAIRE/g, escapeAttr(bride))
+      .replace(/Julian\s*<span class="amp">&amp;<\/span>\s*Claire/gi, `${escapeAttr(groom)} <span class="amp">&amp;</span> ${escapeAttr(bride)}`)
+      .replace(/Julian\s*&amp;\s*Claire/g, escapeAttr(coupleZh))
+      .replace(/Julian\s*&\s*Claire/g, escapeAttr(coupleZh));
+  } else if (mode === 'scrapbook') {
+    out = out
+      .replace(/Julian\+%26\+Claire/g, `${encodeURIComponent(groom)}+%26+${encodeURIComponent(bride)}`)
+      .replace(/Julian and Claire/g, escapeAttr(coupleZh))
+      .replace(/Julian\s*&amp;\s*Claire/g, escapeAttr(coupleZh))
+      .replace(/Julian\s*&\s*Claire/g, escapeAttr(coupleZh));
+  }
+  return out;
+}
+
 function buildScrapbookHtml({ templateHtml, client, baseUrl, resolvedMeta, configObj, buildHash }) {
   let html = templateHtml;
   html = html.replace(/href="\.\/fonts\/wedding-hand\.css"/g, 'href="../../fonts/wedding-hand.css"');
@@ -245,6 +342,7 @@ function buildScrapbookHtml({ templateHtml, client, baseUrl, resolvedMeta, confi
 
   const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
   html = html.replace('<script src="./config.js"></script>', configInline);
+  html = applyStaticDemoNames(html, client, 'scrapbook');
 
   return applyMetaTags(html, { pageUrl: `${baseUrl}/w/${client.slug}/`, resolvedMeta });
 }
@@ -270,6 +368,7 @@ function buildEditorialHtml({ editorialHtml, client, baseUrl, resolvedMeta, conf
 
   const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
   html = html.replace('<script>window.WEDDING_CONFIG = {};</script>', configInline);
+  html = applyStaticDemoNames(html, client, 'editorial');
 
   return applyMetaTags(html, { pageUrl: `${baseUrl}/w/${client.slug}/`, resolvedMeta });
 }
@@ -287,12 +386,14 @@ function buildCardHtml({ cardHtml, client, baseUrl, resolvedMeta, configObj, bui
 
   const configInline = `<script>window.WEDDING_CONFIG = ${JSON.stringify(configObj).replace(/</g, '\\u003c')};</script>`;
   html = html.replace('<script>window.WEDDING_CONFIG = {};</script>', configInline);
+  html = applyStaticDemoNames(html, client, 'card');
 
   return applyMetaTags(html, { pageUrl: `${baseUrl}/w/${client.slug}/`, resolvedMeta });
 }
 
 async function main() {
   const buildHash = computeBuildHash([
+    'clients.json',
     'styles.css',
     'app.js',
     'catalog.html',
@@ -421,6 +522,13 @@ async function main() {
         if (strictFetch) throw new Error(msg);
         console.warn('WARN:', msg, '-> 退回預設示範資料');
       }
+    } else if (client.demoSettings && mode === 'snapshot') {
+      const [demoGroom, demoBride] = Array.isArray(client.demoCouple) && client.demoCouple.length >= 2
+        ? client.demoCouple
+        : ['周晟安', '白清枚'];
+      snapshotData.settings = Object.assign({}, client.demoSettings);
+      snapshotData.guests = buildDemoGuests(demoGroom, demoBride);
+      snapshotData.wishes = buildDemoWishes(demoGroom, demoBride);
     }
 
     const chosenTemplate = String(client.template || sheetSettings.template || 'scrapbook').trim().toLowerCase();

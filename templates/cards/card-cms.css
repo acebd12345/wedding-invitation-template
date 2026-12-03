@@ -1,6 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&display=swap');
+
 /* Scoped add-on styles for the 15 interactive card wedding websites */
 .ccms-hidden {
   display: none !important;
+}
+
+.card-stage .name,
+.card-stage .names,
+.dh-name,
+.hero-name,
+.subnames,
+.intro-sign,
+.footer-sign {
+  font-family: "Cormorant Infant", "Cormorant Garamond", "Fraunces", "Spectral", "Noto Serif TC", "Songti TC", serif;
 }
 
 /* Contrast lift for light card small secondary labels */
@@ -214,6 +226,7 @@ body[data-card-dark="true"] .ccms-seating-sec {
 
 .ccms-demo-footer-note {
   margin: 10px auto 0;
+  padding: 0 12px 48px;
   max-width: 480px;
   text-align: center;
   color: var(--ccms-muted);

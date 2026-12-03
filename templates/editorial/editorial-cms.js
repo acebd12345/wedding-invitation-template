@@ -41,10 +41,10 @@
   const ASSET_BASE = String(CFG.ASSET_BASE || '../../assets/web/').replace(/\/?$/, '/');
 
   const DEFAULT_SETTINGS = {
-    site_title: '林予安 ＆ 蘇語晴婚禮邀請｜Julian & Claire',
-    couple_title: 'Julian & Claire',
-    couple_title_zh: '林予安 ＆ 蘇語晴',
-    couple_title_en: 'Julian & Claire',
+    site_title: '周晟安 ＆ 白清枚婚禮邀請｜Cheng-An & Qing-Mei',
+    couple_title: 'Cheng-An & Qing-Mei',
+    couple_title_zh: '周晟安 ＆ 白清枚',
+    couple_title_en: 'Cheng-An & Qing-Mei',
     wedding_date: '2027 年 10 月 16 日（六）',
     wedding_datetime: '2027-10-16T12:00:00+08:00',
     venue_name: '沐光花園酒店',
@@ -153,30 +153,36 @@
   ];
 
   const DEFAULT_GUESTS = [
-    { name: '周建國', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: '林淑芬', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: '陳志明', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: '張秀梅', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: 'Julian', table: '主桌', group: '主婚人與新人', note: '新郎' },
-    { name: 'Claire', table: '主桌', group: '主婚人與新人', note: '新娘' },
-    { name: '林美玲', table: '1', group: '女方至親', note: '素食' },
-    { name: '林宗翰', table: '1', group: '女方至親', note: '' },
-    { name: '吳佳穎', table: '3', group: '女方親戚', note: '兒童座椅 x1' },
-    { name: '周志遠', table: '5', group: '男方親友', note: '' },
-    { name: '陳阿嬤', table: '7', group: '女方長輩', note: '素食' },
-    { name: '蘇郁雯', table: '9', group: '女方設計圈好友', note: '' },
-    { name: '黃詩涵', table: '2', group: '男方至親', note: '' },
-    { name: '張雅婷', table: '6', group: '女方閨蜜', note: '' },
-    { name: '王小明', table: '12', group: '男方大學好友', note: '' },
-    { name: '楊雅筑', table: '14', group: '女方大學同學', note: '' },
-    { name: '曾子軒', table: '18', group: '女方公司同事', note: '' },
-    { name: '盧品妤', table: '29', group: '親子好友桌', note: '兒童餐 x1' }
+    { name: '周老爺子', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: '容遇', table: '主桌', group: '主婚人與新人', note: '太奶奶' },
+    { name: '白老夫人', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: '白景山', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: '周晟安', table: '主桌', group: '主婚人與新人', note: '新郎' },
+    { name: '白清枚', table: '主桌', group: '主婚人與新人', note: '新娘' },
+    { name: '封硯', table: '1', group: '男方世交', note: '' },
+    { name: '桑鹿', table: '1', group: '男方世交', note: '素食' },
+    { name: '段休冥', table: '2', group: '男方至親', note: '' },
+    { name: '鹿鳴于', table: '2', group: '男方至親', note: '' },
+    { name: '宋知節', table: '3', group: '女方親友', note: '兒童座椅 x1' },
+    { name: '時穗', table: '3', group: '女方親友', note: '' },
+    { name: '傅景深', table: '5', group: '商界摯友', note: '' },
+    { name: '溫知意', table: '5', group: '商界摯友', note: '素食' },
+    { name: '顧景琛', table: '6', group: '女方閨蜜團', note: '' },
+    { name: '沈清辭', table: '6', group: '女方閨蜜團', note: '' },
+    { name: '陸霆驍', table: '7', group: '豪門長輩', note: '' },
+    { name: '姜晚', table: '7', group: '豪門長輩', note: '素食' },
+    { name: '裴時瑾', table: '9', group: '設計學院同窗', note: '' },
+    { name: '阮星晚', table: '9', group: '設計學院同窗', note: '' },
+    { name: '霍沉舟', table: '12', group: '男方好友', note: '' },
+    { name: '喬安', table: '14', group: '女方同窗', note: '' },
+    { name: '謝遲', table: '18', group: '集團特助桌', note: '' },
+    { name: '姜枝', table: '29', group: '親子同樂桌', note: '兒童餐 x1' }
   ];
 
   const DEFAULT_WISHES = [
-    { name: '佳穎 ＆ 冠宇', text: '祝予安跟語晴新婚快樂，10/16 晴空廳不見不散！', time: '2027-10-01' },
-    { name: '大學設計系同窗', text: '從七年前看你們走到現在，當天一定準時到場祝賀！', time: '2027-10-03' },
-    { name: '怡君阿姨', text: '祝兩位白首偕老、天天開心順心。', time: '2027-10-05' }
+    { name: '封硯 ＆ 桑鹿', text: '祝晟安跟清枚新婚快樂，10/16 晴空廳不見不散！', time: '2027-10-01' },
+    { name: '段休冥 ＆ 鹿鳴于', text: '從江城一路走到紅毯，當天一定準時到場舉杯祝賀！', time: '2027-10-03' },
+    { name: '容遇太奶奶', text: '祝兩位琴瑟和鳴、歲歲安穩喜樂。', time: '2027-10-05' }
   ];
 
   const I18N = {
@@ -336,8 +342,8 @@
     document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
     if (s.site_title) document.title = s.site_title;
 
-    const coupleZh = s.couple_title_zh || s.couple_title || '林予安 ＆ 蘇語晴';
-    const coupleEn = s.couple_title_en || s.couple_title || 'Julian & Claire';
+    const coupleZh = s.couple_title_zh || s.couple_title || '周晟安 ＆ 白清枚';
+    const coupleEn = s.couple_title_en || s.couple_title || 'Cheng-An & Qing-Mei';
     const coupleCurrent = lang === 'zh' ? coupleZh : coupleEn;
 
     document.querySelectorAll('[data-bind="couple"]').forEach(el => { el.textContent = coupleEn; });
@@ -1300,7 +1306,15 @@
       );
     }
     if (Array.isArray(data.guests)) state.guests = data.guests;
-    if (Array.isArray(data.wishes)) state.wishes = data.wishes;
+    if (Array.isArray(data.wishes)) {
+      let hasUserWishes = false;
+      try {
+        const saved = JSON.parse(localStorage.getItem('ecms_wishes_' + (CFG.CLIENT_SLUG || 'demo')) || '[]');
+        hasUserWishes = Array.isArray(saved) && saved.length > 0;
+      } catch (err) { /* ignore */ }
+      if (!hasUserWishes || data._fromStudio) state.wishes = data.wishes;
+      renderWishesList();
+    }
     bindAll();
   }
 

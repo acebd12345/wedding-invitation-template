@@ -43,7 +43,7 @@
 
   /* ==================== Typography ==================== */
   .font-script {
-    font-family: "Allison", "Snell Roundhand", "Apple Chancery", cursive;
+    font-family: "Allison", "Snell Roundhand", "Apple Chancery", "Noto Serif TC", "Songti TC", serif;
     font-weight: 400;
   }
 
@@ -177,8 +177,9 @@
 
   .w-hero-title {
     margin: 0 0 18px;
-    font-size: 56px;
-    line-height: 1.05;
+    font-size: clamp(30px, 8.6vw, 44px);
+    letter-spacing: 0.04em;
+    line-height: 1.12;
     color: #F4EBDD;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
   }
@@ -1069,7 +1070,7 @@
 
     #sec-hero { padding: 48px 32px 56px; }
     .w-hero-eyebrow { font-size: 12px; letter-spacing: 0.28em; }
-    .w-hero-title { font-size: 88px; line-height: 1.04; margin-bottom: 28px; }
+    .w-hero-title { font-size: clamp(48px, 6.2vw, 76px); line-height: 1.08; margin-bottom: 28px; }
     .w-hero-polaroid-row { grid-template-columns: 1fr 48% 1fr; gap: 20px; }
     .w-hero-flank { font-size: 13px; letter-spacing: 0.24em; }
     .w-hero-polaroid-pad { padding: 12px 12px 24px; }

@@ -69,21 +69,24 @@
   ];
 
   const DEFAULT_GUESTS = [
-    { name: '周建國', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: '林淑芬', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: '陳志明', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: '張秀梅', table: '主桌', group: '主婚人與新人', note: '' },
-    { name: 'Julian', table: '主桌', group: '主婚人與新人', note: '新郎' },
-    { name: 'Claire', table: '主桌', group: '主婚人與新人', note: '新娘' },
-    { name: '林美玲', table: '1', group: '女方至親', note: '素食' },
-    { name: '林宗翰', table: '1', group: '女方至親', note: '' },
-    { name: '吳佳穎', table: '3', group: '女方親戚', note: '兒童座椅 x1' },
-    { name: '周志遠', table: '5', group: '男方親友', note: '' },
-    { name: '陳阿嬤', table: '7', group: '女方長輩', note: '素食' },
-    { name: '蘇郁雯', table: '9', group: '女方設計圈好友', note: '' },
-    { name: '黃詩涵', table: '2', group: '男方至親', note: '' },
-    { name: '張雅婷', table: '6', group: '女方閨蜜', note: '' },
-    { name: '王小明', table: '12', group: '男方大學好友', note: '' }
+    { name: '周老爺子', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: '容遇', table: '主桌', group: '主婚人與新人', note: '太奶奶' },
+    { name: '白老夫人', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: '白景山', table: '主桌', group: '主婚人與新人', note: '' },
+    { name: '傅硯辭', table: '主桌', group: '主婚人與新人', note: '新郎' },
+    { name: '沈初念', table: '主桌', group: '主婚人與新人', note: '新娘' },
+    { name: '封硯', table: '1', group: '男方世交', note: '' },
+    { name: '桑鹿', table: '1', group: '男方世交', note: '素食' },
+    { name: '段休冥', table: '2', group: '男方至親', note: '' },
+    { name: '鹿鳴于', table: '2', group: '男方至親', note: '' },
+    { name: '宋知節', table: '3', group: '女方親友', note: '兒童座椅 x1' },
+    { name: '時穗', table: '3', group: '女方親友', note: '' },
+    { name: '傅景深', table: '5', group: '商界摯友', note: '' },
+    { name: '溫知意', table: '5', group: '商界摯友', note: '素食' },
+    { name: '顧景琛', table: '6', group: '女方閨蜜團', note: '' },
+    { name: '沈清辭', table: '6', group: '女方閨蜜團', note: '' },
+    { name: '陸霆驍', table: '7', group: '豪門長輩', note: '' },
+    { name: '姜晚', table: '7', group: '豪門長輩', note: '素食' }
   ];
 
   const state = {
@@ -204,30 +207,32 @@
     const s = state.settings;
     if (s.site_title) document.title = s.site_title;
 
-    // Couple name hydration if sheet customized
-    const pair = splitCoupleNames(s.couple_title_en || s.couple_title);
+    // Couple name hydration if sheet or demo preset customized
+    const pair = splitCoupleNames(s.couple_title_zh || s.couple_title_en || s.couple_title);
     if (pair) {
-      document.querySelectorAll('.subnames').forEach(el => {
-        el.innerHTML = escapeHtml(pair[0].toUpperCase()) + ' <span class="amp">&amp;</span> ' + escapeHtml(pair[1].toUpperCase());
+      document.querySelectorAll('.subnames, .card-stage .names').forEach(el => {
+        el.innerHTML = escapeHtml(pair[0]) + ' <span class="amp">&amp;</span> ' + escapeHtml(pair[1]);
       });
       document.querySelectorAll('.dh-name').forEach(el => {
-        el.innerHTML = '<span>' + escapeHtml(pair[0].toUpperCase()) + '</span><span class="dh-amp">&amp;</span><span>' + escapeHtml(pair[1].toUpperCase()) + '</span>';
+        el.innerHTML = '<span>' + escapeHtml(pair[0]) + '</span><span class="dh-amp">&amp;</span><span>' + escapeHtml(pair[1]) + '</span>';
       });
       document.querySelectorAll('.hero-name').forEach(el => {
-        el.innerHTML = '<span class="r">' + escapeHtml(pair[0].toUpperCase()) + '</span><span class="amp">&amp;</span><span class="y">' + escapeHtml(pair[1].toUpperCase()) + '</span>';
+        el.innerHTML = '<span class="r">' + escapeHtml(pair[0]) + '</span><span class="amp">&amp;</span><span class="y">' + escapeHtml(pair[1]) + '</span>';
       });
       document.querySelectorAll('.card-stage .name').forEach(el => {
         if (el.querySelector('.slash')) {
-          el.innerHTML = escapeHtml(pair[0].charAt(0).toUpperCase()) + '<span class="slash">/</span>' + escapeHtml(pair[1].charAt(0).toUpperCase());
+          el.innerHTML = escapeHtml(pair[0].charAt(0)) + '<span class="slash">/</span>' + escapeHtml(pair[1].charAt(0));
         } else if (el.querySelector('.plus')) {
-          el.innerHTML = escapeHtml(pair[0].toUpperCase()) + '<span class="plus">+</span>' + escapeHtml(pair[1].toUpperCase());
+          el.innerHTML = escapeHtml(pair[0]) + '<span class="plus">+</span>' + escapeHtml(pair[1]);
+        } else if (el.querySelector('.and')) {
+          el.innerHTML = escapeHtml(pair[0]) + '<span class="and">&amp;</span>' + escapeHtml(pair[1]);
         } else if (el.querySelector('.amp')) {
-          el.innerHTML = escapeHtml(pair[0].toUpperCase()) + '<span class="amp">&amp;</span>' + escapeHtml(pair[1].toUpperCase());
+          el.innerHTML = escapeHtml(pair[0]) + '<span class="amp">&amp;</span>' + escapeHtml(pair[1]);
         } else {
           el.textContent = pair[0] + ' & ' + pair[1];
         }
       });
-      document.querySelectorAll('.intro-sign').forEach(el => {
+      document.querySelectorAll('.intro-sign, .pola-cap, .back-corner').forEach(el => {
         el.textContent = pair[0] + ' & ' + pair[1];
       });
       document.querySelectorAll('.footer-sign').forEach(el => {

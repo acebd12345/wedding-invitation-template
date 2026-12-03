@@ -7,8 +7,8 @@
 
   // ==================== 1. DEFAULT DATASET (FALLBACK DEMO) ====================
   const DEFAULT_SETTINGS = {
-    site_title: 'Julian & Claire Wedding Invitation',
-    nav_brand: 'J & C',
+    site_title: '陸竟池 ＆ 宋知念 婚禮邀請｜勃艮第手工紙拼貼',
+    nav_brand: '陸 ＆ 宋',
     nav_invite: '喜帖',
     nav_schedule: '流程',
     nav_highlights: '亮點',
@@ -16,21 +16,21 @@
     nav_traffic: '交通',
 
     hero_eyebrow: 'Wedding Invitation',
-    couple_title: 'Julian and Claire',
+    couple_title: '陸竟池 ＆ 宋知念',
     hero_left_label: 'Bride',
     hero_right_label: 'Bridegroom',
     hero_bottom_label: 'Autumn Luncheon',
     hero_tagline: 'October 16, 2027 · Taipei',
     hero_cta_text: '查詢座位與平面圖',
 
-    monogram: 'JC',
+    monogram: 'JS',
     wedding_date: '2027年 10月16日',
     venue_name: '沐光花園酒店',
     venue_hall: '三樓 晴空廳',
     venue_address: '台北市信義區松仁路888號',
     venue_phone: '(02) 2700-0000',
     map_url: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80',
-    calendar_url: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Julian+%26+Claire+%E5%A9%9A%E7%A6%AE%E5%8D%88%E5%AE%B4&dates=20271016T113000/20271016T150000&ctz=Asia/Taipei&location=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%9D%BE%E4%BB%81%E8%B7%AF888%E8%99%9F',
+    calendar_url: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E9%99%B8%E7%AB%9F%E6%B1%A0+%26+%E5%AE%8B%E7%9F%A5%E5%BF%B5+%E5%A9%9A%E7%A6%AE%E5%8D%88%E5%AE%B4&dates=20271016T113000/20271016T150000&ctz=Asia/Taipei&location=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%9D%BE%E4%BB%81%E8%B7%AF888%E8%99%9F',
     map_btn_text: '地圖導航',
     calendar_btn_text: '加入日曆',
 
@@ -63,7 +63,7 @@
     traffic_car_desc: '館內地下室備有貴賓平面車位（松仁路側入口），請將停車磁扣攜帶至 3F 接待桌消磁折抵。',
 
     closing_quote: 'Just having you here is the best.',
-    closing_meta: 'Julian & Claire · 2027.10.16'
+    closing_meta: '陸竟池 ＆ 宋知念 · 2027.10.16'
   };
 
   const DEFAULT_SCHEDULE = [
@@ -164,546 +164,234 @@
   ];
 
   const DEFAULT_GUESTS = [
-    {
-      "name": "周建國",
-      "table": "主桌",
-      "group": "主婚人與新人",
-      "note": ""
-    },
-    {
-      "name": "林淑芬",
-      "table": "主桌",
-      "group": "主婚人與新人",
-      "note": ""
-    },
-    {
-      "name": "陳志明",
-      "table": "主桌",
-      "group": "主婚人與新人",
-      "note": ""
-    },
-    {
-      "name": "張秀梅",
-      "table": "主桌",
-      "group": "主婚人與新人",
-      "note": ""
-    },
-    {
-      "name": "Julian",
-      "table": "主桌",
-      "group": "主婚人與新人",
-      "note": "新郎"
-    },
-    {
-      "name": "Claire",
-      "table": "主桌",
-      "group": "主婚人與新人",
-      "note": "新娘"
-    },
-    {
-      "name": "林美玲",
-      "table": "1",
-      "group": "女方至親",
-      "note": "素食"
-    },
-    {
-      "name": "林宗翰",
-      "table": "1",
-      "group": "女方至親",
-      "note": ""
-    },
-    {
-      "name": "陳文豪",
-      "table": "1",
-      "group": "女方至親",
-      "note": ""
-    },
-    {
-      "name": "吳佳穎",
-      "table": "3",
-      "group": "女方親戚",
-      "note": "兒童座椅 x1"
-    },
-    {
-      "name": "陳怡靜",
-      "table": "3",
-      "group": "女方親戚",
-      "note": ""
-    },
-    {
-      "name": "蔡明憲",
-      "table": "3",
-      "group": "女方親戚",
-      "note": ""
-    },
-    {
-      "name": "周志遠",
-      "table": "5",
-      "group": "男方親友",
-      "note": ""
-    },
-    {
-      "name": "周佩珊",
-      "table": "5",
-      "group": "男方親友",
-      "note": "不吃牛"
-    },
-    {
-      "name": "何俊緯",
-      "table": "5",
-      "group": "男方親友",
-      "note": ""
-    },
-    {
-      "name": "陳阿嬤",
-      "table": "7",
-      "group": "女方長輩",
-      "note": "素食"
-    },
-    {
-      "name": "林伯父",
-      "table": "7",
-      "group": "女方長輩",
-      "note": ""
-    },
-    {
-      "name": "林伯母",
-      "table": "7",
-      "group": "女方長輩",
-      "note": ""
-    },
-    {
-      "name": "蘇郁雯",
-      "table": "9",
-      "group": "女方設計圈好友",
-      "note": ""
-    },
-    {
-      "name": "柯宇翔",
-      "table": "9",
-      "group": "女方設計圈好友",
-      "note": ""
-    },
-    {
-      "name": "江語晴",
-      "table": "9",
-      "group": "女方設計圈好友",
-      "note": "蛋奶素"
-    },
-    {
-      "name": "趙子豪",
-      "table": "11",
-      "group": "伴郎伴娘親友",
-      "note": ""
-    },
-    {
-      "name": "紀品妍",
-      "table": "11",
-      "group": "伴郎伴娘親友",
-      "note": ""
-    },
-    {
-      "name": "徐振宇",
-      "table": "11",
-      "group": "伴郎伴娘親友",
-      "note": ""
-    },
-    {
-      "name": "莊舒婷",
-      "table": "13",
-      "group": "女方高中姊妹",
-      "note": ""
-    },
-    {
-      "name": "沈雅琪",
-      "table": "13",
-      "group": "女方高中姊妹",
-      "note": ""
-    },
-    {
-      "name": "鍾依潔",
-      "table": "13",
-      "group": "女方高中姊妹",
-      "note": "不吃海鮮"
-    },
-    {
-      "name": "陳冠宇",
-      "table": "15",
-      "group": "男方同事",
-      "note": ""
-    },
-    {
-      "name": "高怡君",
-      "table": "15",
-      "group": "男方同事",
-      "note": "蛋奶素"
-    },
-    {
-      "name": "謝孟哲",
-      "table": "15",
-      "group": "男方同事",
-      "note": ""
-    },
-    {
-      "name": "張家銘",
-      "table": "17",
-      "group": "海外歸國親友",
-      "note": ""
-    },
-    {
-      "name": "廖欣霓",
-      "table": "17",
-      "group": "海外歸國親友",
-      "note": ""
-    },
-    {
-      "name": "温凱翔",
-      "table": "17",
-      "group": "海外歸國親友",
-      "note": ""
-    },
-    {
-      "name": "羅偉倫",
-      "table": "19",
-      "group": "男方部門同事",
-      "note": ""
-    },
-    {
-      "name": "施宛蓉",
-      "table": "19",
-      "group": "男方部門同事",
-      "note": "不吃牛"
-    },
-    {
-      "name": "方彥廷",
-      "table": "19",
-      "group": "男方部門同事",
-      "note": ""
-    },
-    {
-      "name": "丁冠廷",
-      "table": "21",
-      "group": "共同好友",
-      "note": ""
-    },
-    {
-      "name": "梁心瑜",
-      "table": "21",
-      "group": "共同好友",
-      "note": ""
-    },
-    {
-      "name": "游宗霖",
-      "table": "21",
-      "group": "共同好友",
-      "note": ""
-    },
-    {
-      "name": "洪健翔",
-      "table": "23",
-      "group": "攝影與工作夥伴",
-      "note": ""
-    },
-    {
-      "name": "唐采薇",
-      "table": "23",
-      "group": "攝影與工作夥伴",
-      "note": ""
-    },
-    {
-      "name": "宋韋成",
-      "table": "23",
-      "group": "攝影與工作夥伴",
-      "note": ""
-    },
-    {
-      "name": "郭奕廷",
-      "table": "25",
-      "group": "女方前同事",
-      "note": ""
-    },
-    {
-      "name": "潘芷芸",
-      "table": "25",
-      "group": "女方前同事",
-      "note": "素食"
-    },
-    {
-      "name": "戴宥辰",
-      "table": "25",
-      "group": "女方前同事",
-      "note": ""
-    },
-    {
-      "name": "盧品妤",
-      "table": "29",
-      "group": "親子好友桌",
-      "note": "兒童餐 x1"
-    },
-    {
-      "name": "蕭志豪",
-      "table": "29",
-      "group": "親子好友桌",
-      "note": "兒童座椅 x1"
-    },
-    {
-      "name": "顏佩妮",
-      "table": "29",
-      "group": "親子好友桌",
-      "note": "兒童餐 x1"
-    },
-    {
-      "name": "黃詩涵",
-      "table": "2",
-      "group": "男方至親",
-      "note": ""
-    },
-    {
-      "name": "周柏諺",
-      "table": "2",
-      "group": "男方至親",
-      "note": ""
-    },
-    {
-      "name": "周雅筑",
-      "table": "2",
-      "group": "男方至親",
-      "note": ""
-    },
-    {
-      "name": "張雅婷",
-      "table": "6",
-      "group": "女方閨蜜",
-      "note": ""
-    },
-    {
-      "name": "許安琪",
-      "table": "6",
-      "group": "女方閨蜜",
-      "note": ""
-    },
-    {
-      "name": "魏詩穎",
-      "table": "6",
-      "group": "女方閨蜜",
-      "note": "不吃海鮮"
-    },
-    {
-      "name": "劉子豪",
-      "table": "8",
-      "group": "男方親戚",
-      "note": ""
-    },
-    {
-      "name": "劉美華",
-      "table": "8",
-      "group": "男方親戚",
-      "note": ""
-    },
-    {
-      "name": "孫國強",
-      "table": "8",
-      "group": "男方親戚",
-      "note": ""
-    },
-    {
-      "name": "周爺爺",
-      "table": "10",
-      "group": "長輩親友",
-      "note": "素食"
-    },
-    {
-      "name": "周奶奶",
-      "table": "10",
-      "group": "長輩親友",
-      "note": "素食"
-    },
-    {
-      "name": "吳叔公",
-      "table": "10",
-      "group": "長輩親友",
-      "note": ""
-    },
-    {
-      "name": "王小明",
-      "table": "12",
-      "group": "男方大學好友",
-      "note": ""
-    },
-    {
-      "name": "李柏均",
-      "table": "12",
-      "group": "男方大學好友",
-      "note": ""
-    },
-    {
-      "name": "蔡承翰",
-      "table": "12",
-      "group": "男方大學好友",
-      "note": "不吃牛"
-    },
-    {
-      "name": "楊雅筑",
-      "table": "14",
-      "group": "女方大學同學",
-      "note": ""
-    },
-    {
-      "name": "鄭凱文",
-      "table": "14",
-      "group": "女方大學同學",
-      "note": ""
-    },
-    {
-      "name": "朱晏如",
-      "table": "14",
-      "group": "女方大學同學",
-      "note": ""
-    },
-    {
-      "name": "呂哲瑋",
-      "table": "16",
-      "group": "男方高中好友",
-      "note": ""
-    },
-    {
-      "name": "馮柏睿",
-      "table": "16",
-      "group": "男方高中好友",
-      "note": ""
-    },
-    {
-      "name": "程立群",
-      "table": "16",
-      "group": "男方高中好友",
-      "note": ""
-    },
-    {
-      "name": "曾子軒",
-      "table": "18",
-      "group": "女方公司同事",
-      "note": ""
-    },
-    {
-      "name": "胡瑋婷",
-      "table": "18",
-      "group": "女方公司同事",
-      "note": ""
-    },
-    {
-      "name": "白家豪",
-      "table": "18",
-      "group": "女方公司同事",
-      "note": "蛋奶素"
-    },
-    {
-      "name": "傅俊傑",
-      "table": "20",
-      "group": "男方研究所好友",
-      "note": ""
-    },
-    {
-      "name": "董政宇",
-      "table": "20",
-      "group": "男方研究所好友",
-      "note": ""
-    },
-    {
-      "name": "范姜琳",
-      "table": "20",
-      "group": "男方研究所好友",
-      "note": ""
-    },
-    {
-      "name": "賴思穎",
-      "table": "22",
-      "group": "社團好友",
-      "note": ""
-    },
-    {
-      "name": "藍士傑",
-      "table": "22",
-      "group": "社團好友",
-      "note": ""
-    },
-    {
-      "name": "韓佳臻",
-      "table": "22",
-      "group": "社團好友",
-      "note": ""
-    },
-    {
-      "name": "彭建宏",
-      "table": "24",
-      "group": "親友團",
-      "note": ""
-    },
-    {
-      "name": "嚴婉君",
-      "table": "24",
-      "group": "親友團",
-      "note": ""
-    },
-    {
-      "name": "田育誠",
-      "table": "24",
-      "group": "親友團",
-      "note": ""
-    },
-    {
-      "name": "周文彬",
-      "table": "26",
-      "group": "男方親戚二桌",
-      "note": ""
-    },
-    {
-      "name": "許麗華",
-      "table": "26",
-      "group": "男方親戚二桌",
-      "note": "不吃牛"
-    },
-    {
-      "name": "邱冠霖",
-      "table": "26",
-      "group": "男方親戚二桌",
-      "note": ""
-    },
-    {
-      "name": "林宥嘉",
-      "table": "28",
-      "group": "同學好友桌",
-      "note": ""
-    },
-    {
-      "name": "卓佳蓉",
-      "table": "28",
-      "group": "同學好友桌",
-      "note": ""
-    },
-    {
-      "name": "姜奕安",
-      "table": "28",
-      "group": "同學好友桌",
-      "note": ""
-    },
-    {
-      "name": "葉曉薇",
-      "table": "30",
-      "group": "親子同樂桌",
-      "note": "兒童餐 x1"
-    },
-    {
-      "name": "簡宏恩",
-      "table": "30",
-      "group": "親子同樂桌",
-      "note": "兒童座椅 x1"
-    },
-    {
-      "name": "余欣潔",
-      "table": "30",
-      "group": "親子同樂桌",
-      "note": ""
-    }
+      {
+          "name": "周老爺子",
+          "table": "主桌",
+          "group": "主婚人與新人",
+          "note": ""
+      },
+      {
+          "name": "容遇",
+          "table": "主桌",
+          "group": "主婚人與新人",
+          "note": "太奶奶"
+      },
+      {
+          "name": "宋老夫人",
+          "table": "主桌",
+          "group": "主婚人與新人",
+          "note": ""
+      },
+      {
+          "name": "宋景山",
+          "table": "主桌",
+          "group": "主婚人與新人",
+          "note": ""
+      },
+      {
+          "name": "陸竟池",
+          "table": "主桌",
+          "group": "主婚人與新人",
+          "note": "新郎"
+      },
+      {
+          "name": "宋知念",
+          "table": "主桌",
+          "group": "主婚人與新人",
+          "note": "新娘"
+      },
+      {
+          "name": "周晟安",
+          "table": "1",
+          "group": "男方世交",
+          "note": ""
+      },
+      {
+          "name": "白清枚",
+          "table": "1",
+          "group": "男方世交",
+          "note": "素食"
+      },
+      {
+          "name": "封硯",
+          "table": "2",
+          "group": "男方至親",
+          "note": ""
+      },
+      {
+          "name": "桑鹿",
+          "table": "2",
+          "group": "男方至親",
+          "note": ""
+      },
+      {
+          "name": "段休冥",
+          "table": "3",
+          "group": "女方親友",
+          "note": ""
+      },
+      {
+          "name": "鹿鳴于",
+          "table": "3",
+          "group": "女方親友",
+          "note": "素食"
+      },
+      {
+          "name": "宋知節",
+          "table": "5",
+          "group": "女方世交",
+          "note": "兒童座椅 x1"
+      },
+      {
+          "name": "時穗",
+          "table": "5",
+          "group": "女方世交",
+          "note": ""
+      },
+      {
+          "name": "謝遲",
+          "table": "6",
+          "group": "商界同窗",
+          "note": ""
+      },
+      {
+          "name": "姜枝",
+          "table": "6",
+          "group": "商界同窗",
+          "note": ""
+      },
+      {
+          "name": "蕭珩",
+          "table": "7",
+          "group": "長輩席",
+          "note": ""
+      },
+      {
+          "name": "顧嬌",
+          "table": "7",
+          "group": "長輩席",
+          "note": "素食"
+      },
+      {
+          "name": "傅景深",
+          "table": "8",
+          "group": "集團摯友",
+          "note": ""
+      },
+      {
+          "name": "溫知意",
+          "table": "8",
+          "group": "集團摯友",
+          "note": ""
+      },
+      {
+          "name": "顧景琛",
+          "table": "9",
+          "group": "女方閨蜜團",
+          "note": ""
+      },
+      {
+          "name": "沈清辭",
+          "table": "9",
+          "group": "女方閨蜜團",
+          "note": ""
+      },
+      {
+          "name": "陸霆驍",
+          "table": "10",
+          "group": "海城故友",
+          "note": ""
+      },
+      {
+          "name": "姜晚",
+          "table": "10",
+          "group": "海城故友",
+          "note": ""
+      },
+      {
+          "name": "裴時瑾",
+          "table": "12",
+          "group": "男方摯友",
+          "note": ""
+      },
+      {
+          "name": "阮星晚",
+          "table": "12",
+          "group": "男方摯友",
+          "note": ""
+      },
+      {
+          "name": "霍沉舟",
+          "table": "14",
+          "group": "江城好友",
+          "note": ""
+      },
+      {
+          "name": "喬安",
+          "table": "14",
+          "group": "江城好友",
+          "note": ""
+      },
+      {
+          "name": "傅時宴",
+          "table": "18",
+          "group": "特助與商務席",
+          "note": ""
+      },
+      {
+          "name": "溫舒意",
+          "table": "18",
+          "group": "特助與商務席",
+          "note": ""
+      },
+      {
+          "name": "沈修瑾",
+          "table": "22",
+          "group": "建築師同僚",
+          "note": ""
+      },
+      {
+          "name": "蘇晚",
+          "table": "22",
+          "group": "建築師同僚",
+          "note": ""
+      },
+      {
+          "name": "傅硯辭",
+          "table": "26",
+          "group": "攝影與設計席",
+          "note": ""
+      },
+      {
+          "name": "沈初念",
+          "table": "26",
+          "group": "攝影與設計席",
+          "note": ""
+      },
+      {
+          "name": "顧亦寒",
+          "table": "29",
+          "group": "親子同樂桌",
+          "note": "兒童餐 x1"
+      },
+      {
+          "name": "許知意",
+          "table": "29",
+          "group": "親子同樂桌",
+          "note": ""
+      },
+      {
+          "name": "謝宴清",
+          "table": "30",
+          "group": "雲城親友",
+          "note": ""
+      },
+      {
+          "name": "許南音",
+          "table": "30",
+          "group": "雲城親友",
+          "note": ""
+      }
   ];
 
   const CFG = (typeof window !== 'undefined' && window.WEDDING_CONFIG) ? window.WEDDING_CONFIG : {};

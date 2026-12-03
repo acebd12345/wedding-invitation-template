@@ -8,35 +8,35 @@
   const STORAGE_KEY = 'wedding_studio_v1';
 
   const TEMPLATES = [
-    { slug: 'mg-aurora', name: '彌散極光玻璃', cat: 'motion' },
-    { slug: 'mg-lineart', name: '一筆畫細線誌', cat: 'motion' },
-    { slug: 'mg-bauhaus', name: '包浩斯幾何海報', cat: 'motion' },
-    { slug: 'mg-collage', name: '雜誌剪貼拼貼', cat: 'motion' },
-    { slug: 'mg-celboil', name: '逐格手繪插畫', cat: 'motion' },
-    { slug: 'mg-liquid', name: '液態波浪流光', cat: 'motion' },
-    { slug: 'mg-pixel', name: '8-bit 像素冒險', cat: 'motion' },
-    { slug: 'mg-paperclip', name: '貼紙圖鑑指南', cat: 'motion' },
-    { slug: 'cinematic', name: '日光寬銀幕', cat: 'editorial' },
-    { slug: 'minimal', name: '極簡相框', cat: 'editorial' },
-    { slug: 'nature', name: '霧面花園', cat: 'editorial' },
-    { slug: 'romantic', name: '柔焦絲緞', cat: 'editorial' },
-    { slug: 'vintage', name: '古典香檳金', cat: 'editorial' },
-    { slug: 'card06', name: '六角蜂巢剪影', cat: 'cards' },
-    { slug: 'card07a', name: '水彩暈染漸層', cat: 'cards' },
-    { slug: 'card07b', name: '俐落對半留白', cat: 'cards' },
-    { slug: 'card09', name: '三連拍直條圖庫', cat: 'cards' },
-    { slug: 'card11a', name: '滑動相簿卡片', cat: 'cards' },
-    { slug: 'card11b', name: '黑膠側翼旋轉', cat: 'cards' },
-    { slug: 'card11c', name: '穹頂半圓黑膠', cat: 'cards' },
-    { slug: 'card11d', name: '穹頂摩天輪相框', cat: 'cards' },
-    { slug: 'card11e', name: '側半環摩天輪', cat: 'cards' },
-    { slug: 'card13', name: '抽換拍立得卡片', cat: 'cards' },
-    { slug: 'card14', name: '米白捲軸底片', cat: 'cards' },
-    { slug: 'card14-dark', name: '深黑銀鹽暗房底片', cat: 'cards' },
-    { slug: 'card15', name: '角框留白幻燈', cat: 'cards' },
-    { slug: 'card16', name: '雙欄捲軸寫真', cat: 'cards' },
-    { slug: 'card17', name: '對角斜切寫真', cat: 'cards' },
-    { slug: 'scrapbook', name: '勃艮第手工紙拼貼', cat: 'scrapbook', route: 'josh-mina' }
+    { slug: 'mg-aurora', name: '彌散極光玻璃', cat: 'motion', coupleZh: '周晟安 ＆ 白清枚', coupleEn: 'Cheng-An & Qing-Mei' },
+    { slug: 'mg-lineart', name: '一筆畫細線誌', cat: 'motion', coupleZh: '封硯 ＆ 桑鹿', coupleEn: 'Feng Yan & Sang Lu' },
+    { slug: 'mg-bauhaus', name: '包浩斯幾何海報', cat: 'motion', coupleZh: '段休冥 ＆ 鹿鳴于', coupleEn: 'Xiu-Ming & Ming-Yu' },
+    { slug: 'mg-collage', name: '雜誌剪貼拼貼', cat: 'motion', coupleZh: '宋知節 ＆ 時穗', coupleEn: 'Zhi-Jie & Shi Sui' },
+    { slug: 'mg-celboil', name: '逐格手繪插畫', cat: 'motion', coupleZh: '謝遲 ＆ 姜枝', coupleEn: 'Xie Chi & Jiang Zhi' },
+    { slug: 'mg-liquid', name: '液態波浪流光', cat: 'motion', coupleZh: '蕭珩 ＆ 顧嬌', coupleEn: 'Xiao Heng & Gu Jiao' },
+    { slug: 'mg-pixel', name: '8-bit 像素冒險', cat: 'motion', coupleZh: '傅景深 ＆ 溫知意', coupleEn: 'Jing-Shen & Zhi-Yi' },
+    { slug: 'mg-paperclip', name: '貼紙圖鑑指南', cat: 'motion', coupleZh: '顧景琛 ＆ 沈清辭', coupleEn: 'Jing-Chen & Qing-Ci' },
+    { slug: 'cinematic', name: '日光寬銀幕', cat: 'editorial', coupleZh: '陸霆驍 ＆ 姜晚', coupleEn: 'Ting-Xiao & Jiang Wan' },
+    { slug: 'minimal', name: '極簡相框', cat: 'editorial', coupleZh: '裴時瑾 ＆ 阮星晚', coupleEn: 'Shi-Jin & Xing-Wan' },
+    { slug: 'nature', name: '霧面花園', cat: 'editorial', coupleZh: '霍沉舟 ＆ 喬安', coupleEn: 'Chen-Zhou & Qiao An' },
+    { slug: 'romantic', name: '柔焦絲緞', cat: 'editorial', coupleZh: '傅時宴 ＆ 溫舒意', coupleEn: 'Shi-Yan & Shu-Yi' },
+    { slug: 'vintage', name: '古典香檳金', cat: 'editorial', coupleZh: '沈修瑾 ＆ 蘇晚', coupleEn: 'Xiu-Jin & Su Wan' },
+    { slug: 'card06', name: '六角蜂巢剪影', cat: 'cards', coupleZh: '傅霆修 ＆ 姜笙', coupleEn: 'Ting-Xiu & Jiang Sheng' },
+    { slug: 'card07a', name: '水彩暈染漸層', cat: 'cards', coupleZh: '顧銘修 ＆ 溫南絮', coupleEn: 'Ming-Xiu & Nan-Xu' },
+    { slug: 'card07b', name: '俐落對半留白', cat: 'cards', coupleZh: '陸衍舟 ＆ 蘇清歌', coupleEn: 'Yan-Zhou & Qing-Ge' },
+    { slug: 'card09', name: '三連拍直條圖庫', cat: 'cards', coupleZh: '裴遠深 ＆ 喬念', coupleEn: 'Yuan-Shen & Qiao Nian' },
+    { slug: 'card11a', name: '滑動相簿卡片', cat: 'cards', coupleZh: '霍少廷 ＆ 沈知夏', coupleEn: 'Shao-Ting & Zhi-Xia' },
+    { slug: 'card11b', name: '黑膠側翼旋轉', cat: 'cards', coupleZh: '謝宴清 ＆ 許南音', coupleEn: 'Yan-Qing & Nan-Yin' },
+    { slug: 'card11c', name: '穹頂半圓黑膠', cat: 'cards', coupleZh: '厲霆爵 ＆ 溫清歡', coupleEn: 'Ting-Jue & Qing-Huan' },
+    { slug: 'card11d', name: '穹頂摩天輪相框', cat: 'cards', coupleZh: '顧淮安 ＆ 姜月初', coupleEn: 'Huai-An & Yue-Chu' },
+    { slug: 'card11e', name: '側半環摩天輪', cat: 'cards', coupleZh: '陸清安 ＆ 阮清桐', coupleEn: 'Qing-An & Qing-Tong' },
+    { slug: 'card13', name: '抽換拍立得卡片', cat: 'cards', coupleZh: '傅司宴 ＆ 喬安然', coupleEn: 'Si-Yan & An-Ran' },
+    { slug: 'card14', name: '米白捲軸底片', cat: 'cards', coupleZh: '沈晏清 ＆ 蘇洛伊', coupleEn: 'Yan-Qing & Luo-Yi' },
+    { slug: 'card14-dark', name: '深黑銀鹽暗房底片', cat: 'cards', coupleZh: '霍西洲 ＆ 姜穗寧', coupleEn: 'Xi-Zhou & Sui-Ning' },
+    { slug: 'card15', name: '角框留白幻燈', cat: 'cards', coupleZh: '裴司衍 ＆ 宋晚星', coupleEn: 'Si-Yan & Wan-Xing' },
+    { slug: 'card16', name: '雙欄捲軸寫真', cat: 'cards', coupleZh: '顧亦寒 ＆ 許知意', coupleEn: 'Yi-Han & Zhi-Yi' },
+    { slug: 'card17', name: '對角斜切寫真', cat: 'cards', coupleZh: '傅硯辭 ＆ 沈初念', coupleEn: 'Yan-Ci & Chu-Nian' },
+    { slug: 'scrapbook', name: '勃艮第手工紙拼貼', cat: 'scrapbook', route: 'josh-mina', coupleZh: '陸竟池 ＆ 宋知念', coupleEn: 'Jing-Chi & Zhi-Nian' }
   ];
 
   const VALID_TABLE_IDS = [
@@ -75,8 +75,8 @@
       template: 'mg-aurora',
       catFilter: 'all',
       settings: {
-        couple_title_zh: '林予安 ＆ 蘇語晴',
-        couple_title_en: 'Julian & Claire',
+        couple_title_zh: '周晟安 ＆ 白清枚',
+        couple_title_en: 'Cheng-An & Qing-Mei',
         date: '2027-10-16',
         time: '12:00',
         venue_name: '沐光花園酒店',
@@ -100,29 +100,35 @@
         { time: '14:30', zh: '送客合影', en: 'Farewell Photos' }
       ],
       guests: [
-        { name: '周建國', table: '主桌', group: '主婚人與新人', note: '' },
-        { name: '林淑芬', table: '主桌', group: '主婚人與新人', note: '' },
-        { name: '陳志明', table: '主桌', group: '主婚人與新人', note: '' },
-        { name: '張秀梅', table: '主桌', group: '主婚人與新人', note: '' },
-        { name: 'Julian', table: '主桌', group: '主婚人與新人', note: '新郎' },
-        { name: 'Claire', table: '主桌', group: '主婚人與新人', note: '新娘' },
-        { name: '林美玲', table: '1', group: '女方至親', note: '素食' },
-        { name: '林宗翰', table: '1', group: '女方至親', note: '' },
-        { name: '吳佳穎', table: '3', group: '女方親戚', note: '兒童座椅 x1' },
-        { name: '周志遠', table: '5', group: '男方親友', note: '' },
-        { name: '陳阿嬤', table: '7', group: '女方長輩', note: '素食' },
-        { name: '蘇郁雯', table: '9', group: '女方設計圈好友', note: '' },
-        { name: '黃詩涵', table: '2', group: '男方至親', note: '' },
-        { name: '張雅婷', table: '6', group: '女方閨蜜', note: '' },
-        { name: '王小明', table: '12', group: '男方大學好友', note: '' },
-        { name: '楊雅筑', table: '14', group: '女方大學同學', note: '' },
-        { name: '曾子軒', table: '18', group: '女方公司同事', note: '' },
-        { name: '盧品妤', table: '29', group: '親子好友桌', note: '兒童餐 x1' }
+        { name: '周老爺子', table: '主桌', group: '主婚人與新人', note: '' },
+        { name: '容遇', table: '主桌', group: '主婚人與新人', note: '太奶奶' },
+        { name: '白老夫人', table: '主桌', group: '主婚人與新人', note: '' },
+        { name: '白景山', table: '主桌', group: '主婚人與新人', note: '' },
+        { name: '周晟安', table: '主桌', group: '主婚人與新人', note: '新郎' },
+        { name: '白清枚', table: '主桌', group: '主婚人與新人', note: '新娘' },
+        { name: '封硯', table: '1', group: '男方世交', note: '' },
+        { name: '桑鹿', table: '1', group: '男方世交', note: '素食' },
+        { name: '段休冥', table: '2', group: '男方至親', note: '' },
+        { name: '鹿鳴于', table: '2', group: '男方至親', note: '' },
+        { name: '宋知節', table: '3', group: '女方親友', note: '兒童座椅 x1' },
+        { name: '時穗', table: '3', group: '女方親友', note: '' },
+        { name: '傅景深', table: '5', group: '商界摯友', note: '' },
+        { name: '溫知意', table: '5', group: '商界摯友', note: '素食' },
+        { name: '顧景琛', table: '6', group: '女方閨蜜團', note: '' },
+        { name: '沈清辭', table: '6', group: '女方閨蜜團', note: '' },
+        { name: '陸霆驍', table: '7', group: '豪門長輩', note: '' },
+        { name: '姜晚', table: '7', group: '豪門長輩', note: '素食' },
+        { name: '裴時瑾', table: '9', group: '設計學院同窗', note: '' },
+        { name: '阮星晚', table: '9', group: '設計學院同窗', note: '' },
+        { name: '霍沉舟', table: '12', group: '男方好友', note: '' },
+        { name: '喬安', table: '14', group: '女方同窗', note: '' },
+        { name: '謝遲', table: '18', group: '集團特助桌', note: '' },
+        { name: '姜枝', table: '29', group: '親子同樂桌', note: '兒童餐 x1' }
       ],
       wishes: [
-        { name: '佳穎 ＆ 冠宇', text: '祝予安跟語晴新婚快樂，10/16 晴空廳不見不散！', time: '2027-10-01' },
-        { name: '大學設計系同窗', text: '從七年前看你們走到現在，當天一定準時到場祝賀！', time: '2027-10-03' },
-        { name: '怡君阿姨', text: '祝兩位白首偕老、天天開心順心。', time: '2027-10-05' }
+        { name: '封硯 ＆ 桑鹿', text: '祝晟安跟清枚新婚快樂，10/16 晴空廳不見不散！', time: '2027-10-01' },
+        { name: '段休冥 ＆ 鹿鳴于', text: '從江城一路走到紅毯，當天一定準時到場舉杯祝賀！', time: '2027-10-03' },
+        { name: '容遇太奶奶', text: '祝兩位琴瑟和鳴、歲歲安穩喜樂。', time: '2027-10-05' }
       ],
       runner: {
         session: 'lunch',
@@ -244,11 +250,12 @@
     const galleryPhotos = [1, 2, 3, 4].map(i => getEffectivePhoto(i)).filter(Boolean);
 
     return {
+      _fromStudio: true,
       settings: {
-        site_title: `${s.couple_title_zh || '林予安 ＆ 蘇語晴'}婚禮邀請｜${s.couple_title_en || 'Julian & Claire'}`,
-        couple_title: s.couple_title_en || 'Julian & Claire',
-        couple_title_zh: s.couple_title_zh || '林予安 ＆ 蘇語晴',
-        couple_title_en: s.couple_title_en || 'Julian & Claire',
+        site_title: `${s.couple_title_zh || '周晟安 ＆ 白清枚'}婚禮邀請｜${s.couple_title_en || 'Cheng-An & Qing-Mei'}`,
+        couple_title: s.couple_title_en || 'Cheng-An & Qing-Mei',
+        couple_title_zh: s.couple_title_zh || '周晟安 ＆ 白清枚',
+        couple_title_en: s.couple_title_en || 'Cheng-An & Qing-Mei',
         wedding_date: formatDisplayDate(dateStr),
         wedding_datetime: `${dateStr}T${timeStr}:00+08:00`,
         venue_name: s.venue_name || '',
@@ -668,7 +675,7 @@
     const rawSlug = slugEl ? slugEl.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-') : 'kevin-alice';
     const slug = rawSlug || 'kevin-alice';
     const sheetUrl = (urlEl ? urlEl.value.trim() : '') || 'https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit';
-    const coupleName = state.settings.couple_title_en || 'Julian & Claire';
+    const coupleName = state.settings.couple_title_zh || state.settings.couple_title_en || '周晟安 ＆ 白清枚';
     const cli = `node scripts/new-client.mjs ${slug} "${coupleName}" "${sheetUrl}" ${state.template} snapshot`;
     const jsonPreview = JSON.stringify({
       slug,
@@ -1112,9 +1119,14 @@
     });
 
     document.getElementById('stResetBtn')?.addEventListener('click', () => {
+      const keepTpl = state.template;
       localStorage.removeItem(STORAGE_KEY);
       memoryPhotos = ['', '', '', '', ''];
       state = createDefaultState();
+      const tplMeta = getTemplateMeta(keepTpl);
+      state.template = tplMeta.slug;
+      if (tplMeta.coupleZh) state.settings.couple_title_zh = tplMeta.coupleZh;
+      if (tplMeta.coupleEn) state.settings.couple_title_en = tplMeta.coupleEn;
       saveState();
       hydrateEditorInputs();
       renderGuestsAndKpis();
@@ -1135,9 +1147,18 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    let hadSavedStorage = false;
+    try {
+      hadSavedStorage = Boolean(localStorage.getItem(STORAGE_KEY));
+    } catch (err) { /* ignore */ }
     const qt = String(new URLSearchParams(window.location.search).get('template') || '').trim().toLowerCase();
     if (TEMPLATES.some(t => t.slug === qt)) {
       state.template = qt;
+      if (!hadSavedStorage) {
+        const tplMeta = getTemplateMeta(qt);
+        if (tplMeta.coupleZh) state.settings.couple_title_zh = tplMeta.coupleZh;
+        if (tplMeta.coupleEn) state.settings.couple_title_en = tplMeta.coupleEn;
+      }
       saveState();
     }
 

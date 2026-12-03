@@ -4,393 +4,636 @@
   "clients": [
     {
       "slug": "josh-mina",
-      "coupleName": "Julian & Claire",
+      "coupleName": "陸竟池 ＆ 宋知念",
+      "coupleEn": "Jing-Chi & Zhi-Nian",
+      "demoCouple": ["陸竟池", "宋知念"],
       "template": "scrapbook",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire Wedding Invitation",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店 3F 晴空廳｜復古手工紙喜帖與 29 桌互動座位查詢",
-      "ogImage": ""
+      "ogTitle": "陸竟池 ＆ 宋知念 婚禮邀請｜勃艮第手工紙拼貼",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店 3F 晴空廳｜復古手工紙喜帖與 29 桌互動座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "陸竟池 ＆ 宋知念 婚禮邀請｜勃艮第手工紙拼貼",
+        "nav_brand": "陸 ＆ 宋",
+        "couple_title": "陸竟池 ＆ 宋知念",
+        "couple_title_zh": "陸竟池 ＆ 宋知念",
+        "couple_title_en": "Jing-Chi & Zhi-Nian",
+        "monogram": "JS",
+        "closing_meta": "陸竟池 ＆ 宋知念 · 2027.10.16"
+      }
     },
     {
       "slug": "cinematic-demo",
-      "coupleName": "Julian & Claire",
+      "coupleName": "陸霆驍 ＆ 姜晚",
+      "coupleEn": "Ting-Xiao & Jiang Wan",
+      "demoCouple": ["陸霆驍", "姜晚"],
       "template": "cinematic",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜日光寬銀幕",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜寬銀幕雙聯主圖與 29 桌互動座位圖",
-      "ogImage": ""
+      "ogTitle": "陸霆驍 ＆ 姜晚婚禮邀請｜日光寬銀幕",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜寬銀幕雙聯主圖與 29 桌互動座位圖（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "陸霆驍 ＆ 姜晚婚禮邀請｜Ting-Xiao & Jiang Wan",
+        "couple_title": "陸霆驍 ＆ 姜晚",
+        "couple_title_zh": "陸霆驍 ＆ 姜晚",
+        "couple_title_en": "Ting-Xiao & Jiang Wan"
+      }
     },
     {
       "slug": "cinematic",
-      "coupleName": "Julian & Claire",
+      "coupleName": "陸霆驍 ＆ 姜晚",
+      "coupleEn": "Ting-Xiao & Jiang Wan",
+      "demoCouple": ["陸霆驍", "姜晚"],
       "template": "cinematic",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜日光寬銀幕",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜寬銀幕雙聯主圖與 29 桌互動座位圖",
-      "ogImage": ""
+      "ogTitle": "陸霆驍 ＆ 姜晚婚禮邀請｜日光寬銀幕",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜寬銀幕雙聯主圖與 29 桌互動座位圖（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "陸霆驍 ＆ 姜晚婚禮邀請｜Ting-Xiao & Jiang Wan",
+        "couple_title": "陸霆驍 ＆ 姜晚",
+        "couple_title_zh": "陸霆驍 ＆ 姜晚",
+        "couple_title_en": "Ting-Xiao & Jiang Wan"
+      }
     },
     {
       "slug": "minimal",
-      "coupleName": "Julian & Claire",
+      "coupleName": "裴時瑾 ＆ 阮星晚",
+      "coupleEn": "Shi-Jin & Xing-Wan",
+      "demoCouple": ["裴時瑾", "阮星晚"],
       "template": "minimal",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜美術館白卡",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜美術館留白編排與黑白建築平面圖",
-      "ogImage": ""
+      "ogTitle": "裴時瑾 ＆ 阮星晚婚禮邀請｜極簡相框",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜美術館留白編排與黑白建築平面圖（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "裴時瑾 ＆ 阮星晚婚禮邀請｜Shi-Jin & Xing-Wan",
+        "couple_title": "裴時瑾 ＆ 阮星晚",
+        "couple_title_zh": "裴時瑾 ＆ 阮星晚",
+        "couple_title_en": "Shi-Jin & Xing-Wan"
+      }
     },
     {
       "slug": "nature",
-      "coupleName": "Julian & Claire",
+      "coupleName": "霍沉舟 ＆ 喬安",
+      "coupleEn": "Chen-Zhou & Qiao An",
+      "demoCouple": ["霍沉舟", "喬安"],
       "template": "nature",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜溫室植物手札",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜原棉書信排版與鼠尾草綠平面圖",
-      "ogImage": ""
+      "ogTitle": "霍沉舟 ＆ 喬安婚禮邀請｜霧面花園",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜原棉書信排版與鼠尾草綠平面圖（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "霍沉舟 ＆ 喬安婚禮邀請｜Chen-Zhou & Qiao An",
+        "couple_title": "霍沉舟 ＆ 喬安",
+        "couple_title_zh": "霍沉舟 ＆ 喬安",
+        "couple_title_en": "Chen-Zhou & Qiao An"
+      }
     },
     {
       "slug": "romantic",
-      "coupleName": "Julian & Claire",
+      "coupleName": "傅時宴 ＆ 溫舒意",
+      "coupleEn": "Shi-Yan & Shu-Yi",
+      "demoCouple": ["傅時宴", "溫舒意"],
       "template": "romantic",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜法式絲緞書簡",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜法式書簡排版與 29 桌互動座位圖",
-      "ogImage": ""
+      "ogTitle": "傅時宴 ＆ 溫舒意婚禮邀請｜柔焦絲緞",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜法式書簡排版與 29 桌互動座位圖（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "傅時宴 ＆ 溫舒意婚禮邀請｜Shi-Yan & Shu-Yi",
+        "couple_title": "傅時宴 ＆ 溫舒意",
+        "couple_title_zh": "傅時宴 ＆ 溫舒意",
+        "couple_title_en": "Shi-Yan & Shu-Yi"
+      }
     },
     {
       "slug": "vintage",
-      "coupleName": "Julian & Claire",
+      "coupleName": "沈修瑾 ＆ 蘇晚",
+      "coupleEn": "Xiu-Jin & Su Wan",
+      "demoCouple": ["沈修瑾", "蘇晚"],
       "template": "vintage",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜古典香檳金",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜午夜海軍藍晚宴菜單與燙金平面圖",
-      "ogImage": ""
+      "ogTitle": "沈修瑾 ＆ 蘇晚婚禮邀請｜古典香檳金",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜午夜海軍藍晚宴菜單與燙金平面圖（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "沈修瑾 ＆ 蘇晚婚禮邀請｜Xiu-Jin & Su Wan",
+        "couple_title": "沈修瑾 ＆ 蘇晚",
+        "couple_title_zh": "沈修瑾 ＆ 蘇晚",
+        "couple_title_en": "Xiu-Jin & Su Wan"
+      }
     },
     {
       "slug": "card06",
-      "coupleName": "Julian & Claire",
+      "coupleName": "傅霆修 ＆ 姜笙",
+      "coupleEn": "Ting-Xiu & Jiang Sheng",
+      "demoCouple": ["傅霆修", "姜笙"],
       "template": "card06",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · Bee With Me 蜂巢蜜語喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜蜜蜂軌跡互動＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "傅霆修 ＆ 姜笙 · 六角蜂巢剪影喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜蜜蜂軌跡互動＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "傅霆修 ＆ 姜笙 · 六角蜂巢剪影喜帖",
+        "couple_title": "傅霆修 ＆ 姜笙",
+        "couple_title_zh": "傅霆修 ＆ 姜笙",
+        "couple_title_en": "Ting-Xiu & Jiang Sheng"
+      }
     },
     {
       "slug": "card07a",
-      "coupleName": "Julian & Claire",
+      "coupleName": "顧銘修 ＆ 溫南絮",
+      "coupleEn": "Ming-Xiu & Nan-Xu",
+      "demoCouple": ["顧銘修", "溫南絮"],
       "template": "card07a",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 白紗漸層喜帖 A",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜白紗柔焦漸層＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "顧銘修 ＆ 溫南絮 · 水彩暈染漸層喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜白紗柔焦漸層＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "顧銘修 ＆ 溫南絮 · 水彩暈染漸層喜帖",
+        "couple_title": "顧銘修 ＆ 溫南絮",
+        "couple_title_zh": "顧銘修 ＆ 溫南絮",
+        "couple_title_en": "Ming-Xiu & Nan-Xu"
+      }
     },
     {
       "slug": "card07b",
-      "coupleName": "Julian & Claire",
+      "coupleName": "陸衍舟 ＆ 蘇清歌",
+      "coupleEn": "Yan-Zhou & Qing-Ge",
+      "demoCouple": ["陸衍舟", "蘇清歌"],
       "template": "card07b",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 雙幕交互對調喜帖 B",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜滑鼠互動交換構圖＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "陸衍舟 ＆ 蘇清歌 · 俐落對半留白喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜滑鼠互動交換構圖＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "陸衍舟 ＆ 蘇清歌 · 俐落對半留白喜帖",
+        "couple_title": "陸衍舟 ＆ 蘇清歌",
+        "couple_title_zh": "陸衍舟 ＆ 蘇清歌",
+        "couple_title_en": "Yan-Zhou & Qing-Ge"
+      }
     },
     {
       "slug": "card09",
-      "coupleName": "Julian & Claire",
+      "coupleName": "裴遠深 ＆ 喬念",
+      "coupleEn": "Yuan-Shen & Qiao Nian",
+      "demoCouple": ["裴遠深", "喬念"],
       "template": "card09",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 三聯畫框寫真喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜三聯直幅攝影寫真＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "裴遠深 ＆ 喬念 · 三連拍直條圖庫喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜三聯直幅攝影寫真＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "裴遠深 ＆ 喬念 · 三連拍直條圖庫喜帖",
+        "couple_title": "裴遠深 ＆ 喬念",
+        "couple_title_zh": "裴遠深 ＆ 喬念",
+        "couple_title_en": "Yuan-Shen & Qiao Nian"
+      }
     },
     {
       "slug": "card11a",
-      "coupleName": "Julian & Claire",
+      "coupleName": "霍少廷 ＆ 沈知夏",
+      "coupleEn": "Shao-Ting & Zhi-Xia",
+      "demoCouple": ["霍少廷", "沈知夏"],
       "template": "card11a",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 黑膠封面流喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜3D 立體唱片封面流＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "霍少廷 ＆ 沈知夏 · 滑動相簿卡片喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜3D 立體唱片封面流＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "霍少廷 ＆ 沈知夏 · 滑動相簿卡片喜帖",
+        "couple_title": "霍少廷 ＆ 沈知夏",
+        "couple_title_zh": "霍少廷 ＆ 沈知夏",
+        "couple_title_en": "Shao-Ting & Zhi-Xia"
+      }
     },
     {
       "slug": "card11b",
-      "coupleName": "Julian & Claire",
+      "coupleName": "謝宴清 ＆ 許南音",
+      "coupleEn": "Yan-Qing & Nan-Yin",
+      "demoCouple": ["謝宴清", "許南音"],
       "template": "card11b",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 旋轉黑膠轉盤喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜可手轉黑膠唱片＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "謝宴清 ＆ 許南音 · 黑膠側翼旋轉喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜可手轉黑膠唱片＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "謝宴清 ＆ 許南音 · 黑膠側翼旋轉喜帖",
+        "couple_title": "謝宴清 ＆ 許南音",
+        "couple_title_zh": "謝宴清 ＆ 許南音",
+        "couple_title_en": "Yan-Qing & Nan-Yin"
+      }
     },
     {
       "slug": "card11c",
-      "coupleName": "Julian & Claire",
+      "coupleName": "厲霆爵 ＆ 溫清歡",
+      "coupleEn": "Ting-Jue & Qing-Huan",
+      "demoCouple": ["厲霆爵", "溫清歡"],
       "template": "card11c",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 穹頂黑膠拱門喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜穹頂黑膠轉盤＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "厲霆爵 ＆ 溫清歡 · 穹頂半圓黑膠喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜穹頂黑膠轉盤＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "厲霆爵 ＆ 溫清歡 · 穹頂半圓黑膠喜帖",
+        "couple_title": "厲霆爵 ＆ 溫清歡",
+        "couple_title_zh": "厲霆爵 ＆ 溫清歡",
+        "couple_title_en": "Ting-Jue & Qing-Huan"
+      }
     },
     {
       "slug": "card11d",
-      "coupleName": "Julian & Claire",
+      "coupleName": "顧淮安 ＆ 姜月初",
+      "coupleEn": "Huai-An & Yue-Chu",
+      "demoCouple": ["顧淮安", "姜月初"],
       "template": "card11d",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 穹頂摩天輪相框喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜金屬摩天輪互動＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "顧淮安 ＆ 姜月初 · 穹頂摩天輪相框喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜金屬摩天輪互動＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "顧淮安 ＆ 姜月初 · 穹頂摩天輪相框喜帖",
+        "couple_title": "顧淮安 ＆ 姜月初",
+        "couple_title_zh": "顧淮安 ＆ 姜月初",
+        "couple_title_en": "Huai-An & Yue-Chu"
+      }
     },
     {
       "slug": "card11e",
-      "coupleName": "Julian & Claire",
+      "coupleName": "陸清安 ＆ 阮清桐",
+      "coupleEn": "Qing-An & Qing-Tong",
+      "demoCouple": ["陸清安", "阮清桐"],
       "template": "card11e",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 側弦摩天輪喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜側弧摩天輪相框＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "陸清安 ＆ 阮清桐 · 側半環摩天輪喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜側弧摩天輪相框＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "陸清安 ＆ 阮清桐 · 側半環摩天輪喜帖",
+        "couple_title": "陸清安 ＆ 阮清桐",
+        "couple_title_zh": "陸清安 ＆ 阮清桐",
+        "couple_title_en": "Qing-An & Qing-Tong"
+      }
     },
     {
       "slug": "card13",
-      "coupleName": "Julian & Claire",
+      "coupleName": "傅司宴 ＆ 喬安然",
+      "coupleEn": "Si-Yan & An-Ran",
+      "demoCouple": ["傅司宴", "喬安然"],
       "template": "card13",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 手寫拍立得疊影喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜立體拍立得疊卡＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "傅司宴 ＆ 喬安然 · 抽換拍立得卡片喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜立體拍立得疊卡＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "傅司宴 ＆ 喬安然 · 抽換拍立得卡片喜帖",
+        "couple_title": "傅司宴 ＆ 喬安然",
+        "couple_title_zh": "傅司宴 ＆ 喬安然",
+        "couple_title_en": "Si-Yan & An-Ran"
+      }
     },
     {
       "slug": "card14",
-      "coupleName": "Julian & Claire",
+      "coupleName": "沈晏清 ＆ 蘇洛伊",
+      "coupleEn": "Yan-Qing & Luo-Yi",
+      "demoCouple": ["沈晏清", "蘇洛伊"],
       "template": "card14",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 35mm 復古底片膠卷喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜電影膠卷軌道＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "沈晏清 ＆ 蘇洛伊 · 米白捲軸底片喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜電影膠卷軌道＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "沈晏清 ＆ 蘇洛伊 · 米白捲軸底片喜帖",
+        "couple_title": "沈晏清 ＆ 蘇洛伊",
+        "couple_title_zh": "沈晏清 ＆ 蘇洛伊",
+        "couple_title_en": "Yan-Qing & Luo-Yi"
+      }
     },
     {
       "slug": "card14-dark",
-      "coupleName": "Julian & Claire",
+      "coupleName": "霍西洲 ＆ 姜穗寧",
+      "coupleEn": "Xi-Zhou & Sui-Ning",
+      "demoCouple": ["霍西洲", "姜穗寧"],
       "template": "card14-dark",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 暗房銀鹽底片喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜深色暗房膠卷＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "霍西洲 ＆ 姜穗寧 · 深黑銀鹽暗房底片喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜深色暗房膠卷＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "霍西洲 ＆ 姜穗寧 · 深黑銀鹽暗房底片喜帖",
+        "couple_title": "霍西洲 ＆ 姜穗寧",
+        "couple_title_zh": "霍西洲 ＆ 姜穗寧",
+        "couple_title_en": "Xi-Zhou & Sui-Ning"
+      }
     },
     {
       "slug": "card15",
-      "coupleName": "Julian & Claire",
+      "coupleName": "裴司衍 ＆ 宋晚星",
+      "coupleEn": "Si-Yan & Wan-Xing",
+      "demoCouple": ["裴司衍", "宋晚星"],
       "template": "card15",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 金色角框幻燈片喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜金色角框寫真＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "裴司衍 ＆ 宋晚星 · 角框留白幻燈喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜金色角框寫真＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "裴司衍 ＆ 宋晚星 · 角框留白幻燈喜帖",
+        "couple_title": "裴司衍 ＆ 宋晚星",
+        "couple_title_zh": "裴司衍 ＆ 宋晚星",
+        "couple_title_en": "Si-Yan & Wan-Xing"
+      }
     },
     {
       "slug": "card16",
-      "coupleName": "Julian & Claire",
+      "coupleName": "顧亦寒 ＆ 許知意",
+      "coupleEn": "Yi-Han & Zhi-Yi",
+      "demoCouple": ["顧亦寒", "許知意"],
       "template": "card16",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 雙幕獨立滑動窗喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜雙幕交錯寫真＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "顧亦寒 ＆ 許知意 · 雙欄捲軸寫真喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜雙幕交錯寫真＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "顧亦寒 ＆ 許知意 · 雙欄捲軸寫真喜帖",
+        "couple_title": "顧亦寒 ＆ 許知意",
+        "couple_title_zh": "顧亦寒 ＆ 許知意",
+        "couple_title_en": "Yi-Han & Zhi-Yi"
+      }
     },
     {
       "slug": "card17",
-      "coupleName": "Julian & Claire",
+      "coupleName": "傅硯辭 ＆ 沈初念",
+      "coupleEn": "Yan-Ci & Chu-Nian",
+      "demoCouple": ["傅硯辭", "沈初念"],
       "template": "card17",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "Julian & Claire · 對角幾何斜切喜帖",
-      "ogDescription": "2027年10月16日 · 沐光花園酒店｜對角切換構圖＆29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "傅硯辭 ＆ 沈初念 · 對角斜切寫真喜帖",
+      "ogDescription": "2027年10月16日 · 沐光花園酒店｜對角切換構圖＆29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "傅硯辭 ＆ 沈初念 · 對角斜切寫真喜帖",
+        "couple_title": "傅硯辭 ＆ 沈初念",
+        "couple_title_zh": "傅硯辭 ＆ 沈初念",
+        "couple_title_en": "Yan-Ci & Chu-Nian"
+      }
     },
     {
       "slug": "mg-aurora",
-      "coupleName": "Julian & Claire",
+      "coupleName": "周晟安 ＆ 白清枚",
+      "coupleEn": "Cheng-An & Qing-Mei",
+      "demoCouple": ["周晟安", "白清枚"],
       "template": "mg-aurora",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜彌散極光玻璃",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜柔光漸層磨砂玻璃與 29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "周晟安 ＆ 白清枚婚禮邀請｜彌散極光玻璃",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜柔光漸層磨砂玻璃與 29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "周晟安 ＆ 白清枚婚禮邀請｜Cheng-An & Qing-Mei",
+        "couple_title": "周晟安 ＆ 白清枚",
+        "couple_title_zh": "周晟安 ＆ 白清枚",
+        "couple_title_en": "Cheng-An & Qing-Mei"
+      }
     },
     {
       "slug": "mg-lineart",
-      "coupleName": "Julian & Claire",
+      "coupleName": "封硯 ＆ 桑鹿",
+      "coupleEn": "Feng Yan & Sang Lu",
+      "demoCouple": ["封硯", "桑鹿"],
       "template": "mg-lineart",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜一筆畫細線誌",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜細線繪製拱門與 29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "封硯 ＆ 桑鹿婚禮邀請｜一筆畫細線誌",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜細線繪製拱門與 29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "封硯 ＆ 桑鹿婚禮邀請｜Feng Yan & Sang Lu",
+        "couple_title": "封硯 ＆ 桑鹿",
+        "couple_title_zh": "封硯 ＆ 桑鹿",
+        "couple_title_en": "Feng Yan & Sang Lu"
+      }
     },
     {
       "slug": "mg-bauhaus",
-      "coupleName": "Julian & Claire",
+      "coupleName": "段休冥 ＆ 鹿鳴于",
+      "coupleEn": "Xiu-Ming & Ming-Yu",
+      "demoCouple": ["段休冥", "鹿鳴于"],
       "template": "mg-bauhaus",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜包浩斯幾何海報",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜三原色網格海報與 29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "段休冥 ＆ 鹿鳴于婚禮邀請｜包浩斯幾何海報",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜三原色網格海報與 29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "段休冥 ＆ 鹿鳴于婚禮邀請｜Xiu-Ming & Ming-Yu",
+        "couple_title": "段休冥 ＆ 鹿鳴于",
+        "couple_title_zh": "段休冥 ＆ 鹿鳴于",
+        "couple_title_en": "Xiu-Ming & Ming-Yu"
+      }
     },
     {
       "slug": "mg-collage",
-      "coupleName": "Julian & Claire",
+      "coupleName": "宋知節 ＆ 時穗",
+      "coupleEn": "Zhi-Jie & Shi Sui",
+      "demoCouple": ["宋知節", "時穗"],
       "template": "mg-collage",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜雜誌剪貼拼貼",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜紙膠帶雜誌拼貼與 29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "宋知節 ＆ 時穗婚禮邀請｜雜誌剪貼拼貼",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜紙膠帶雜誌拼貼與 29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "宋知節 ＆ 時穗婚禮邀請｜Zhi-Jie & Shi Sui",
+        "couple_title": "宋知節 ＆ 時穗",
+        "couple_title_zh": "宋知節 ＆ 時穗",
+        "couple_title_en": "Zhi-Jie & Shi Sui"
+      }
     },
     {
       "slug": "mg-celboil",
-      "coupleName": "Julian & Claire",
+      "coupleName": "謝遲 ＆ 姜枝",
+      "coupleEn": "Xie Chi & Jiang Zhi",
+      "demoCouple": ["謝遲", "姜枝"],
       "template": "mg-celboil",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜逐格手繪插畫",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜暖陽繪本線條與 29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "謝遲 ＆ 姜枝婚禮邀請｜逐格手繪插畫",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜暖陽繪本線條與 29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "謝遲 ＆ 姜枝婚禮邀請｜Xie Chi & Jiang Zhi",
+        "couple_title": "謝遲 ＆ 姜枝",
+        "couple_title_zh": "謝遲 ＆ 姜枝",
+        "couple_title_en": "Xie Chi & Jiang Zhi"
+      }
     },
     {
       "slug": "mg-liquid",
-      "coupleName": "Julian & Claire",
+      "coupleName": "蕭珩 ＆ 顧嬌",
+      "coupleEn": "Xiao Heng & Gu Jiao",
+      "demoCouple": ["蕭珩", "顧嬌"],
       "template": "mg-liquid",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜液態波浪流光",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜流線水波曲面與 29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "蕭珩 ＆ 顧嬌婚禮邀請｜液態波浪流光",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜流線水波曲面與 29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "蕭珩 ＆ 顧嬌婚禮邀請｜Xiao Heng & Gu Jiao",
+        "couple_title": "蕭珩 ＆ 顧嬌",
+        "couple_title_zh": "蕭珩 ＆ 顧嬌",
+        "couple_title_en": "Xiao Heng & Gu Jiao"
+      }
     },
     {
       "slug": "mg-pixel",
-      "coupleName": "Julian & Claire",
+      "coupleName": "傅景深 ＆ 溫知意",
+      "coupleEn": "Jing-Shen & Zhi-Yi",
+      "demoCouple": ["傅景深", "溫知意"],
       "template": "mg-pixel",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜8-bit 像素冒險",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜復古 RPG 對話視窗與 29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "傅景深 ＆ 溫知意婚禮邀請｜8-bit 像素冒險",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜復古 RPG 對話視窗與 29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "傅景深 ＆ 溫知意婚禮邀請｜Jing-Shen & Zhi-Yi",
+        "couple_title": "傅景深 ＆ 溫知意",
+        "couple_title_zh": "傅景深 ＆ 溫知意",
+        "couple_title_en": "Jing-Shen & Zhi-Yi"
+      }
     },
     {
       "slug": "mg-paperclip",
-      "coupleName": "Julian & Claire",
+      "coupleName": "顧景琛 ＆ 沈清辭",
+      "coupleEn": "Jing-Chen & Qing-Ci",
+      "demoCouple": ["顧景琛", "沈清辭"],
       "template": "mg-paperclip",
       "showDemoSwitcher": true,
       "sheetId": "",
       "mode": "snapshot",
       "status": "active",
       "expiresAt": "",
-      "ogTitle": "林予安 ＆ 蘇語晴婚禮邀請｜貼紙圖鑑指南",
-      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜方格圖鑑貼紙卡與 29 桌座位查詢",
-      "ogImage": ""
+      "ogTitle": "顧景琛 ＆ 沈清辭婚禮邀請｜貼紙圖鑑指南",
+      "ogDescription": "2027 年 10 月 16 日 · 沐光花園酒店三樓晴空廳｜方格圖鑑貼紙卡與 29 桌座位查詢（示範用虛擬資料）",
+      "ogImage": "",
+      "demoSettings": {
+        "site_title": "顧景琛 ＆ 沈清辭婚禮邀請｜Jing-Chen & Qing-Ci",
+        "couple_title": "顧景琛 ＆ 沈清辭",
+        "couple_title_zh": "顧景琛 ＆ 沈清辭",
+        "couple_title_en": "Jing-Chen & Qing-Ci"
+      }
     }
   ]
 }
