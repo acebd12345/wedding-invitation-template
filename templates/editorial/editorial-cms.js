@@ -360,6 +360,12 @@
     });
     document.querySelectorAll('[data-bind="footer"]').forEach(el => {
       el.textContent = s.closing_meta || coupleCurrent;
+      if (CFG.SHOW_DEMO_SWITCHER === true && el.parentElement && !el.parentElement.querySelector('.ecms-demo-footer-note')) {
+        const note = document.createElement('p');
+        note.className = 'ecms-demo-footer-note';
+        note.textContent = '本頁為公開示範版型，內含之姓名、場地、賓客名單與留言均為虛擬範例資料，非真實個資。';
+        el.insertAdjacentElement('afterend', note);
+      }
     });
 
     // Optional photo overrides when Sheet supplies custom URLs
@@ -648,8 +654,12 @@
   function mountSeatingWidget() {
     const host = document.querySelector('[data-editorial-seating]');
     if (!host || host.querySelector('.ecms-seating-shell')) return;
+    const demoSeatNote = CFG.SHOW_DEMO_SWITCHER === true
+      ? '<p class="ecms-demo-note">※ 示範用虛擬名單：以下座位與姓名皆為虛構範例資料，僅供查詢展示，非真實個人資料。</p>'
+      : '';
     host.innerHTML =
       '<div class="ecms-seating-shell">' +
+        demoSeatNote +
         '<div class="ecms-search-bar">' +
           '<div class="ecms-input-wrap">' +
             '<input id="seat-search-input" type="text" placeholder="請輸入賓客姓名或桌號…" autocomplete="off" aria-label="搜尋賓客姓名或桌號" />' +
@@ -1232,12 +1242,16 @@
     const sec = document.createElement('section');
     sec.id = 'wishes';
     sec.className = 'm-sec';
+    const demoWishesNote = CFG.SHOW_DEMO_SWITCHER === true
+      ? '<p class="ecms-demo-note">※ 示範用虛擬留言：預設祝福皆為範例文字；測試留言僅暫存於您的個人瀏覽器，不會公開上傳。</p>'
+      : '';
     sec.innerHTML =
       '<div class="m-sec-head">' +
         '<span class="m-kicker">GUESTBOOK WISHES</span>' +
         '<h2 class="m-title">親友祝福留言</h2>' +
       '</div>' +
       '<div class="ecms-wishes-card">' +
+        demoWishesNote +
         '<div id="ecms-wishes-list" class="ecms-wishes-list"></div>' +
         '<form id="ecmsWishForm" class="ecms-wish-form">' +
           '<input id="ecmsWishName" type="text" required placeholder="您的稱呼（例：大學同學 小明）" maxlength="32" />' +

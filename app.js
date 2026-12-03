@@ -44,7 +44,7 @@
     faq_heading: 'Frequently\nAsked Qs',
 
     seating_heading: 'Seating Chart',
-    seating_subtitle: '晴空廳 29 桌直線紅毯座位查詢 ＆ 互動平面圖',
+    seating_subtitle: '晴空廳 29 桌直線紅毯座位查詢 ＆ 互動平面圖（示範用虛擬名單，非真實個資）',
     seating_map_title: '晴空廳 · 直線紅毯 29 桌（不含 4 號、27 號）',
     seating_footer_hint: '點擊任一圓桌可檢視親友名單；點擊區塊可查看設施位置',
     seating_footer_summary: '共 29 桌（主桌＋左 14 桌＋右 14 桌）',
@@ -932,6 +932,14 @@
 
     setText('txt-closing-quote', s.closing_quote);
     setText('txt-closing-meta', s.closing_meta);
+    const closingMetaEl = document.getElementById('txt-closing-meta');
+    if (CFG.SHOW_DEMO_SWITCHER !== false && closingMetaEl && closingMetaEl.parentElement && !document.getElementById('scrapbook-demo-footer-note')) {
+      const note = document.createElement('p');
+      note.id = 'scrapbook-demo-footer-note';
+      note.style.cssText = 'margin:8px auto 0;font-size:11.5px;line-height:1.55;opacity:0.78;';
+      note.textContent = '本頁為公開示範版型，內含之姓名、場地與賓客名單均為虛擬範例資料，非真實個資。';
+      closingMetaEl.insertAdjacentElement('afterend', note);
+    }
 
     const mapHref = safeHref(s.map_url, DEFAULT_SETTINGS.map_url);
     const calHref = safeHref(s.calendar_url, DEFAULT_SETTINGS.calendar_url);

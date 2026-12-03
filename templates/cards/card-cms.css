@@ -201,6 +201,26 @@ body[data-card-dark="true"] .ccms-seating-sec {
   overflow: hidden;
 }
 
+.ccms-demo-note {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px dashed var(--ccms-border);
+  background: rgba(179, 139, 84, 0.1);
+  color: var(--ccms-ink);
+  font-size: 12px;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+.ccms-demo-footer-note {
+  margin: 10px auto 0;
+  max-width: 480px;
+  text-align: center;
+  color: var(--ccms-muted);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
 .ccms-search-bar {
   display: flex;
   gap: 10px;

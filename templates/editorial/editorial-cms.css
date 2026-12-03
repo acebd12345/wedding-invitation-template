@@ -1044,6 +1044,27 @@ body {
   cursor: pointer;
 }
 
+.ecms-demo-note {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--rule, rgba(128, 120, 108, 0.35));
+  background: rgba(179, 139, 84, 0.12);
+  color: var(--ink, var(--fg, inherit));
+  font-size: 12px;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+.ecms-demo-footer-note {
+  margin: 10px auto 0;
+  max-width: 520px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  opacity: 0.78;
+  color: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .m-hero-slides .slide,
   .ecms-bottom-bar,

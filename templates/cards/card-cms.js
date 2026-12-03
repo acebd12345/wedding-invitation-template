@@ -232,6 +232,12 @@
       });
       document.querySelectorAll('.footer-sign').forEach(el => {
         el.innerHTML = escapeHtml(pair[0]) + ' <span class="amp">&amp;</span> ' + escapeHtml(pair[1]);
+        if (CFG.SHOW_DEMO_SWITCHER === true && el.parentElement && !el.parentElement.querySelector('.ccms-demo-footer-note')) {
+          const note = document.createElement('p');
+          note.className = 'ccms-demo-footer-note';
+          note.textContent = '本頁為公開示範版型，內含之姓名、場地與賓客名單均為虛擬範例資料，非真實個資。';
+          el.insertAdjacentElement('afterend', note);
+        }
       });
     }
 
@@ -343,6 +349,9 @@
     const sec = document.createElement('section');
     sec.id = 'seating';
     sec.className = 'ccms-seating-sec';
+    const demoSeatNote = CFG.SHOW_DEMO_SWITCHER === true
+      ? '<p class="ccms-demo-note">※ 示範用虛擬名單：以下座位與姓名皆為虛構範例資料，僅供查詢展示，非真實個人資料。</p>'
+      : '';
     sec.innerHTML =
       '<div class="ccms-seating-inner">' +
         '<div class="sec-head">' +
@@ -351,6 +360,7 @@
           '<div class="sec-sub">— 座位查詢與 29 桌互動平面圖 —</div>' +
         '</div>' +
         '<div class="ccms-seating-sheet">' +
+          demoSeatNote +
           '<div class="ccms-search-bar">' +
             '<div class="ccms-input-wrap">' +
               '<input id="ccms-search-input" type="text" placeholder="請輸入您的姓名或桌號" autocomplete="off" />' +
