@@ -959,6 +959,91 @@ body {
   color: var(--on-accent, #ffffff);
 }
 
+/* Guestbook Wishes Wall ([data-wishes-wall]) */
+.ecms-wishes-card {
+  padding: 20px 18px;
+  border-radius: var(--radius-card, 14px);
+  border: 1px solid var(--rule, rgba(128, 120, 108, 0.24));
+  background: var(--card, rgba(255, 255, 255, 0.72));
+}
+
+.ecms-wishes-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ecms-wish-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--rule, rgba(128, 120, 108, 0.2));
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.ecms-wish-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ecms-wish-author {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent, #b08b4f);
+}
+
+.ecms-wish-date {
+  font-size: 11px;
+  color: var(--muted, #7a7268);
+}
+
+.ecms-wish-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink, #1f1b17);
+}
+
+.ecms-wish-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule, rgba(128, 120, 108, 0.2));
+}
+
+.ecms-wish-form input,
+.ecms-wish-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rule, rgba(128, 120, 108, 0.3));
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.ecms-wish-form textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.ecms-wish-submit {
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent, #b08b4f);
+  color: var(--on-accent, #ffffff);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .m-hero-slides .slide,
   .ecms-bottom-bar,

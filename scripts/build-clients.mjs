@@ -296,6 +296,9 @@ async function main() {
     'styles.css',
     'app.js',
     'catalog.html',
+    'studio.html',
+    'studio/studio.css',
+    'studio/studio.js',
     'templates/editorial/editorial-cms.css',
     'templates/editorial/editorial-cms.js',
     'templates/editorial/cinematic.html',
@@ -323,6 +326,7 @@ async function main() {
 
   const scrapbookTemplateHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
   const catalogHtml = fs.readFileSync(path.join(rootDir, 'catalog.html'), 'utf8');
+  const studioHtml = fs.readFileSync(path.join(rootDir, 'studio.html'), 'utf8');
 
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
@@ -334,11 +338,22 @@ async function main() {
   );
   const rootLookbookHtml = bustedCatalogHtml
     .replace(/\.\.\/w\//g, './w/')
+    .replace(/\.\.\/studio\//g, './studio/')
     .replace(/\.\.\/assets\//g, './assets/');
   fs.writeFileSync(path.join(outDir, 'index.html'), rootLookbookHtml, 'utf8');
 
   fs.mkdirSync(path.join(outDir, 'catalog'), { recursive: true });
   fs.writeFileSync(path.join(outDir, 'catalog/index.html'), bustedCatalogHtml, 'utf8');
+
+  // Build /studio/ interactive workspace
+  const studioOutDir = path.join(outDir, 'studio');
+  fs.mkdirSync(studioOutDir, { recursive: true });
+  const bustedStudioHtml = studioHtml
+    .replace(/\.\/studio\/studio\.css/g, `./studio.css?v=${buildHash}`)
+    .replace(/\.\/studio\/studio\.js/g, `./studio.js?v=${buildHash}`);
+  fs.writeFileSync(path.join(studioOutDir, 'index.html'), bustedStudioHtml, 'utf8');
+  fs.copyFileSync(path.join(rootDir, 'studio/studio.css'), path.join(studioOutDir, 'studio.css'));
+  fs.copyFileSync(path.join(rootDir, 'studio/studio.js'), path.join(studioOutDir, 'studio.js'));
 
   for (const file of ['styles.css', 'app.js', 'config.js']) {
     fs.copyFileSync(path.join(rootDir, file), path.join(outDir, file));

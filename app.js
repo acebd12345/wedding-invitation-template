@@ -756,6 +756,7 @@
     const url = String(rawUrl || '').trim();
     if (!url) return fallbackUrl || '';
     if (/^(\.\/|\.\.\/)+assets\//i.test(url)) return url;
+    if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(url)) return url;
 
     const driveFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
     if (driveFile) {
@@ -1536,5 +1537,20 @@
     } else if (/^https:\/\//i.test(apiUrl)) {
       loadFromGasApi(apiUrl);
     }
+
+    // Live Wedding Studio postMessage bridge
+    window.addEventListener('message', ev => {
+      if (ev.origin !== window.location.origin && window.location.protocol !== 'file:') return;
+      const msg = ev.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'WEDDING_STUDIO_PREVIEW' && msg.payload) {
+        applyJsonPayload(msg.payload);
+      }
+    });
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'WEDDING_PREVIEW_READY', slug: CFG.CLIENT_SLUG || 'scrapbook' }, '*');
+      }
+    } catch (err) { /* ignore */ }
   });
 })();

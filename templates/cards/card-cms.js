@@ -122,6 +122,7 @@
     const url = String(rawUrl || '').trim();
     if (!url) return fallbackUrl || '';
     if (/^(\.\/|\.\.\/)+assets\//i.test(url)) return url;
+    if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(url)) return url;
     const driveFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
     if (driveFile) return 'https://drive.google.com/thumbnail?id=' + driveFile[1] + '&sz=w1200';
     const driveId = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*[?&]?id=([a-zA-Z0-9_-]+)/);
@@ -214,6 +215,17 @@
       });
       document.querySelectorAll('.hero-name').forEach(el => {
         el.innerHTML = '<span class="r">' + escapeHtml(pair[0].toUpperCase()) + '</span><span class="amp">&amp;</span><span class="y">' + escapeHtml(pair[1].toUpperCase()) + '</span>';
+      });
+      document.querySelectorAll('.card-stage .name').forEach(el => {
+        if (el.querySelector('.slash')) {
+          el.innerHTML = escapeHtml(pair[0].charAt(0).toUpperCase()) + '<span class="slash">/</span>' + escapeHtml(pair[1].charAt(0).toUpperCase());
+        } else if (el.querySelector('.plus')) {
+          el.innerHTML = escapeHtml(pair[0].toUpperCase()) + '<span class="plus">+</span>' + escapeHtml(pair[1].toUpperCase());
+        } else if (el.querySelector('.amp')) {
+          el.innerHTML = escapeHtml(pair[0].toUpperCase()) + '<span class="amp">&amp;</span>' + escapeHtml(pair[1].toUpperCase());
+        } else {
+          el.textContent = pair[0] + ' & ' + pair[1];
+        }
       });
       document.querySelectorAll('.intro-sign').forEach(el => {
         el.textContent = pair[0] + ' & ' + pair[1];
@@ -840,6 +852,21 @@
     if (sheetId) loadFromGoogleSheet(sheetId);
     else if (dataUrl) loadFromJsonUrl(dataUrl);
     else if (/^https:\/\//i.test(apiUrl)) loadFromJsonUrl(apiUrl);
+
+    // Live Wedding Studio postMessage bridge
+    window.addEventListener('message', ev => {
+      if (ev.origin !== window.location.origin && window.location.protocol !== 'file:') return;
+      const msg = ev.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'WEDDING_STUDIO_PREVIEW' && msg.payload) {
+        applyPayload(msg.payload);
+      }
+    });
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'WEDDING_PREVIEW_READY', slug: CFG.CLIENT_SLUG || 'card' }, '*');
+      }
+    } catch (err) { /* ignore */ }
   }
 
   if (document.readyState === 'loading') {

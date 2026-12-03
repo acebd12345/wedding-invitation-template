@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>婚禮喜帖與流程工作台｜Atelier Muse Studio</title>
+  <meta name="description" content="挑選 29 款電子喜帖版型、即時編輯文字與婚紗照、管理 29 桌賓客名單、串接台灣婚禮宴客流程與當日指揮官。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./studio/studio.css" />
+</head>
+<body>
+  <header class="st-topbar">
+    <div class="st-top-inner">
+      <div class="st-brand-row">
+        <a class="st-back-link" href="../catalog/">← 29 款目錄</a>
+        <h1 class="st-title">婚禮喜帖與流程工作台</h1>
+      </div>
+
+      <nav class="st-tabs" role="tablist" aria-label="工作台分頁">
+        <button type="button" class="st-tab is-active" data-tab="editor" role="tab" aria-selected="true">1. 喜帖編輯</button>
+        <button type="button" class="st-tab" data-tab="guests" role="tab" aria-selected="false">2. 賓客與桌次</button>
+        <button type="button" class="st-tab" data-tab="runner" role="tab" aria-selected="false">3. 當日流程指揮官</button>
+        <button type="button" class="st-tab" data-tab="export" role="tab" aria-selected="false">4. 匯出與開通</button>
+      </nav>
+
+      <div class="st-top-actions">
+        <button type="button" id="stMobilePreviewBtn" class="st-btn st-btn-accent st-mobile-only">預覽喜帖</button>
+        <button type="button" id="stResetBtn" class="st-btn st-btn-ghost">還原範例</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="st-layout">
+    <div class="st-editor-col">
+      <!-- TAB 1: INVITATION VISUAL EDITOR -->
+      <section id="panel-editor" class="st-panel" data-panel="editor">
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">挑選喜帖版型（共 29 款）</h2>
+              <p class="st-card-sub">切換任何版型都會保留你剛填好的新人名稱、照片與賓客名單。</p>
+            </div>
+            <div class="st-cat-pills" id="stCatPills">
+              <button type="button" class="st-pill is-active" data-cat="all">全部 29</button>
+              <button type="button" class="st-pill" data-cat="motion">動態設計 8</button>
+              <button type="button" class="st-pill" data-cat="editorial">全螢幕寫真 5</button>
+              <button type="button" class="st-pill" data-cat="cards">互動卡片 15</button>
+              <button type="button" class="st-pill" data-cat="scrapbook">拼貼 1</button>
+            </div>
+          </div>
+          <div id="stTemplateGrid" class="st-tpl-grid"></div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">新人與婚宴資訊</h2>
+              <p class="st-card-sub">右側手機畫面會同步更新所有欄位（卡片系列保留專屬英文主視覺）。</p>
+            </div>
+          </div>
+          <div class="st-form-grid">
+            <div class="st-field">
+              <label for="stCoupleZh">新人中文名稱</label>
+              <input id="stCoupleZh" type="text" placeholder="林予安 ＆ 蘇語晴" />
+            </div>
+            <div class="st-field">
+              <label for="stCoupleEn">新人英文名稱</label>
+              <input id="stCoupleEn" type="text" placeholder="Julian &amp; Claire" />
+            </div>
+            <div class="st-field">
+              <label for="stDateInput">婚宴日期</label>
+              <input id="stDateInput" type="date" />
+            </div>
+            <div class="st-field">
+              <label for="stTimeInput">入席／開場時間</label>
+              <input id="stTimeInput" type="time" />
+            </div>
+            <div class="st-field">
+              <label for="stVenueName">飯店／場地名稱</label>
+              <input id="stVenueName" type="text" placeholder="沐光花園酒店" />
+            </div>
+            <div class="st-field">
+              <label for="stVenueHall">廳別樓層</label>
+              <input id="stVenueHall" type="text" placeholder="三樓 晴空廳" />
+            </div>
+            <div class="st-field st-span-2">
+              <label for="stVenueAddress">場地地址</label>
+              <input id="stVenueAddress" type="text" placeholder="台北市信義區松仁路 888 號（示範場地）" />
+            </div>
+            <div class="st-field st-span-2">
+              <label for="stTransport">交通與停車資訊</label>
+              <textarea id="stTransport" rows="2"></textarea>
+            </div>
+            <div class="st-field">
+              <label for="stDressCode">建議穿搭色系</label>
+              <input id="stDressCode" type="text" placeholder="米白、香檳、淺卡其或深灰正裝" />
+            </div>
+            <div class="st-field">
+              <label for="stFormspreeId">RSVP 收件表單代碼（Formspree ID，選填）</label>
+              <input id="stFormspreeId" type="text" placeholder="正式收件時填入，例如 mldpqrxy" />
+            </div>
+            <div class="st-field st-span-2">
+              <label for="stStoryZh">給親友的一段話（中文邀請文）</label>
+              <textarea id="stStoryZh" rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">更換婚紗照（本機上傳即時預覽）</h2>
+              <p class="st-card-sub">支援直接拖曳或點選手機相片（自動壓縮長邊至 960px 方便順暢預覽），亦可貼入雲端圖床網址。</p>
+            </div>
+          </div>
+          <div id="stPhotoSlots" class="st-photo-grid"></div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">顯示區塊與喜帖當日流程</h2>
+              <p class="st-card-sub">可自訂開關頁面功能，並調整顯示在喜帖上的 4 個迎賓入席時段。</p>
+            </div>
+            <button type="button" id="stPullScheduleBtn" class="st-btn st-btn-sm">帶入指揮官 4 大時段</button>
+          </div>
+
+          <div class="st-toggle-row">
+            <label class="st-check"><input type="checkbox" id="togHighlights" /><span>前廳亮點活動</span></label>
+            <label class="st-check"><input type="checkbox" id="togSeating" /><span>29 桌座位查詢</span></label>
+            <label class="st-check"><input type="checkbox" id="togFloorplan" /><span>互動場地平面圖</span></label>
+            <label class="st-check"><input type="checkbox" id="togRsvp" /><span>線上出席回覆</span></label>
+            <label class="st-check"><input type="checkbox" id="togWishes" /><span>親友祝福留言牆</span></label>
+          </div>
+
+          <div id="stInvScheduleList" class="st-inv-sched-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: GUESTS, 29 TABLES & WISHES -->
+      <section id="panel-guests" class="st-panel st-hidden" data-panel="guests">
+        <div class="st-kpi-grid">
+          <div class="st-kpi"><span class="st-kpi-label">總名單人數</span><strong id="kpiTotalGuests">0</strong></div>
+          <div class="st-kpi"><span class="st-kpi-label">已排入桌數</span><strong id="kpiTablesUsed">0 / 29 桌</strong></div>
+          <div class="st-kpi"><span class="st-kpi-label">素食／兒童備註</span><strong id="kpiSpecialNotes">0</strong></div>
+          <div class="st-kpi"><span class="st-kpi-label">親友祝福留言</span><strong id="kpiWishesCount">0</strong></div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">新增／編輯賓客與 29 桌座位</h2>
+              <p class="st-card-sub">新增或刪除後，右側喜帖預覽裡的「查詢我的座位」會即時同步更新。</p>
+            </div>
+            <button type="button" id="stExportGuestsCsv" class="st-btn st-btn-sm">匯出賓客 CSV</button>
+          </div>
+
+          <form id="stAddGuestForm" class="st-add-guest-row">
+            <input id="stNewGuestName" type="text" required placeholder="賓客姓名（例：陳怡君）" />
+            <select id="stNewGuestTable" aria-label="選擇桌號"></select>
+            <input id="stNewGuestGroup" type="text" placeholder="關係群組（例：大學好友）" />
+            <input id="stNewGuestNote" type="text" placeholder="備註（素食／兒童椅）" />
+            <button type="submit" class="st-btn st-btn-accent">加入名單</button>
+          </form>
+
+          <div class="st-guest-filter-row">
+            <input id="stGuestSearch" type="search" placeholder="搜尋名單姓名、桌號或備註..." />
+          </div>
+
+          <div class="st-table-wrap">
+            <table class="st-table">
+              <thead>
+                <tr>
+                  <th>姓名</th>
+                  <th>桌次</th>
+                  <th>群組</th>
+                  <th>飲食與備註</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="stGuestTableBody"></tbody>
+            </table>
+          </div>
+
+          <details class="st-bulk-details">
+            <summary>批次貼入名單（直接從 Excel / Google 試算表貼上多列）</summary>
+            <p class="st-card-sub" style="margin:8px 0;">每行一位，可用逗號或 Tab 分隔：<code>姓名, 桌號, 群組, 備註</code>（桌號填 主桌 或 1~30 有效桌號）</p>
+            <textarea id="stBulkInput" rows="4" placeholder="林佳慧, 6, 女方閨蜜, 素食&#10;黃冠廷, 12, 男方大學好友, 兒童座椅 x1"></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button type="button" id="stBulkImportBtn" class="st-btn st-btn-accent st-btn-sm">附加匯入名單</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">親友祝福留言牆管理</h2>
+              <p class="st-card-sub">寫真與動態版型會自動把祝福顯示在頁面最下方，可預先新增親友祝福或整理內容。</p>
+            </div>
+          </div>
+          <form id="stWishAddForm" class="st-add-wish-row">
+            <input id="stStudioWishName" type="text" required placeholder="留言者稱呼" />
+            <input id="stStudioWishText" type="text" required placeholder="祝福內容..." />
+            <button type="submit" class="st-btn st-btn-accent">新增祝福</button>
+          </form>
+          <div id="stWishesList" class="st-studio-wish-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: WEDDING RUNNER & TIMELINE GENERATOR -->
+      <section id="panel-runner" class="st-panel st-hidden" data-panel="runner">
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">當日流程與現場指揮官</h2>
+              <p class="st-card-sub">整合台灣宴客常見環節、自動順算起訖時間與延誤補償，確定後一鍵同步到喜帖。</p>
+            </div>
+          </div>
+
+          <div class="st-runner-controls">
+            <div class="st-ctrl-box">
+              <span class="st-ctrl-label">宴客時段</span>
+              <div class="st-seg">
+                <button type="button" class="st-seg-btn is-active" data-session="lunch">午宴 11:00</button>
+                <button type="button" class="st-seg-btn" data-session="dinner">晚宴 17:00</button>
+              </div>
+            </div>
+
+            <div class="st-ctrl-box">
+              <span class="st-ctrl-label">搭配儀式模組</span>
+              <div class="st-flow-checks">
+                <label class="st-chip-check"><input type="checkbox" data-flow="ceremony" /><span>戶外證婚</span></label>
+                <label class="st-chip-check"><input type="checkbox" data-flow="banquet" checked /><span>室內宴客</span></label>
+              </div>
+            </div>
+
+            <div class="st-ctrl-box">
+              <span class="st-ctrl-label">預估桌數</span>
+              <div class="st-stepper">
+                <button type="button" id="stTableMinus" aria-label="減少桌數">−</button>
+                <strong id="stRunnerTableCount">29 桌</strong>
+                <button type="button" id="stTablePlus" aria-label="增加桌數">＋</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="stRunnerWarnings" class="st-warnings-box"></div>
+
+          <div class="st-commander-bar">
+            <div class="st-cmd-stats">
+              <span id="stRunnerDurationSummary">總時長 0 分鐘</span>
+              <span id="stRunnerProgress">已完成 0 / 0 項</span>
+              <span id="stRunnerOffsetBadge" class="st-offset-badge">時間偏移 +0 分</span>
+            </div>
+            <div class="st-cmd-actions">
+              <button type="button" class="st-btn st-btn-sm" data-offset="-5">提前 −5 分</button>
+              <button type="button" class="st-btn st-btn-sm" data-offset="5">整體順延 +5 分</button>
+              <button type="button" class="st-btn st-btn-sm" data-offset="10">整體順延 +10 分</button>
+              <button type="button" class="st-btn st-btn-sm st-btn-ghost" data-offset="reset">歸零</button>
+              <button type="button" id="stSyncScheduleBtn" class="st-btn st-btn-accent st-btn-sm">同步 4 大賓客時段到喜帖</button>
+              <button type="button" id="stExportRunnerCsv" class="st-btn st-btn-sm">匯出流程 CSV</button>
+              <button type="button" id="stPrintRunsheetBtn" class="st-btn st-btn-sm">列印 A4 指揮表</button>
+            </div>
+          </div>
+
+          <div class="st-preset-section">
+            <span class="st-ctrl-label">快速點選加入常用婚禮橋段：</span>
+            <div id="stPresetChips" class="st-preset-chips"></div>
+          </div>
+
+          <div id="stTimelineList" class="st-timeline-list"></div>
+
+          <div style="margin-top:14px;">
+            <button type="button" id="stAddStepBtn" class="st-btn">+ 新增自訂流程項目</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: EXPORT & DEPLOY -->
+      <section id="panel-export" class="st-panel st-hidden" data-panel="export">
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">匯出 Google 試算表後台資料（免主機費上線）</h2>
+              <p class="st-card-sub">下載下方 CSV 檔案後，直接貼進你的 6 分頁 Google 試算表對應分頁，即可讓正式網址同步更新。</p>
+            </div>
+          </div>
+          <div class="st-export-grid">
+            <button type="button" class="st-export-tile" data-dl="settings">
+              <strong>下載「網站設定」CSV</strong>
+              <span>包含新人名、日期、場地、故事與顯示開關</span>
+            </button>
+            <button type="button" class="st-export-tile" data-dl="schedule">
+              <strong>下載「婚禮流程」CSV</strong>
+              <span>喜帖頁面顯示的迎賓與入席時段</span>
+            </button>
+            <button type="button" class="st-export-tile" data-dl="guests">
+              <strong>下載「賓客名單」CSV</strong>
+              <span>完整 29 桌名單、關係群組與素食備註</span>
+            </button>
+            <button type="button" class="st-export-tile" data-dl="runner">
+              <strong>下載「當日工作流程」CSV</strong>
+              <span>供總召、主持人、攝影與場控執行的細部表</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">完整專案備份（JSON 匯出／還原）</h2>
+              <p class="st-card-sub">包含目前所有文字設定、29 桌賓客名單、祝福留言與指揮官流程（本機上傳圖片建議改填試算表雲端連結）。</p>
+            </div>
+          </div>
+          <div class="st-btn-row">
+            <button type="button" id="stExportJsonBtn" class="st-btn st-btn-accent">匯出完整 JSON 備份</button>
+            <label class="st-btn st-file-btn">
+              <span>匯入 JSON 還原</span>
+              <input id="stImportJsonInput" type="file" accept="application/json,.json" />
+            </label>
+          </div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-card-head">
+            <div>
+              <h2 class="st-card-title">工作室開通新人專屬網址（/w/新人代碼/）</h2>
+              <p class="st-card-sub">填妥客戶專屬代碼與公開的 Google 試算表網址，自動產生一鍵註冊指令。</p>
+            </div>
+          </div>
+          <div class="st-form-grid">
+            <div class="st-field">
+              <label for="stClientSlug">專屬網址代碼（Slug）</label>
+              <input id="stClientSlug" type="text" value="kevin-alice" placeholder="kevin-alice" />
+            </div>
+            <div class="st-field">
+              <label for="stClientSheetUrl">Google 試算表網址（選填）</label>
+              <input id="stClientSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../edit" />
+            </div>
+          </div>
+          <pre id="stClientSnippet" class="st-code-box"></pre>
+          <div style="margin-top:10px;">
+            <button type="button" id="stCopySnippetBtn" class="st-btn st-btn-sm">複製開通指令與設定</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT STICKY LIVE PHONE PREVIEW PANE -->
+    <aside id="stPreviewPane" class="st-preview-col" aria-label="即時手機喜帖預覽">
+      <div class="st-preview-head">
+        <div class="st-preview-meta">
+          <span class="st-live-dot" aria-hidden="true"></span>
+          <strong id="stPreviewTitle">即時預覽</strong>
+        </div>
+        <div class="st-preview-btns">
+          <button type="button" id="stReloadPreviewBtn" class="st-btn st-btn-sm">重整</button>
+          <a id="stOpenLiveLink" class="st-btn st-btn-sm" href="../w/mg-aurora/" target="_blank" rel="noopener noreferrer">開新頁</a>
+          <button type="button" id="stClosePreviewBtn" class="st-btn st-btn-sm st-mobile-only">關閉</button>
+        </div>
+      </div>
+
+      <div class="st-phone-bezel">
+        <div class="st-phone-notch" aria-hidden="true"></div>
+        <iframe id="stPreviewFrame" title="喜帖手機畫面即時預覽" src="../w/mg-aurora/"></iframe>
+      </div>
+    </aside>
+  </main>
+
+  <section id="print-runsheet" class="st-print-sheet" aria-hidden="true"></section>
+
+  <div id="stToast" class="st-toast st-hidden" role="status" aria-live="polite"></div>
+
+  <script src="./studio/studio.js"></script>
+</body>
+</html>

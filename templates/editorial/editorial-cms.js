@@ -63,6 +63,7 @@
     rsvp_max_guests: '4',
     show_highlights_section: 'TRUE',
     show_rsvp_section: 'TRUE',
+    show_wishes_section: 'TRUE',
     show_seating_section: 'TRUE',
     show_floorplan_map: 'TRUE',
     show_tablemates: 'TRUE',
@@ -172,6 +173,12 @@
     { name: '盧品妤', table: '29', group: '親子好友桌', note: '兒童餐 x1' }
   ];
 
+  const DEFAULT_WISHES = [
+    { name: '佳穎 ＆ 冠宇', text: '祝予安跟語晴新婚快樂，10/16 晴空廳不見不散！', time: '2027-10-01' },
+    { name: '大學設計系同窗', text: '從七年前看你們走到現在，當天一定準時到場祝賀！', time: '2027-10-03' },
+    { name: '怡君阿姨', text: '祝兩位白首偕老、天天開心順心。', time: '2027-10-05' }
+  ];
+
   const I18N = {
     zh: {
       addToCalendar: '加入行事曆',
@@ -219,6 +226,7 @@
     facilities: Object.assign({}, DEFAULT_FACILITIES),
     tables: TABLE_COORDS.map(tb => Object.assign({}, tb)),
     guests: DEFAULT_GUESTS.slice(),
+    wishes: DEFAULT_WISHES.slice(),
     selectedTableId: null,
     searchQuery: '',
     countdownTimer: null,
@@ -247,6 +255,7 @@
     const url = String(rawUrl || '').trim();
     if (!url) return fallbackUrl || '';
     if (/^(\.\/|\.\.\/)+assets\//i.test(url)) return url;
+    if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(url)) return url;
     const driveFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
     if (driveFile) return 'https://drive.google.com/thumbnail?id=' + driveFile[1] + '&sz=w1200';
     const driveId = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*[?&]?id=([a-zA-Z0-9_-]+)/);
@@ -479,6 +488,9 @@
     if (seatSec) seatSec.classList.toggle('ecms-hidden', !parseBool(s.show_seating_section, true));
     const rsvpSec = document.getElementById('rsvp');
     if (rsvpSec) rsvpSec.classList.toggle('ecms-hidden', !parseBool(s.show_rsvp_section, true));
+    const wishSec = document.getElementById('wishes');
+    if (wishSec) wishSec.classList.toggle('ecms-hidden', !parseBool(s.show_wishes_section, true));
+    renderWishesList();
     const toggleRow = document.getElementById('editorial-map-toggle-row');
     const toggleBtn = document.getElementById('editorial-toggle-map');
     const mapBox = document.getElementById('map-scroll-box');
@@ -1189,6 +1201,75 @@
     }
   }
 
+  function renderWishesList() {
+    const listEl = document.getElementById('ecms-wishes-list');
+    if (!listEl) return;
+    listEl.innerHTML = state.wishes.map(w =>
+      '<article class="ecms-wish-item">' +
+        '<div class="ecms-wish-top">' +
+          '<span class="ecms-wish-author">' + escapeHtml(w.name || '親友') + '</span>' +
+          '<span class="ecms-wish-date">' + escapeHtml(w.time || '') + '</span>' +
+        '</div>' +
+        '<p class="ecms-wish-text">' + escapeHtml(w.text || '') + '</p>' +
+      '</article>'
+    ).join('');
+  }
+
+  function mountWishesWidget() {
+    const isPreviewShot = new URLSearchParams(window.location.search).get('preview_shot') === '1';
+    if (isPreviewShot) return;
+    const rsvpSec = document.getElementById('rsvp');
+    if (!rsvpSec || document.getElementById('wishes')) return;
+
+    const storageKey = 'ecms_wishes_' + (CFG.CLIENT_SLUG || 'demo');
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(saved) && saved.length > 0) {
+        state.wishes = saved;
+      }
+    } catch (err) { /* ignore */ }
+
+    const sec = document.createElement('section');
+    sec.id = 'wishes';
+    sec.className = 'm-sec';
+    sec.innerHTML =
+      '<div class="m-sec-head">' +
+        '<span class="m-kicker">GUESTBOOK WISHES</span>' +
+        '<h2 class="m-title">親友祝福留言</h2>' +
+      '</div>' +
+      '<div class="ecms-wishes-card">' +
+        '<div id="ecms-wishes-list" class="ecms-wishes-list"></div>' +
+        '<form id="ecmsWishForm" class="ecms-wish-form">' +
+          '<input id="ecmsWishName" type="text" required placeholder="您的稱呼（例：大學同學 小明）" maxlength="32" />' +
+          '<textarea id="ecmsWishText" required placeholder="留下一句給新人的祝福..." maxlength="200"></textarea>' +
+          '<button type="submit" class="ecms-wish-submit">送出祝福</button>' +
+        '</form>' +
+      '</div>';
+
+    rsvpSec.insertAdjacentElement('afterend', sec);
+    renderWishesList();
+
+    const form = document.getElementById('ecmsWishForm');
+    if (form) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const nameEl = document.getElementById('ecmsWishName');
+        const textEl = document.getElementById('ecmsWishText');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const text = textEl ? textEl.value.trim() : '';
+        if (!name || !text) return;
+        const today = new Date().toISOString().slice(0, 10);
+        state.wishes.unshift({ name, text, time: today });
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state.wishes.slice(0, 30)));
+        } catch (err) { /* ignore */ }
+        renderWishesList();
+        form.reset();
+        showToast('已送出您的祝福留言！');
+      });
+    }
+  }
+
   // ==================== DATA LOADERS ====================
   function applyPayload(data) {
     if (!data || typeof data !== 'object') return;
@@ -1205,6 +1286,7 @@
       );
     }
     if (Array.isArray(data.guests)) state.guests = data.guests;
+    if (Array.isArray(data.wishes)) state.wishes = data.wishes;
     bindAll();
   }
 
@@ -1271,6 +1353,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     mountSeatingWidget();
+    mountWishesWidget();
     bindAll();
     wireInteractions();
 
@@ -1282,5 +1365,20 @@
     if (sheetId) loadFromGoogleSheet(sheetId);
     else if (dataUrl) loadFromJsonUrl(dataUrl);
     else if (/^https:\/\//i.test(apiUrl)) loadFromJsonUrl(apiUrl);
+
+    // Live Wedding Studio postMessage bridge
+    window.addEventListener('message', ev => {
+      if (ev.origin !== window.location.origin && window.location.protocol !== 'file:') return;
+      const msg = ev.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'WEDDING_STUDIO_PREVIEW' && msg.payload) {
+        applyPayload(msg.payload);
+      }
+    });
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'WEDDING_PREVIEW_READY', slug: CFG.CLIENT_SLUG || 'editorial' }, '*');
+      }
+    } catch (err) { /* ignore */ }
   });
 })();
