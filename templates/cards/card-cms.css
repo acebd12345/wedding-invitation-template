@@ -13,7 +13,7 @@ body:not([data-card-dark="true"]) .card-stage .where {
   font-weight: 400 !important;
 }
 
-/* Showcase Demo Bar (shown ONLY when SHOW_DEMO_SWITCHER === true) */
+/* Showcase Demo Bar (shown ONLY when SHOW_DEMO_SWITCHER === true and scrolled past Hero) */
 .ccms-demo-bar {
   position: fixed;
   bottom: max(14px, env(safe-area-inset-bottom));
@@ -34,6 +34,16 @@ body:not([data-card-dark="true"]) .card-stage .where {
   line-height: 1.2;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
   max-width: calc(100vw - 28px);
+  transform: translateY(84px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.ccms-demo-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .ccms-demo-link {

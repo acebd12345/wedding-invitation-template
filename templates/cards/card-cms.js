@@ -707,6 +707,16 @@
       '<span class="ccms-demo-label">' + escapeHtml(cur.title) + '</span>' +
       '<a class="ccms-demo-link" href="../' + escapeHtml(next.slug) + '/" aria-label="下一款">▶</a>';
     document.body.appendChild(bar);
+
+    const visibleHero = Array.from(document.querySelectorAll('.hero, .hero-desktop, .hero-mobile')).find(el => el.offsetHeight > 0);
+    const syncBar = () => {
+      const heroH = visibleHero ? visibleHero.offsetHeight : 640;
+      const threshold = Math.max(220, heroH * 0.5);
+      bar.classList.toggle('is-visible', window.scrollY > threshold);
+    };
+    syncBar();
+    window.addEventListener('scroll', syncBar, { passive: true });
+    window.addEventListener('resize', syncBar, { passive: true });
   }
 
   function wireRsvpForm() {
