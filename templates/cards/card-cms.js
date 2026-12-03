@@ -232,13 +232,17 @@
       });
       document.querySelectorAll('.footer-sign').forEach(el => {
         el.innerHTML = escapeHtml(pair[0]) + ' <span class="amp">&amp;</span> ' + escapeHtml(pair[1]);
-        if (CFG.SHOW_DEMO_SWITCHER === true && el.parentElement && !el.parentElement.querySelector('.ccms-demo-footer-note')) {
-          const note = document.createElement('p');
-          note.className = 'ccms-demo-footer-note';
-          note.textContent = '本頁為公開示範版型，內含之姓名、場地與賓客名單均為虛擬範例資料，非真實個資。';
-          el.insertAdjacentElement('afterend', note);
-        }
       });
+    }
+
+    if (CFG.SHOW_DEMO_SWITCHER === true && !document.querySelector('.ccms-demo-footer-note')) {
+      const footerEl = document.querySelector('footer');
+      if (footerEl) {
+        const note = document.createElement('p');
+        note.className = 'ccms-demo-footer-note';
+        note.textContent = '本頁為公開示範版型，內含之姓名、場地與賓客名單均為虛擬範例資料，非真實個資。';
+        footerEl.appendChild(note);
+      }
     }
 
     // Story hydration
